@@ -995,6 +995,9 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
       <div class="nav-item" data-view="artists" onclick="openView('artists')"><span>🎤</span><span class="nm">Исполнители</span><span class="count" id="count-artists">0</span></div>
       <div class="nav-item" data-view="albums" onclick="openView('albums')"><span>💿</span><span class="nm">Альбомы</span><span class="count" id="count-albums">0</span></div>
       <div class="nav-item" data-view="quests" onclick="openView('quests')"><span>🎯</span><span class="nm">Задания</span><span class="count" id="count-quests" style="color:#fbbf24"></span></div>
+      <div class="nav-item" data-view="friends" onclick="openView('friends')">
+  <span>👥</span><span class="nm">Друзья</span>
+</div>
     </div>
     <div class="nav-section">
       <div class="nav-title">Плейлисты</div>
@@ -2625,12 +2628,13 @@ function openView(view, arg) {
   if (view === 'smart' && arg === 'random') { flag('random'); randomPick = Array.from(groups.values()).sort(() => Math.random() - .5).slice(0, 30); }
   if (view === 'playlist') currentPlaylist = arg;
   if (view === 'artist') { currentArtistKey = arg.key; currentArtistName = arg.name; }
-  viewTitle.textContent = { all: 'Все треки', fav: 'Избранное', recent: 'Недавно слушали', artists: 'Исполнители', playlist: currentPlaylist, artist: currentArtistName, home: 'Моя Музыка', quests: 'Задания', smart: SMART[currentSmart], albums: 'Альбомы', album: meta.names['album:' + currentAlbumKey] || currentAlbumName }[view];
+  viewTitle.textContent = { all: 'Все треки', fav: 'Избранное', recent: 'Недавно слушали', artists: 'Исполнители', playlist: currentPlaylist, artist: currentArtistName, home: 'Моя Музыка', quests: 'Задания', smart: SMART[currentSmart], albums: 'Альбомы', friends: 'Друзья', album: meta.names['album:' + currentAlbumKey] || currentAlbumName }[view];
   highlightNav();
   if (view === 'home') renderHome();
   else if (view === 'artists') renderArtistsGrid();
   else if (view === 'albums') renderAlbumsGrid();
   else if (view === 'quests') renderQuestsView();
+  else if (view === 'friends') renderFriendsView();
   else { setMode('tracks'); applyFilter(); }
   if (view === 'home' || view === 'quests') $('view-count').textContent = '';
   [cardsContainer, trackContainer].forEach(el => { el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in'); });
@@ -4214,6 +4218,81 @@ window.MM_SOCIAL = {
 };
 
 initProfiles();
+
+async function renderFriendsView() {
+  setMode('cards');
+  cardsContainer.classList.remove('static');
+  cardsContainer.innerHTML = '<div class="section-title">👥 Друзья</div><p class="note">Загружаем статистику...</p>';
+
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db) {
+    cardsContainer.innerHTML = '<p class="note">Не удалось подключиться к Supabase.</p>';
+    return;
+  }
+
+  const profiles = [
+    { id: 'owner', name: 'Мой профиль', icon: '🎧' },
+    { id: 'friend', name: 'Профиль друга', icon: '🎵' }
+  ];
+
+  const { data, error } = await db
+    .from('music_top')
+    .select('profile_id, top_songs, updated_at')
+    .in('profile_id', ['owner', 'friend']);
+
+  if (error) {
+    console.error('Ошибка загрузки друзей:', error);
+    cardsContainer.innerHTML = '<p class="note">Не удалось загрузить статистику.</p>';
+    return;
+  }
+
+  const rows = data || [];
+
+  const formatTime = seconds => {
+    seconds = Math.max(0, Number(seconds) || 0);
+    const minutes = Math.floor(seconds / 60);
+    const rest = seconds % 60;
+    return minutes ? `${minutes} мин ${rest} сек` : `${rest} сек`;
+  };
+
+  const formatDate = value => {
+    if (!value) return 'Пока нет данных';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? 'Пока нет данных'
+      : date.toLocaleString('ru-RU');
+  };
+
+  cardsContainer.innerHTML = `
+    <div class="section-title">👥 Музыкальная статистика</div>
+    ${profiles.map(profile => {
+      const row = rows.find(x => x.profile_id === profile.id);
+      const songs = Array.isArray(row?.top_songs) ? row.top_songs : [];
+
+      return `
+        <div class="q-stat" style="margin:12px 0;display:block">
+          <div style="font-size:18px;font-weight:700;margin-bottom:12px">
+            ${profile.icon} ${profile.name}
+          </div>
+          ${songs.length ? songs.map((song, i) => `
+            <div style="padding:10px 0;border-top:1px solid var(--border,#333)">
+              <b>${i + 1}. ${String(song.id || 'Без названия').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</b>
+              <div class="note">
+                ▶ ${Number(song.plays) || 0} прослушиваний
+                · ⏱ ${formatTime(song.seconds)}
+                · Сессий: ${Number(song.sessions) || 0}
+              </div>
+              <div class="note">Последний раз: ${formatDate(song.lastPlayed)}</div>
+            </div>
+          `).join('') : '<p class="note">Пока нет статистики. Послушайте музыку!</p>'}
+          <div class="note" style="margin-top:8px">
+            Обновлено: ${formatDate(row?.updated_at)}
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
 </script>
 <!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
 
