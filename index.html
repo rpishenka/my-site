@@ -3147,7 +3147,12 @@ function playTrack(track, idx, opts) {
     const profile = social?.getProfile();
     const db = social?.supabase();
 
-    if (!profile || !db) return;
+    if (!profile || !db) {
+  console.log('ТОП-5: нет профиля или подключения', { profile, db });
+  return;
+}
+
+console.log('ТОП-5: отправка началась', profile.id);
 
     const topSongs = Object.entries(playStats)
       .map(([id, plays]) => {
