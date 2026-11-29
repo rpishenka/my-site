@@ -2374,11 +2374,25 @@ function openProfile() {
   $('profileModal').classList.add('active');
 }
 function closeProfile() { $('profileModal').classList.remove('active'); closeAvatar(true); }
-$('modalUserName').oninput = (e) => { profileData.name = e.target.value.trim() || 'Мой Профиль'; saveProfile(); };
-$('modalBio').oninput = (e) => { profileData.bio = e.target.value; saveProfile(); };
+$('modalUserName').oninput = (e) => { profileData.name = e.target.value.trim() || 'Мой Профиль'; };
+$('modalBio').oninput = (e) => {
+  profileData.bio = e.target.value;
+};
 function toggleProfileEdit() {
-  const on = $('profCard').classList.toggle('editing'); $('profEditBtn').textContent = on ? '✓' : '✎'; $('profEditBtn').title = on ? 'Готово' : 'Изменить профиль';
-  if (on) setTimeout(() => $('modalUserName').focus(), 50); else updateProfileUI();
+  const card = $('profCard');
+  const on = card.classList.contains('editing');
+
+  if (on) {
+    saveProfile();
+    card.classList.remove('editing');
+    $('profEditBtn').textContent = '✎';
+    $('profEditBtn').title = 'Изменить профиль';
+  } else {
+    card.classList.add('editing');
+    $('profEditBtn').textContent = '✓';
+    $('profEditBtn').title = 'Готово';
+    setTimeout(() => $('modalUserName').focus(), 50);
+  }
 }
 function avatarClick() { if ($('profCard').classList.contains('editing')) $('avatarInput').click(); else openAvatar(); }
 function removeAvatar() { profileData.avatar = null; saveProfile(); showToast('Фото убрано'); }
