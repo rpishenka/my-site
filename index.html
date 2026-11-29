@@ -4101,6 +4101,29 @@ async function renderFriendsView() {
   `;
 }
 
+function startFriendsRealtime() {
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db || startFriendsRealtime.channel) return;
+
+  startFriendsRealtime.channel = db
+    .channel('friends-live-updates')
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'music_top'
+    }, () => {
+      if (currentView === 'friends') renderFriendsView();
+    })
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'music_public_profiles'
+    }, () => {
+      if (currentView === 'friends') renderFriendsView();
+    })
+    .subscribe();
+}
+startFriendsRealtime();
 </script>
 
 <!-- МОЯ МУЗЫКА: МОДУЛЬ ВЫБОРА ПРОФИЛЯ -->
@@ -4397,7 +4420,6 @@ window.MM_SOCIAL = {
 };
 
 initProfiles();
-
 </script>
 <!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
 
