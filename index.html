@@ -4225,6 +4225,7 @@ window.MM_SOCIAL = {
 initProfiles();
 
 async function renderFriendsView() {
+  alert('Функция друзей запустилась!');
   setMode('cards');
   cardsContainer.classList.remove('static');
   cardsContainer.innerHTML = '<div class="section-title">👥 Друзья</div><p class="note">Загружаем статистику...</p>';
