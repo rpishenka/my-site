@@ -2317,10 +2317,13 @@ function download(name, text, type) {
 // =====================================================================
 function updateRankUI() { const lv = levelInfo(); $('sidebarStatus').textContent = profileData.bio || (QS.title ? '«' + QS.title + '»' : lv.cur.e + ' ' + lv.cur.n); }
 function updateProfileUI() {
+  if (!$('profCard').classList.contains('editing')) {
   $('sidebarUserName').textContent = profileData.name;
+  $('profName').textContent =
+    profileData.name === 'Мой Профиль' ? 'Без имени' : profileData.name;
+  }
   if (document.activeElement !== $('modalUserName')) $('modalUserName').value = profileData.name === 'Мой Профиль' ? '' : profileData.name;
   if (document.activeElement !== $('modalBio')) $('modalBio').value = profileData.bio || '';
-  $('profName').textContent = profileData.name === 'Мой Профиль' ? 'Без имени' : profileData.name;
   $('profBio').textContent = profileData.bio || '';
   $('profBio').style.display = profileData.bio ? '' : 'none';
   $('avDel').style.display = profileData.avatar ? '' : 'none';
@@ -2374,7 +2377,9 @@ function openProfile() {
   $('profileModal').classList.add('active');
 }
 function closeProfile() { $('profileModal').classList.remove('active'); closeAvatar(true); }
-$('modalUserName').oninput = (e) => { profileData.name = e.target.value.trim() || 'Мой Профиль'; };
+$('modalUserName').oninput = (e) => {
+  profileData.name = e.target.value;
+};
 $('modalBio').oninput = (e) => {
   profileData.bio = e.target.value;
 };
