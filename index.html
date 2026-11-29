@@ -3955,17 +3955,11 @@ initDB().then(async () => {
 }).catch(() => { showToast('Ошибка базы данных'); });
 
 
+
 async function renderFriendsView() {
   setMode('cards');
   cardsContainer.classList.remove('static');
-
-  cardsContainer.innerHTML = `
-    <div style="padding:20px;color:var(--text)">
-      <div style="font-size:26px;font-weight:800">👥 Наш музыкальный мир</div>
-      <div style="opacity:.55;margin-top:6px">Сравниваем музыкальные вкусы</div>
-      <div style="padding:35px;text-align:center;opacity:.6">Загружаем статистику...</div>
-    </div>
-  `;
+  cardsContainer.innerHTML = '<div class="friends-wrap">Загружаем профили...</div>';
 
   const db = window.MM_SOCIAL?.supabase();
   if (!db) {
@@ -3973,18 +3967,25 @@ async function renderFriendsView() {
     return;
   }
 
-  const { data, error } = await db
-    .from('music_top')
-    .select('profile_id, top_songs, updated_at')
-    .in('profile_id', ['owner', 'friend']);
+  const [statsResult, profilesResult] = await Promise.all([
+    db.from('music_top')
+      .select('profile_id, top_songs, updated_at')
+      .in('profile_id', ['owner', 'friend']),
+    db.from('music_public_profiles')
+      .select('profile_id, display_name, avatar')
+      .in('profile_id', ['owner', 'friend'])
+  ]);
 
-  if (error) {
-    console.error(error);
-    cardsContainer.innerHTML = '<p>Ошибка загрузки статистики</p>';
+  if (statsResult.error || profilesResult.error) {
+    console.error(statsResult.error || profilesResult.error);
+    cardsContainer.innerHTML = '<p>Ошибка загрузки профилей</p>';
     return;
   }
 
-  const profiles = [
+  const stats = statsResult.data || [];
+  const publicProfiles = profilesResult.data || [];
+
+  const defaults = [
     { id: 'owner', name: 'Мой профиль', icon: '🎧', color: '#a78bfa' },
     { id: 'friend', name: 'Профиль друга', icon: '🎵', color: '#38bdf8' }
   ];
@@ -4005,142 +4006,58 @@ async function renderFriendsView() {
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     const s = seconds % 60;
-    if (h) return `${h} ч ${m} мин`;
-    if (m) return `${m} мин ${s} сек`;
-    return `${s} сек`;
+    return h ? `${h} ч ${m} мин` : m ? `${m} мин ${s} сек` : `${s} сек`;
   };
 
   const formatDate = value => {
-    if (!value) return 'Ещё не слушали';
+    if (!value) return 'Пока нет данных';
     const d = new Date(value);
     return Number.isNaN(d.getTime())
-      ? 'Ещё не слушали'
+      ? 'Пока нет данных'
       : d.toLocaleString('ru-RU', {
-          day: 'numeric',
-          month: 'short',
-          hour: '2-digit',
-          minute: '2-digit'
+          day: 'numeric', month: 'short',
+          hour: '2-digit', minute: '2-digit'
         });
   };
+
+  const profiles = defaults.map(def => {
+    const saved = publicProfiles.find(x => x.profile_id === def.id);
+    return {
+      ...def,
+      name: saved?.display_name || def.name,
+      avatar: saved?.avatar || null
+    };
+  });
 
   if (!document.getElementById('friends-premium-style')) {
     const style = document.createElement('style');
     style.id = 'friends-premium-style';
     style.textContent = `
-      .friends-wrap {
-        padding:24px;
-        color:var(--text);
-        animation:friendsIn .4s ease;
-      }
-      @keyframes friendsIn {
-        from {opacity:0;transform:translateY(12px)}
-        to {opacity:1;transform:translateY(0)}
-      }
-      .friends-hero {
-        padding:28px;
-        border-radius:24px;
-        background:linear-gradient(120deg,#302052,#172b48 65%,#142b35);
-        margin-bottom:22px;
-        position:relative;
-        overflow:hidden;
-      }
-      .friends-hero:after {
-        content:'♫';
-        position:absolute;
-        right:24px;
-        top:-30px;
-        font-size:150px;
-        opacity:.09;
-      }
+      .friends-wrap {padding:24px;color:var(--text);animation:friendsIn .4s ease}
+      @keyframes friendsIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+      .friends-hero {padding:28px;border-radius:24px;background:linear-gradient(120deg,#302052,#172b48 65%,#142b35);margin-bottom:22px}
       .friends-hero h2 {margin:0;font-size:27px}
       .friends-hero p {opacity:.65;margin:8px 0 0}
-      .friends-grid {
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
-        gap:18px;
-      }
-      .friend-card {
-        border:1px solid var(--border,#ffffff18);
-        background:var(--card,rgba(255,255,255,.035));
-        border-radius:22px;
-        padding:20px;
-        min-width:0;
-        overflow:hidden;
-      }
-      .friend-heading {
-        display:flex;
-        align-items:center;
-        gap:13px;
-        margin-bottom:20px;
-      }
-      .friend-avatar {
-        width:48px;height:48px;
-        border-radius:16px;
-        display:grid;place-items:center;
-        font-size:24px;
-        background:var(--friend-color);
-        background:color-mix(in srgb,var(--friend-color) 20%,transparent);
-      }
+      .friends-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+      .friend-card {border:1px solid var(--border,#ffffff18);background:var(--card,rgba(255,255,255,.035));border-radius:22px;padding:20px;min-width:0;overflow:hidden}
+      .friend-heading {display:flex;align-items:center;gap:13px;margin-bottom:20px}
+      .friend-avatar {width:54px;height:54px;flex-shrink:0;border-radius:17px;display:grid;place-items:center;font-size:24px;background:var(--friend-color);overflow:hidden}
+      .friend-avatar img {width:100%;height:100%;object-fit:cover}
       .friend-heading h3 {margin:0;font-size:18px}
       .friend-heading small {opacity:.5}
-      .friend-song {
-        display:flex;
-        align-items:center;
-        gap:12px;
-        padding:12px 0;
-        border-top:1px solid var(--border,#ffffff12);
-      }
-      .friend-rank {
-        width:30px;height:30px;
-        flex-shrink:0;
-        border-radius:10px;
-        display:grid;place-items:center;
-        font-weight:800;
-        background:rgba(255,255,255,.07);
-        opacity:.8;
-      }
-      .friend-rank.first {
-        color:#fbbf24;
-        background:#fbbf241c;
-      }
+      .friend-song {display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border,#ffffff12)}
+      .friend-rank {width:30px;height:30px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.07);opacity:.8}
+      .friend-rank.first {color:#fbbf24;background:#fbbf241c}
       .friend-song-info {flex:1;min-width:0}
-      .friend-song-name {
-        font-weight:650;
-        overflow-wrap:anywhere;
-        line-height:1.35;
-      }
-      .friend-song-meta {
-        font-size:12px;
-        opacity:.55;
-        margin-top:5px;
-      }
-      .friend-play-count {
-        font-weight:800;
-        white-space:nowrap;
-        font-size:13px;
-      }
-      .friend-updated {
-        margin-top:15px;
-        font-size:11px;
-        opacity:.4;
-      }
-      .friend-empty {
-        padding:22px 10px;
-        text-align:center;
-        opacity:.55;
-        line-height:1.6;
-      }
-      @media(max-width:600px) {
-        .friends-wrap {padding:12px}
-        .friends-hero {padding:21px}
-        .friends-hero h2 {font-size:22px}
-        .friend-card {padding:15px}
-      }
+      .friend-song-name {font-weight:650;overflow-wrap:anywhere;line-height:1.35}
+      .friend-song-meta {font-size:12px;opacity:.55;margin-top:5px}
+      .friend-play-count {font-weight:800;white-space:nowrap;font-size:13px}
+      .friend-updated {margin-top:15px;font-size:11px;opacity:.4}
+      .friend-empty {padding:22px 10px;text-align:center;opacity:.55;line-height:1.6}
+      @media(max-width:600px){.friends-wrap{padding:12px}.friends-hero{padding:21px}.friends-hero h2{font-size:22px}.friend-card{padding:15px}}
     `;
     document.head.appendChild(style);
   }
-
-  const rows = data || [];
 
   cardsContainer.innerHTML = `
     <div class="friends-wrap">
@@ -4148,53 +4065,34 @@ async function renderFriendsView() {
         <h2>🎶 Наш музыкальный мир</h2>
         <p>Любимые треки, прослушивания и музыкальные открытия</p>
       </div>
-
       <div class="friends-grid">
         ${profiles.map(profile => {
-          const row = rows.find(x => x.profile_id === profile.id);
-          const songs = Array.isArray(row?.top_songs)
-            ? row.top_songs.slice(0, 5)
-            : [];
+          const row = stats.find(x => x.profile_id === profile.id);
+          const songs = Array.isArray(row?.top_songs) ? row.top_songs.slice(0, 5) : [];
+          const avatar = profile.avatar
+            ? `<img src="${escapeHTML(profile.avatar)}" alt="">`
+            : profile.icon;
 
           return `
             <section class="friend-card" style="--friend-color:${profile.color}">
               <div class="friend-heading">
-                <div class="friend-avatar">${profile.icon}</div>
+                <div class="friend-avatar">${avatar}</div>
                 <div>
-                  <h3>${profile.name}</h3>
+                  <h3>${escapeHTML(profile.name)}</h3>
                   <small>ТОП-5 любимых треков</small>
                 </div>
               </div>
-
               ${songs.length ? songs.map((song, i) => `
                 <div class="friend-song">
-                  <div class="friend-rank ${i === 0 ? 'first' : ''}">
-                    ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
-                  </div>
+                  <div class="friend-rank ${i === 0 ? 'first' : ''}">${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}</div>
                   <div class="friend-song-info">
-                    <div class="friend-song-name">
-                      ${escapeHTML(cleanName(song.id))}
-                    </div>
-                    <div class="friend-song-meta">
-                      ⏱ ${formatTime(song.seconds)}
-                      &nbsp;·&nbsp;
-                      ${Number(song.sessions) || 0} сессий
-                    </div>
+                    <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
+                    <div class="friend-song-meta">⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий</div>
                   </div>
-                  <div class="friend-play-count">
-                    ▶ ${Number(song.plays) || 0}
-                  </div>
+                  <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
                 </div>
-              `).join('') : `
-                <div class="friend-empty">
-                  🎧<br>Пока нет прослушанных треков<br>
-                  <small>Здесь появится музыкальный топ</small>
-                </div>
-              `}
-
-              <div class="friend-updated">
-                Последнее обновление: ${formatDate(row?.updated_at)}
-              </div>
+              `).join('') : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>'}
+              <div class="friend-updated">Обновлено: ${formatDate(row?.updated_at)}</div>
             </section>
           `;
         }).join('')}
