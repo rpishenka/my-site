@@ -4111,17 +4111,21 @@ function startFriendsRealtime() {
       event: '*',
       schema: 'public',
       table: 'music_top'
-    }, () => {
+    }, (payload) => {
+      console.log('ИЗМЕНЕНИЕ MUSIC_TOP:', payload);
       if (currentView === 'friends') renderFriendsView();
     })
     .on('postgres_changes', {
       event: '*',
       schema: 'public',
       table: 'music_public_profiles'
-    }, () => {
+    }, (payload) => {
+      console.log('ИЗМЕНЕНИЕ ПРОФИЛЯ:', payload);
       if (currentView === 'friends') renderFriendsView();
     })
-    .subscribe();
+    .subscribe((status) => {
+      console.log('FRIENDS REALTIME:', status);
+    });
 }
 startFriendsRealtime();
 </script>
