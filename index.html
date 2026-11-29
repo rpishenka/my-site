@@ -1496,6 +1496,7 @@ function renderAch() {
   $('achTabs').innerHTML = [['all', 'Все']].concat(Object.entries(ACATS)).map(([k, v]) => `<button class="pill${achTab === k ? ' on' : ''}" onclick="achTab='${k}';renderAch()">${v}</button>`).join('');
   $('achCards').innerHTML = list.filter(a => achTab === 'all' || a.cat === achTab).sort((a, b) => b.ok - a.ok).map(a => `<div class="ach-card${a.ok ? ' ok' : ''} b-${TCLS[a.tier]}"><span class="tier tier-${TCLS[a.tier]}">${TIERS[a.tier][0]}</span><span class="ic">${a.ic}</span><b>${esc(a.n)}</b><div>${esc(a.d)}</div>${!a.ok && a.p != null ? `<div class="meter" style="margin-top:6px"><i style="width:${a.p * 100}%"></i></div>` : ''}</div>`).join('');
 }
+
 // ---- Задания дня 2.0 ----
 // Три задания (лёгкое/среднее/сложное) + бонус на день. Набор создаётся один раз в сутки и хранится, поэтому не «прыгает».
 // Награды — «ноты» ♪: забираются вручную. Все 3 награды → сундук; сундуки продолжают серию; заморозка спасает серию.
@@ -3139,6 +3140,42 @@ function playTrack(track, idx, opts) {
     s.sessions++; s.lastPlayed = new Date().toISOString();
     playLog.push([Date.now(), track.id]); if (playLog.length > 8000) playLog.splice(0, playLog.length - 8000);
     LS.set('playStats', playStats); LS.set('trackListenStats', trackListenStats); LS.set('playLog', playLog);
+    // Отправка топ-5 песен в Supabase
+(async () => {
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const topSongs = Object.entries(playStats)
+      .map(([id, plays]) => {
+        const s = trackListenStats[id] || {};
+        return {
+          id,
+          plays,
+          seconds: Math.round(s.seconds || 0),
+          sessions: s.sessions || 0,
+          lastPlayed: s.lastPlayed || null
+        };
+      })
+      .sort((a, b) => b.plays - a.plays)
+      .slice(0, 5);
+
+    const { error } = await db
+      .from('music_top')
+      .upsert({
+        profile_id: profile.id,
+        top_songs: topSongs,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) console.error('Ошибка топ-5:', error);
+  } catch (e) {
+    console.error('Ошибка отправки топ-5:', e);
+  }
+})();
     // Отправка количества запусков песни в Supabase
 (async () => {
   try {
