@@ -3139,6 +3139,24 @@ function playTrack(track, idx, opts) {
     s.sessions++; s.lastPlayed = new Date().toISOString();
     playLog.push([Date.now(), track.id]); if (playLog.length > 8000) playLog.splice(0, playLog.length - 8000);
     LS.set('playStats', playStats); LS.set('trackListenStats', trackListenStats); LS.set('playLog', playLog);
+    // Отправка количества запусков песни в Supabase
+(async () => {
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const { error } = await db.rpc('increment_music_stats', {
+      p_profile_id: profile.id
+    });
+
+    if (error) console.error('Ошибка статистики:', error);
+  } catch (e) {
+    console.error('Ошибка отправки статистики:', e);
+  }
+})();
     const g = groupById.get(track.id); if (g) { g.plays++; g.last = s.lastPlayed; }
     statsCache = null; setTimeout(checkAch, 60);
   }
@@ -3863,5 +3881,303 @@ initDB().then(async () => {
   setInterval(() => { if (dayKey() !== lastDk) { lastDk = dayKey(); statsCache = null; updateQuestBadge(); if (currentView === 'home') renderHome(); else refreshQuestUI(true); showToast('🌅 Новый день — новые задания!'); } }, 60000);
 }).catch(() => { showToast('Ошибка базы данных'); });
 </script>
+
+<!-- МОЯ МУЗЫКА: МОДУЛЬ ВЫБОРА ПРОФИЛЯ -->
+<style>
+#mm-profile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(8, 10, 18, .94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: inherit;
+}
+
+#mm-profile-box {
+  width: min(440px, 100%);
+  padding: 26px;
+  border-radius: 22px;
+  background: #191c29;
+  color: white;
+  border: 1px solid #34394e;
+  box-shadow: 0 20px 80px #0008;
+}
+
+#mm-profile-box h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+#mm-profile-box p {
+  color: #aeb4c8;
+  margin-bottom: 22px;
+}
+
+.mm-profile-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mm-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #252a3b;
+  border: 1px solid #383e55;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: .2s;
+}
+
+.mm-profile-card:hover {
+  background: #303750;
+  border-color: #8998d8;
+  transform: translateY(-2px);
+}
+
+.mm-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #414967;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mm-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-profile-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.mm-profile-status {
+  color: #aeb4c8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+#mm-profile-error {
+  color: #ff9999;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+#mm-current-profile {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99990;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #252a3b;
+  color: white;
+  border: 1px solid #454d69;
+  cursor: pointer;
+  font: inherit;
+}
+</style>
+
+<div id="mm-profile-overlay">
+  <div id="mm-profile-box">
+    <h2>Кто сегодня слушает?</h2>
+    <p>Выбери свой профиль, чтобы продолжить</p>
+    <div class="mm-profile-list" id="mm-profile-list">
+      Загружаем профили...
+    </div>
+    <div id="mm-profile-error"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// ВСТАВЬ СЮДА ДАННЫЕ СВОЕГО ПРОЕКТА SUPABASE
+const SUPABASE_URL = 'https://bdwwoihibfzphkunxpyd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Mn7_iVjJZx7ZvA-8IyDMKg_Ut_SJ-CC';
+
+const storageKey = 'mm_selected_profile';
+
+const overlay = document.getElementById('mm-profile-overlay');
+const list = document.getElementById('mm-profile-list');
+const error = document.getElementById('mm-profile-error');
+
+let supabase;
+
+
+function selectProfile(profile) {
+  localStorage.setItem(storageKey, profile.id);
+
+  window.MM_CURRENT_PROFILE = profile;
+
+  const currentOverlay =
+    document.getElementById('mm-profile-overlay');
+
+  if (currentOverlay) {
+    currentOverlay.remove();
+  }
+
+  let button = document.getElementById('mm-current-profile');
+
+  if (!button) {
+    button = document.createElement('button');
+    button.id = 'mm-current-profile';
+    document.body.appendChild(button);
+  }
+
+  button.textContent = 'Профиль: ' + profile.display_name;
+  button.onclick = showProfiles;
+}
+function showProfiles() {
+  if (!document.getElementById('mm-profile-overlay')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="mm-profile-overlay">
+        <div id="mm-profile-box">
+          <h2>Выбор профиля</h2>
+          <p>Кто сегодня слушает?</p>
+          <div class="mm-profile-list" id="mm-profile-list">
+            Загружаем профили...
+          </div>
+          <div id="mm-profile-error"></div>
+        </div>
+      </div>
+    `);
+  }
+
+  loadProfiles();
+}
+
+async function loadProfiles() {
+  const profileList = document.getElementById('mm-profile-list');
+  const profileError = document.getElementById('mm-profile-error');
+
+  try {
+    const { data, error: requestError } = await supabase
+      .from('music_profiles')
+      .select('*')
+      .order('created_at');
+
+    if (requestError) throw requestError;
+
+    profileList.innerHTML = '';
+
+    if (!data || data.length === 0) {
+      profileList.textContent = 'Профили пока не созданы.';
+      return;
+    }
+
+    data.forEach(profile => {
+      const card = document.createElement('button');
+      card.className = 'mm-profile-card';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'mm-profile-avatar';
+
+      if (profile.avatar_url) {
+        const img = document.createElement('img');
+        img.src = profile.avatar_url;
+        img.alt = '';
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = '♫';
+      }
+
+      const info = document.createElement('div');
+
+      const name = document.createElement('div');
+      name.className = 'mm-profile-name';
+      name.textContent = profile.display_name;
+
+      const status = document.createElement('div');
+      status.className = 'mm-profile-status';
+      status.textContent = 'Музыкальный профиль';
+
+      info.append(name, status);
+      card.append(avatar, info);
+
+      card.onclick = () => {
+        selectProfile(profile);
+      };
+
+      profileList.appendChild(card);
+    });
+
+    const savedId = localStorage.getItem(storageKey);
+    const savedProfile = data.find(p => p.id === savedId);
+
+    if (savedProfile) {
+      // Не выбираем автоматически:
+      // пользователь может сменить профиль при входе.
+    }
+
+  } catch (e) {
+    profileError.textContent =
+      'Не удалось загрузить профили. Проверь настройки Supabase.';
+    console.error('MM Profiles:', e);
+  }
+}
+
+async function initProfiles() {
+  try {
+    if (
+      SUPABASE_URL.includes('ВСТАВЬ') ||
+      SUPABASE_ANON_KEY.includes('ВСТАВЬ')
+    ) {
+      throw new Error('Не заполнены настройки Supabase');
+    }
+
+    supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    await loadProfiles();
+
+    // Обновление списка профилей при изменениях в базе.
+    supabase
+      .channel('mm-profiles')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'music_profiles'
+        },
+        () => loadProfiles()
+      )
+      .subscribe();
+
+  } catch (e) {
+    error.textContent =
+      'Сначала необходимо подключить Supabase.';
+    console.error(e);
+  }
+}
+
+window.MM_SOCIAL = {
+  getProfile: () => window.MM_CURRENT_PROFILE || null,
+  chooseProfile: showProfiles,
+  supabase: () => supabase
+};
+
+initProfiles();
+</script>
+<!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
+
 </body>
 </html>
