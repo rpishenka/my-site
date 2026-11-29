@@ -2334,7 +2334,33 @@ function updateProfileUI() {
     if (has) $(p + 'AvatarImg').src = profileData.avatar;
   });
 }
-function saveProfile() { LS.set('profileData', profileData); updateProfileUI(); }
+
+async function saveProfile() {
+  LS.set('profileData', profileData);
+  updateProfileUI();
+
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const { error } = await db
+      .from('music_public_profiles')
+      .upsert({
+        profile_id: profile.id,
+        display_name: profileData.name || 'Без имени',
+        avatar: profileData.avatar || null,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) console.error('Ошибка сохранения профиля:', error);
+  } catch (e) {
+    console.error('Ошибка профиля:', e);
+  }
+}
+
 function openProfile() {
   $('profCard').classList.remove('editing'); $('profEditBtn').textContent = '✎';
   updateProfileUI();
