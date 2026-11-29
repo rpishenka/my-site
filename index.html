@@ -3141,18 +3141,14 @@ function playTrack(track, idx, opts) {
     playLog.push([Date.now(), track.id]); if (playLog.length > 8000) playLog.splice(0, playLog.length - 8000);
     LS.set('playStats', playStats); LS.set('trackListenStats', trackListenStats); LS.set('playLog', playLog);
     // Отправка топ-5 песен в Supabase
-(async () => {
+// Автоматическое обновление топ-5
+window.MM_UPDATE_TOP = async function () {
   try {
     const social = window.MM_SOCIAL;
     const profile = social?.getProfile();
     const db = social?.supabase();
 
-    if (!profile || !db) {
-  console.log('ТОП-5: нет профиля или подключения', { profile, db });
-  return;
-}
-
-console.log('ТОП-5: отправка началась', profile.id);
+    if (!profile || !db) return;
 
     const topSongs = Object.entries(playStats)
       .map(([id, plays]) => {
@@ -3168,19 +3164,19 @@ console.log('ТОП-5: отправка началась', profile.id);
       .sort((a, b) => b.plays - a.plays)
       .slice(0, 5);
 
-    const { error } = await db
-      .from('music_top')
-      .upsert({
-        profile_id: profile.id,
-        top_songs: topSongs,
-        updated_at: new Date().toISOString()
-      });
+    const { error } = await db.from('music_top').upsert({
+      profile_id: profile.id,
+      top_songs: topSongs,
+      updated_at: new Date().toISOString()
+    });
 
     if (error) console.error('Ошибка топ-5:', error);
   } catch (e) {
-    console.error('Ошибка отправки топ-5:', e);
+    console.error('Ошибка топ-5:', e);
   }
-})();
+};
+
+window.MM_UPDATE_TOP();
     // Отправка количества запусков песни в Supabase
 (async () => {
   try {
