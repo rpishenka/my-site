@@ -2635,6 +2635,7 @@ function openView(view, arg) {
   else if (view === 'albums') renderAlbumsGrid();
   else if (view === 'quests') renderQuestsView();
   else if (view === 'friends') renderFriendsView();
+  else if (view === 'artists') renderArtistsGrid();
   else { setMode('tracks'); applyFilter(); }
   if (view === 'home' || view === 'quests') $('view-count').textContent = '';
   [cardsContainer, trackContainer].forEach(el => { el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in'); });
