@@ -4420,6 +4420,9 @@ window.MM_SOCIAL = {
 };
 
 initProfiles();
+if (typeof startFriendsRealtime === 'function') {
+  startFriendsRealtime();
+}
 </script>
 <!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
 
