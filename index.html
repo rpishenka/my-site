@@ -3927,6 +3927,81 @@ initDB().then(async () => {
   let lastDk = dayKey();
   setInterval(() => { if (dayKey() !== lastDk) { lastDk = dayKey(); statsCache = null; updateQuestBadge(); if (currentView === 'home') renderHome(); else refreshQuestUI(true); showToast('🌅 Новый день — новые задания!'); } }, 60000);
 }).catch(() => { showToast('Ошибка базы данных'); });
+
+async function renderFriendsView() {
+  setMode('cards');
+  cardsContainer.classList.remove('static');
+  cardsContainer.innerHTML = '<div class="section-title">👥 Друзья</div><p class="note">Загружаем статистику...</p>';
+
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db) {
+    cardsContainer.innerHTML = '<p class="note">Не удалось подключиться к Supabase.</p>';
+    return;
+  }
+
+  const profiles = [
+    { id: 'owner', name: 'Мой профиль', icon: '🎧' },
+    { id: 'friend', name: 'Профиль друга', icon: '🎵' }
+  ];
+
+  const { data, error } = await db
+    .from('music_top')
+    .select('profile_id, top_songs, updated_at')
+    .in('profile_id', ['owner', 'friend']);
+
+  if (error) {
+    console.error('Ошибка загрузки друзей:', error);
+    cardsContainer.innerHTML = '<p class="note">Не удалось загрузить статистику.</p>';
+    return;
+  }
+
+  const rows = data || [];
+
+  const formatTime = seconds => {
+    seconds = Math.max(0, Number(seconds) || 0);
+    const minutes = Math.floor(seconds / 60);
+    const rest = seconds % 60;
+    return minutes ? `${minutes} мин ${rest} сек` : `${rest} сек`;
+  };
+
+  const formatDate = value => {
+    if (!value) return 'Пока нет данных';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? 'Пока нет данных'
+      : date.toLocaleString('ru-RU');
+  };
+
+  cardsContainer.innerHTML = `
+    <div class="section-title">👥 Музыкальная статистика</div>
+    ${profiles.map(profile => {
+      const row = rows.find(x => x.profile_id === profile.id);
+      const songs = Array.isArray(row?.top_songs) ? row.top_songs : [];
+
+      return `
+        <div class="q-stat" style="margin:12px 0;display:block">
+          <div style="font-size:18px;font-weight:700;margin-bottom:12px">
+            ${profile.icon} ${profile.name}
+          </div>
+          ${songs.length ? songs.map((song, i) => `
+            <div style="padding:10px 0;border-top:1px solid var(--border,#333)">
+              <b>${i + 1}. ${String(song.id || 'Без названия').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</b>
+              <div class="note">
+                ▶ ${Number(song.plays) || 0} прослушиваний
+                · ⏱ ${formatTime(song.seconds)}
+                · Сессий: ${Number(song.sessions) || 0}
+              </div>
+              <div class="note">Последний раз: ${formatDate(song.lastPlayed)}</div>
+            </div>
+          `).join('') : '<p class="note">Пока нет статистики. Послушайте музыку!</p>'}
+          <div class="note" style="margin-top:8px">
+            Обновлено: ${formatDate(row?.updated_at)}
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
 </script>
 
 <!-- МОЯ МУЗЫКА: МОДУЛЬ ВЫБОРА ПРОФИЛЯ -->
@@ -4224,81 +4299,6 @@ window.MM_SOCIAL = {
 
 initProfiles();
 
-async function renderFriendsView() {
-  alert('Функция друзей запустилась!');
-  setMode('cards');
-  cardsContainer.classList.remove('static');
-  cardsContainer.innerHTML = '<div class="section-title">👥 Друзья</div><p class="note">Загружаем статистику...</p>';
-
-  const db = window.MM_SOCIAL?.supabase();
-  if (!db) {
-    cardsContainer.innerHTML = '<p class="note">Не удалось подключиться к Supabase.</p>';
-    return;
-  }
-
-  const profiles = [
-    { id: 'owner', name: 'Мой профиль', icon: '🎧' },
-    { id: 'friend', name: 'Профиль друга', icon: '🎵' }
-  ];
-
-  const { data, error } = await db
-    .from('music_top')
-    .select('profile_id, top_songs, updated_at')
-    .in('profile_id', ['owner', 'friend']);
-
-  if (error) {
-    console.error('Ошибка загрузки друзей:', error);
-    cardsContainer.innerHTML = '<p class="note">Не удалось загрузить статистику.</p>';
-    return;
-  }
-
-  const rows = data || [];
-
-  const formatTime = seconds => {
-    seconds = Math.max(0, Number(seconds) || 0);
-    const minutes = Math.floor(seconds / 60);
-    const rest = seconds % 60;
-    return minutes ? `${minutes} мин ${rest} сек` : `${rest} сек`;
-  };
-
-  const formatDate = value => {
-    if (!value) return 'Пока нет данных';
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
-      ? 'Пока нет данных'
-      : date.toLocaleString('ru-RU');
-  };
-
-  cardsContainer.innerHTML = `
-    <div class="section-title">👥 Музыкальная статистика</div>
-    ${profiles.map(profile => {
-      const row = rows.find(x => x.profile_id === profile.id);
-      const songs = Array.isArray(row?.top_songs) ? row.top_songs : [];
-
-      return `
-        <div class="q-stat" style="margin:12px 0;display:block">
-          <div style="font-size:18px;font-weight:700;margin-bottom:12px">
-            ${profile.icon} ${profile.name}
-          </div>
-          ${songs.length ? songs.map((song, i) => `
-            <div style="padding:10px 0;border-top:1px solid var(--border,#333)">
-              <b>${i + 1}. ${String(song.id || 'Без названия').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</b>
-              <div class="note">
-                ▶ ${Number(song.plays) || 0} прослушиваний
-                · ⏱ ${formatTime(song.seconds)}
-                · Сессий: ${Number(song.sessions) || 0}
-              </div>
-              <div class="note">Последний раз: ${formatDate(song.lastPlayed)}</div>
-            </div>
-          `).join('') : '<p class="note">Пока нет статистики. Послушайте музыку!</p>'}
-          <div class="note" style="margin-top:8px">
-            Обновлено: ${formatDate(row?.updated_at)}
-          </div>
-        </div>
-      `;
-    }).join('')}
-  `;
-}
 </script>
 <!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
 
