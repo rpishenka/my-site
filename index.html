@@ -4122,22 +4122,19 @@ async function renderFriendsView() {
     </div>
   `;
 }
+
 async function openFriendProfile(profileId) {
+  if (!['owner', 'friend'].includes(profileId)) return;
+
   const db = window.MM_SOCIAL?.supabase();
   if (!db) return;
 
-  const profileNames = {
-    owner: 'Мой профиль',
-    friend: 'Профиль друга'
-  };
-
   cardsContainer.innerHTML = `
     <div class="friends-wrap">
-      <div class="friends-hero">
-        <h2>Загружаем профиль...</h2>
-      </div>
+      <div class="friend-loading">🎧 Загружаем музыкальный профиль...</div>
     </div>
   `;
+  setMode('cards');
 
   const [statsResult, profileResult] = await Promise.all([
     db.from('music_top')
@@ -4157,13 +4154,23 @@ async function openFriendProfile(profileId) {
     return;
   }
 
-  const songs = statsResult.data?.top_songs || [];
-  const profile = profileResult.data || {};
+  const defaults = {
+    owner: 'Мой профиль',
+    friend: 'Профиль друга'
+  };
 
-  const name = profile.display_name || profileNames[profileId] || 'Профиль';
-  const avatar = profile.avatar
-    ? `<img src="${String(profile.avatar).replace(/"/g, '&quot;')}" style="width:100%;height:100%;object-fit:cover;border-radius:18px">`
-    : '🎧';
+  const profile = profileResult.data || {};
+  const songs = Array.isArray(statsResult.data?.top_songs)
+    ? statsResult.data.top_songs.slice(0, 5)
+    : [];
+
+  const name = profile.display_name || defaults[profileId];
+  const avatar = profile.avatar || null;
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;',
+    '"': '&quot;', "'": '&#39;'
+  })[c]);
 
   const cleanName = id => String(id || 'Без названия')
     .replace(/^\d+\.\s*/, '')
@@ -4172,53 +4179,133 @@ async function openFriendProfile(profileId) {
     .trim();
 
   const formatTime = seconds => {
-    seconds = Math.max(0, Number(seconds) || 0);
+    seconds = Math.max(0, Math.floor(Number(seconds) || 0));
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     return h ? `${h} ч ${m} мин` : `${m} мин`;
   };
 
+  const totalPlays = songs.reduce((sum, s) => sum + (Number(s.plays) || 0), 0);
+  const totalSeconds = songs.reduce((sum, s) => sum + (Number(s.seconds) || 0), 0);
+  const totalSessions = songs.reduce((sum, s) => sum + (Number(s.sessions) || 0), 0);
+  const maxPlays = Math.max(1, ...songs.map(s => Number(s.plays) || 0));
+
+  if (!document.getElementById('friend-detail-style')) {
+    const style = document.createElement('style');
+    style.id = 'friend-detail-style';
+    style.textContent = `
+      .fd-page {padding:24px;max-width:1100px;margin:auto;color:var(--text);animation:fdIn .45s ease}
+      @keyframes fdIn {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+      .fd-back {border:1px solid var(--border,#ffffff20);background:var(--card,rgba(255,255,255,.05));color:var(--text);padding:11px 17px;border-radius:13px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:20px;transition:.2s}
+      .fd-back:hover {background:#8b5cf6;color:white;transform:translateX(-3px)}
+      .fd-hero {position:relative;overflow:hidden;padding:34px;border-radius:26px;background:linear-gradient(125deg,#38205e,#202c55 55%,#123b4a);margin-bottom:20px;box-shadow:0 18px 50px #0003}
+      .fd-hero:after {content:"♫";position:absolute;right:35px;bottom:-75px;font-size:230px;color:#ffffff0b;pointer-events:none}
+      .fd-person {display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+      .fd-avatar {width:100px;height:100px;flex-shrink:0;border-radius:27px;background:#ffffff20;border:2px solid #ffffff35;display:grid;place-items:center;font-size:42px;overflow:hidden;box-shadow:0 10px 30px #0003}
+      .fd-avatar img {width:100%;height:100%;object-fit:cover}
+      .fd-label {font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c4b5fd;font-weight:800}
+      .fd-name {font-size:clamp(25px,4vw,38px);font-weight:850;margin:7px 0}
+      .fd-subtitle {color:#ffffffa8;font-size:13px}
+      .fd-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:24px}
+      .fd-stat {padding:19px;border:1px solid var(--border,#ffffff15);background:var(--card,rgba(255,255,255,.035));border-radius:19px;min-width:0}
+      .fd-stat-icon {font-size:21px;margin-bottom:12px}
+      .fd-stat-value {font-size:clamp(19px,3vw,27px);font-weight:850;overflow-wrap:anywhere}
+      .fd-stat-label {font-size:11px;opacity:.55;margin-top:5px}
+      .fd-section-title {font-size:21px;font-weight:850;margin:28px 0 5px}
+      .fd-section-sub {font-size:12px;opacity:.5;margin-bottom:16px}
+      .fd-track-list {border:1px solid var(--border,#ffffff15);background:var(--card,rgba(255,255,255,.025));border-radius:21px;padding:5px 20px}
+      .fd-track {display:flex;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid var(--border,#ffffff12)}
+      .fd-track:last-child {border:0}
+      .fd-number {width:38px;height:38px;flex-shrink:0;border-radius:12px;background:#8b5cf622;display:grid;place-items:center;font-weight:850;color:#c4b5fd}
+      .fd-number.first {background:#fbbf2422;color:#fbbf24}
+      .fd-track-main {flex:1;min-width:0}
+      .fd-track-name {font-weight:750;overflow-wrap:anywhere;line-height:1.4}
+      .fd-track-meta {font-size:11px;opacity:.5;margin-top:5px}
+      .fd-bar {height:5px;background:#ffffff12;border-radius:9px;margin-top:10px;overflow:hidden}
+      .fd-bar-fill {height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#38bdf8);animation:fdBar .8s ease both;transform-origin:left}
+      @keyframes fdBar {from{width:0}}
+      .fd-plays {font-weight:850;font-size:14px;white-space:nowrap}
+      .fd-empty {padding:35px 15px;text-align:center;opacity:.55}
+      .fd-footer {font-size:11px;opacity:.4;text-align:center;margin:20px 0}
+      @media(max-width:600px){.fd-page{padding:12px}.fd-hero{padding:23px 18px}.fd-avatar{width:76px;height:76px;border-radius:21px}.fd-person{gap:15px}.fd-stats{gap:8px}.fd-stat{padding:13px 10px}.fd-track-list{padding:4px 12px}.fd-track{gap:10px}.fd-number{width:32px;height:32px}}
+    `;
+    document.head.appendChild(style);
+  }
+
   cardsContainer.innerHTML = `
-    <div class="friends-wrap">
-      <button onclick="renderFriendsView()" class="friend-back">
-        ← Назад к друзьям
+    <div class="fd-page">
+      <button class="fd-back" onclick="renderFriendsView()">
+        ← &nbsp; Все друзья
       </button>
 
-      <div class="friends-hero">
-        <div style="display:flex;align-items:center;gap:18px">
-          <div class="friend-avatar" style="width:72px;height:72px">
-            ${avatar}
+      <div class="fd-hero">
+        <div class="fd-person">
+          <div class="fd-avatar">
+            ${avatar
+              ? `<img src="${escapeHTML(avatar)}" alt="">`
+              : '🎧'}
           </div>
           <div>
-            <h2>${name.replace(/[&<>"']/g, '')}</h2>
-            <p>Музыкальный профиль</p>
+            <div class="fd-label">MUSIC PROFILE</div>
+            <div class="fd-name">${escapeHTML(name)}</div>
+            <div class="fd-subtitle">Музыка, которую слушает этот профиль</div>
           </div>
         </div>
       </div>
 
-      <div class="friend-card">
-        <h3>🎵 ТОП-5 любимых треков</h3>
+      <div class="fd-stats">
+        <div class="fd-stat">
+          <div class="fd-stat-icon">▶️</div>
+          <div class="fd-stat-value">${totalPlays}</div>
+          <div class="fd-stat-label">Прослушиваний в ТОП-5</div>
+        </div>
+        <div class="fd-stat">
+          <div class="fd-stat-icon">⏱️</div>
+          <div class="fd-stat-value">${formatTime(totalSeconds)}</div>
+          <div class="fd-stat-label">Время в ТОП-5</div>
+        </div>
+        <div class="fd-stat">
+          <div class="fd-stat-icon">🎵</div>
+          <div class="fd-stat-value">${totalSessions}</div>
+          <div class="fd-stat-label">Сессий в ТОП-5</div>
+        </div>
+      </div>
 
-        ${songs.length ? songs.map((song, i) => `
-          <div class="friend-song">
-            <div class="friend-rank ${i === 0 ? 'first' : ''}">
-              ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
-            </div>
-            <div class="friend-song-info">
-              <div class="friend-song-name">${cleanName(song.id).replace(/[&<>"']/g, '')}</div>
-              <div class="friend-song-meta">
-                ⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий
+      <div class="fd-section-title">🏆 Любимые треки</div>
+      <div class="fd-section-sub">Пять самых часто прослушиваемых композиций</div>
+
+      <div class="fd-track-list">
+        ${songs.length ? songs.map((song, i) => {
+          const plays = Number(song.plays) || 0;
+          const percent = Math.round(plays / maxPlays * 100);
+
+          return `
+            <div class="fd-track">
+              <div class="fd-number ${i === 0 ? 'first' : ''}">
+                ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
               </div>
+              <div class="fd-track-main">
+                <div class="fd-track-name">${escapeHTML(cleanName(song.id))}</div>
+                <div class="fd-track-meta">
+                  ⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий
+                </div>
+                <div class="fd-bar">
+                  <div class="fd-bar-fill" style="width:${percent}%"></div>
+                </div>
+              </div>
+              <div class="fd-plays">▶ ${plays}</div>
             </div>
-            <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
-          </div>
-        `).join('') : '<div class="friend-empty">Пока нет статистики</div>'}
+          `;
+        }).join('') : '<div class="fd-empty">🎧<br>Пока нет прослушанных треков</div>'}
+      </div>
+
+      <div class="fd-footer">
+        Статистика рассчитана по пяти самым популярным трекам
       </div>
     </div>
   `;
-
-  setMode('cards');
 }
+
 async function refreshFriendsView() {
   if (currentView !== 'friends') return;
 
