@@ -4093,31 +4093,162 @@ async function renderFriendsView() {
             : profile.icon;
 
           return `
-            <section class="friend-card" style="--friend-color:${profile.color}">
+            <section class="friend-card" data-profile-id="${profile.id}" style="--friend-color:${profile.color}">
               <div class="friend-heading">
-                <div class="friend-avatar">${avatar}</div>
+                <div class="friend-avatar" data-role="avatar">${avatar}</div>
                 <div>
-                  <h3>${escapeHTML(profile.name)}</h3>
+                  <h3 data-role="name">${escapeHTML(profile.name)}</h3>
                   <small>ТОП-5 любимых треков</small>
                 </div>
               </div>
-              ${songs.length ? songs.map((song, i) => `
-                <div class="friend-song">
-                  <div class="friend-rank ${i === 0 ? 'first' : ''}">${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}</div>
-                  <div class="friend-song-info">
-                    <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
-                    <div class="friend-song-meta">⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий</div>
+              <div data-role="songs">
+                ${songs.length ? songs.map((song, i) => `
+                  <div class="friend-song">
+                    <div class="friend-rank ${i === 0 ? 'first' : ''}">${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}</div>
+                    <div class="friend-song-info">
+                      <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
+                      <div class="friend-song-meta">⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий</div>
+                    </div>
+                    <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
                   </div>
-                  <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
-                </div>
-              `).join('') : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>'}
-              <div class="friend-updated">Обновлено: ${formatDate(row?.updated_at)}</div>
+                `).join('') : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>'}
+              </div>
+              <div class="friend-updated" data-role="updated">Обновлено: ${formatDate(row?.updated_at)}</div>
             </section>
           `;
         }).join('')}
       </div>
     </div>
   `;
+}
+async function refreshFriendsView() {
+  if (currentView !== 'friends') return;
+
+  // Не запускаем несколько одинаковых обновлений одновременно
+  if (refreshFriendsView.running) return;
+  refreshFriendsView.running = true;
+
+  try {
+    const db = window.MM_SOCIAL?.supabase();
+    if (!db) return;
+
+    const [statsResult, profilesResult] = await Promise.all([
+      db.from('music_top')
+        .select('profile_id, top_songs, updated_at')
+        .in('profile_id', ['owner', 'friend']),
+
+      db.from('music_public_profiles')
+        .select('profile_id, display_name, avatar')
+        .in('profile_id', ['owner', 'friend'])
+    ]);
+
+    if (statsResult.error || profilesResult.error) {
+      console.error(statsResult.error || profilesResult.error);
+      return;
+    }
+
+    const stats = statsResult.data || [];
+    const publicProfiles = profilesResult.data || [];
+
+    const defaults = [
+      { id: 'owner', name: 'Мой профиль', icon: '🎧' },
+      { id: 'friend', name: 'Профиль друга', icon: '🎵' }
+    ];
+
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;',
+      '"': '&quot;', "'": '&#39;'
+    })[c]);
+
+    const cleanName = id => String(id || 'Без названия')
+      .replace(/^\d+\.\s*/, '')
+      .replace(/\.(mp3|flac|wav|m4a|ogg)(?:_\d+)?$/i, '')
+      .replace(/_\d{5,}$/, '')
+      .trim();
+
+    const formatTime = seconds => {
+      seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      return h ? `${h} ч ${m} мин` : m ? `${m} мин ${s} сек` : `${s} сек`;
+    };
+
+    const formatDate = value => {
+      if (!value) return 'Пока нет данных';
+      const d = new Date(value);
+      return Number.isNaN(d.getTime())
+        ? 'Пока нет данных'
+        : d.toLocaleString('ru-RU', {
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+    };
+
+    defaults.forEach(profile => {
+      const card = cardsContainer.querySelector(
+        `[data-profile-id="${profile.id}"]`
+      );
+
+      if (!card) return;
+
+      const saved = publicProfiles.find(x => x.profile_id === profile.id);
+      const row = stats.find(x => x.profile_id === profile.id);
+
+      const name = saved?.display_name || profile.name;
+      const avatar = saved?.avatar || null;
+
+      const nameEl = card.querySelector('[data-role="name"]');
+      const avatarEl = card.querySelector('[data-role="avatar"]');
+      const songsEl = card.querySelector('[data-role="songs"]');
+      const updatedEl = card.querySelector('[data-role="updated"]');
+
+      if (nameEl) {
+        nameEl.textContent = name;
+        nameEl.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 250 });
+      }
+
+      if (avatarEl) {
+        avatarEl.innerHTML = avatar
+          ? `<img src="${escapeHTML(avatar)}" alt="">`
+          : profile.icon;
+      }
+
+      if (songsEl) {
+        const songs = Array.isArray(row?.top_songs)
+          ? row.top_songs.slice(0, 5)
+          : [];
+
+        songsEl.innerHTML = songs.length
+          ? songs.map((song, i) => `
+              <div class="friend-song">
+                <div class="friend-rank ${i === 0 ? 'first' : ''}">
+                  ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
+                </div>
+                <div class="friend-song-info">
+                  <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
+                  <div class="friend-song-meta">
+                    ⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий
+                  </div>
+                </div>
+                <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
+              </div>
+            `).join('')
+          : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>';
+      }
+
+      if (updatedEl) {
+        updatedEl.textContent = 'Обновлено: ' + formatDate(row?.updated_at);
+      }
+    });
+
+  } catch (e) {
+    console.error('Ошибка обновления друзей:', e);
+  } finally {
+    refreshFriendsView.running = false;
+  }
 }
 
 function startFriendsRealtime() {
@@ -4132,7 +4263,7 @@ function startFriendsRealtime() {
       table: 'music_top'
     }, (payload) => {
       console.log('ИЗМЕНЕНИЕ MUSIC_TOP:', payload);
-      if (currentView === 'friends') renderFriendsView();
+      if (currentView === 'friends') refreshFriendsView();
     })
     .on('postgres_changes', {
       event: '*',
@@ -4140,7 +4271,7 @@ function startFriendsRealtime() {
       table: 'music_public_profiles'
     }, (payload) => {
       console.log('ИЗМЕНЕНИЕ ПРОФИЛЯ:', payload);
-      if (currentView === 'friends') renderFriendsView();
+      if (currentView === 'friends') refreshFriendsView();
     })
     .subscribe((status) => {
       console.log('FRIENDS REALTIME:', status);
