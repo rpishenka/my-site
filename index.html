@@ -3051,49 +3051,61 @@ function saveAliases() {
   buildLibrary(); refreshAll(); showToast('Исполнители объединены, статистика пересчитана');
 }
 const BACKUP_KEYS = ['playStats', 'totalPlayTime', 'trackListenStats', 'profileData', 'favorites', 'playLog', 'trackOrder_v1', 'extraMembership', 'uiPrefs', 'artistAliasesText', 'volume', 'lastTrackId', 'lastTrackPos', 'achFlags', 'achSeen', 'meta_v1', 'lyrics_v1', 'gridOrder_v1', 'quests_v1', 'lyrSync_v1'];
-function exportBackup() {
+function mmCollectBackup() {
+  // Сначала переносим актуальные переменные из памяти в localStorage.
+  LS.set('playStats', playStats); LS.set('trackListenStats', trackListenStats);
+  LS.set('playLog', playLog); LS.set('quests_v1', QS); LS.set('profileData', profileData);
+  LS.set('favorites', favorites); LS.set('trackOrder_v1', trackOrder);
+  LS.set('extraMembership', extraMembership); LS.set('uiPrefs', prefs);
+  LS.set('achFlags', flags); LS.set('achSeen', achSeen); LS.set('meta_v1', meta);
+  LS.set('lyrics_v1', lyrics); LS.set('gridOrder_v1', gridOrder); LS.set('lyrSync_v1', lyrSync);
+  localStorage.setItem('totalPlayTime', String(Math.floor(Number(totalPlayTime) || 0)));
+  localStorage.setItem('artistAliasesText', aliasText || '');
+  const ls = {};
+  BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) ls[k] = v; });
+  return ls;
+}
+function mmApplyBackupMemory() {
+  playStats = LS.get('playStats', {});
+  totalPlayTime = Number(localStorage.getItem('totalPlayTime') || 0) || 0;
+  trackListenStats = LS.get('trackListenStats', {}); playLog = LS.get('playLog', []);
+  profileData = Object.assign({ name: 'Мой Профиль', avatar: null, bio: '' }, LS.get('profileData', {}));
+  favorites = LS.get('favorites', {}); trackOrder = LS.get('trackOrder_v1', {});
+  extraMembership = LS.get('extraMembership', {});
+  prefs = Object.assign({ sort: 'custom', hideDup: true, theme: 'violet' }, LS.get('uiPrefs', {})); prefs.hideDup = true;
+  flags = LS.get('achFlags', {}); achSeen = LS.get('achSeen', null);
+  meta = Object.assign({ covers: {}, names: {}, merge: {}, mergeNames: {}, tracks: {} }, LS.get('meta_v1', {}));
+  lyrics = LS.get('lyrics_v1', {}); gridOrder = LS.get('gridOrder_v1', {}); lyrSync = LS.get('lyrSync_v1', {});
+  QS = Object.assign({}, QS, LS.get('quests_v1', {}));
+  aliasText = localStorage.getItem('artistAliasesText') || DEFAULT_ALIASES;
+  statsCache = null;
+}
+async function exportBackup() {
   flag('backup'); persistTimes();
-  const data = { app: 'my-music', v: 1, date: new Date().toISOString(), ls: {} };
-  BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data.ls[k] = v; });
+  const data = { app: 'my-music', v: 2, date: new Date().toISOString(), profile_id: currentProfileId || null, ls: mmCollectBackup() };
   download('my-music-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(data), 'application/json');
+  if (currentProfileId) await saveCloudProfile();
 }
 $('backupInput').onchange = async (e) => {
   const f = e.target.files?.[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text());
-    if (d.app !== 'my-music' || !d.ls || typeof d.ls !== 'object' || Array.isArray(d.ls)) throw new Error('bad backup');
-    // Проверяем содержимое до изменения текущих данных.
-    for (const k of BACKUP_KEYS) if (k in d.ls && typeof d.ls[k] !== 'string') throw new Error('bad value');
-    if (!confirm('Полностью заменить текущую статистику и настройки данными из копии и отправить их в облако?')) return;
-
-    // Полное восстановление снимка без смешивания со старыми значениями.
+    if (d.app !== 'my-music' || !d.ls || typeof d.ls !== 'object' || Array.isArray(d.ls)) throw new Error('Файл не является копией my-music');
+    for (const k of Object.keys(d.ls)) if (BACKUP_KEYS.includes(k) && typeof d.ls[k] !== 'string') throw new Error('Повреждено поле ' + k);
+    if (!confirm('Полностью заменить статистику и настройки текущего профиля данными из копии и сохранить их в облако?')) return;
     for (const k of BACKUP_KEYS) localStorage.removeItem(k);
     for (const k of BACKUP_KEYS) if (typeof d.ls[k] === 'string') localStorage.setItem(k, d.ls[k]);
-
-    // Обновляем состояние в памяти перед отправкой в Supabase.
-    playStats = LS.get('playStats', {});
-    totalPlayTime = Number(localStorage.getItem('totalPlayTime') || 0) || 0;
-    trackListenStats = LS.get('trackListenStats', {});
-    playLog = LS.get('playLog', []);
-    profileData = Object.assign({ name: 'Мой Профиль', avatar: null, bio: '' }, LS.get('profileData', {}));
-    favorites = LS.get('favorites', {});
-    trackOrder = LS.get('trackOrder_v1', {});
-    extraMembership = LS.get('extraMembership', {});
-    prefs = Object.assign({ sort: 'custom', hideDup: true, theme: 'violet' }, LS.get('uiPrefs', {}));
-    flags = LS.get('achFlags', {});
-    QS = Object.assign({}, QS, LS.get('quests_v1', {}));
-    statsCache = null;
-
+    mmApplyBackupMemory();
     clearTimeout(cloudSaveTimer);
-    if (currentProfileId && typeof saveCloudProfile === 'function') {
-      const saved = await saveCloudProfile();
-      if (saved === false) throw new Error('cloud save failed');
+    if (currentProfileId) {
+      const ok = await saveCloudProfile();
+      if (!ok) throw new Error('Облако не приняло данные. Локальная копия восстановлена, но синхронизация не завершена.');
     }
-    showToast('Копия полностью восстановлена' + (currentProfileId ? ' и отправлена в облако' : ''));
-    location.reload();
+    applyTheme(); updateProfileUI(); buildLibrary(); refreshAll(); updateQuestBadge();
+    showToast('Копия восстановлена' + (currentProfileId ? ' и сохранена в облаке' : ' локально'));
   } catch (err) {
-    console.error('Ошибка восстановления резервной копии:', err);
-    showToast(err.message === 'cloud save failed' ? 'Локально восстановлено, но облако не сохранило данные. Проверь соединение и права Supabase.' : 'Не удалось загрузить копию: файл повреждён или имеет неверный формат.');
+    console.error('Ошибка импорта резервной копии:', err);
+    showToast(err.message || 'Не удалось загрузить резервную копию');
   } finally { e.target.value = ''; }
 };
 document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('mousedown', (e) => { if (e.target === o) o.classList.remove('active'); }));
@@ -5616,9 +5628,9 @@ function mmRenderProfileButton() {
   let b = $('mm-current-profile');
   if (!b) { b = document.createElement('button'); b.id = 'mm-current-profile'; document.body.appendChild(b); }
   b.textContent = 'Профиль: ' + (currentProfile?.display_name || 'выбран');
-  b.onclick = chooseProfile;
+  b.onclick = () => chooseProfile(true);
 }
-async function chooseProfile() {
+async function chooseProfile(force = false) {
   const overlay = $('mm-profile-overlay'), list = $('mm-profile-list');
   if (!MM_DB) { mmSetError('Не загрузилась библиотека Supabase. Обнови страницу.'); return null; }
   overlay.style.display = 'flex'; list.textContent = 'Загружаем профили...'; mmSetError('');
@@ -5629,6 +5641,14 @@ async function chooseProfile() {
   } catch (e) { list.textContent = 'Не удалось загрузить профили.'; mmSetError(e.message || 'Проверь таблицу music_profiles в Supabase.'); return null; }
   list.innerHTML = '';
   if (!rows.length) { list.textContent = 'В таблице music_profiles пока нет профилей.'; return null; }
+  const rememberedId = localStorage.getItem('mm_active_profile_id');
+  const remembered = !force && rememberedId ? rows.find(p => String(p.id) === String(rememberedId)) : null;
+  if (remembered) {
+    localStorage.setItem('mm_active_profile_id', String(remembered.id));
+    currentProfile = remembered; currentProfileId = remembered.id; window.MM_CURRENT_PROFILE = remembered;
+    overlay.style.display = 'none'; mmRenderProfileButton();
+    return remembered;
+  }
   return await new Promise(resolve => {
     rows.forEach(profile => {
       const card = document.createElement('button'); card.className = 'mm-profile-card';
@@ -5640,7 +5660,7 @@ async function chooseProfile() {
       card.onclick = async () => {
         const wasSelected = !!currentProfileId;
         if (wasSelected) await cloudSavePromise;
-        currentProfile = profile; currentProfileId = profile.id; window.MM_CURRENT_PROFILE = profile;
+        currentProfile = profile; currentProfileId = profile.id; window.MM_CURRENT_PROFILE = profile; localStorage.setItem('mm_active_profile_id', String(profile.id));
         overlay.style.display = 'none'; mmRenderProfileButton(); resolve(profile);
         if (wasSelected) {
           await loadCloudProfile();
@@ -5657,24 +5677,27 @@ function mmScheduleCloudSave() {
   clearTimeout(cloudSaveTimer); cloudSaveTimer = setTimeout(() => saveCloudProfile(), 1200);
 }
 async function saveCloudProfile() {
-  if (!currentProfileId || !MM_DB) return;
+  if (!currentProfileId || !MM_DB) return false;
   const profileId = currentProfileId;
+  // Собираем снимок прямо перед формированием строки, включая данные вне основных колонок.
+  const fullBackup = mmCollectBackup();
   const payload = {
     profile_id: profileId,
     play_stats: { ...playStats },
     track_listen_stats: JSON.parse(JSON.stringify(trackListenStats || {})),
-    play_log: [...(playLog || [])],
+    play_log: JSON.parse(JSON.stringify(playLog || [])),
     total_play_time: Number(totalPlayTime) || 0,
     quests: JSON.parse(JSON.stringify(QS || {})),
-    profile_data: { ...profileData },
+    profile_data: { ...profileData, __backup: fullBackup },
     updated_at: new Date().toISOString()
   };
   let saveOk = true;
-  cloudSavePromise = cloudSavePromise.then(async () => {
+  const task = async () => {
     const { error } = await MM_DB.from('music_profile_data').upsert(payload, { onConflict: 'profile_id' });
-    if (error) { saveOk = false; console.error('Ошибка облачного сохранения:', error); showToast('Не удалось синхронизировать статистику'); return; }
+    if (error) { saveOk = false; console.error('Ошибка облачного сохранения:', error); showToast('Ошибка Supabase: ' + (error.message || 'не удалось сохранить статистику')); return; }
     await mmUpdatePublicProfile(); await mmUpdateTop();
-  }).catch(e => { saveOk = false; console.error('Ошибка облачного сохранения:', e); });
+  };
+  cloudSavePromise = cloudSavePromise.then(task).catch(e => { saveOk = false; console.error('Ошибка облачного сохранения:', e); });
   await cloudSavePromise;
   return saveOk;
 }
@@ -5683,9 +5706,18 @@ async function loadCloudProfile() {
   const { data, error } = await MM_DB.from('music_profile_data').select('*').eq('profile_id', currentProfileId).maybeSingle();
   if (error) { console.error('Загрузка облачного профиля:', error); showToast('Не удалось загрузить облачные данные'); return; }
   if (data) {
-    playStats = data.play_stats || {}; trackListenStats = data.track_listen_stats || {}; playLog = data.play_log || [];
-    totalPlayTime = Number(data.total_play_time) || 0; QS = Object.assign(QS, data.quests || {});
-    profileData = Object.assign({ name: 'Мой Профиль', avatar: null, bio: '' }, data.profile_data || {});
+    const cloudProfileData = data.profile_data || {};
+    if (cloudProfileData.__backup && typeof cloudProfileData.__backup === 'object') {
+      for (const k of BACKUP_KEYS) {
+        if (typeof cloudProfileData.__backup[k] === 'string') localStorage.setItem(k, cloudProfileData.__backup[k]);
+        else localStorage.removeItem(k);
+      }
+      mmApplyBackupMemory();
+    }
+    playStats = data.play_stats || playStats || {}; trackListenStats = data.track_listen_stats || trackListenStats || {}; playLog = data.play_log || playLog || [];
+    totalPlayTime = Number(data.total_play_time) || totalPlayTime || 0; QS = Object.assign(QS, data.quests || {});
+    const cleanProfile = { ...cloudProfileData }; delete cleanProfile.__backup;
+    profileData = Object.assign({ name: 'Мой Профиль', avatar: null, bio: '' }, cleanProfile);
   } else {
     // Новый профиль не наследует локальную статистику предыдущего выбранного профиля.
     playStats = {}; trackListenStats = {}; playLog = []; totalPlayTime = 0;
