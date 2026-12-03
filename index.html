@@ -827,170 +827,28 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
 .pet-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18)}.pet-bar span{color:var(--text-dim);font-size:.82em;flex:1;min-width:200px}
 .pet-prev{animation:petPrev 1.6s ease-in-out infinite;font-size:2.6rem!important}@keyframes petPrev{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 /* питомцы */
-/* v11c: питомцы-животные */
-.pet{position:fixed;left:0;top:0;width:56px;height:56px;z-index:1850;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
-.pet.held{cursor:grabbing;z-index:1851}
-.pf{width:100%;height:100%;transform:rotate(var(--rot,0deg)) scaleX(var(--sx,1));transform-origin:50% 50%}
-.pf svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
-.pf .rig,.pf .lg,.pf .tl,.pf .hd,.pf .wg,.pf .tn,.pf .an,.pf .tg,.pf .ey{transform-box:fill-box}
-.pf .rig{transform-origin:50% 100%}.pf .lg{transform-origin:50% 8%}.pf .tl{transform-origin:100% 60%}.pf .hd{transform-origin:35% 85%}.pf .wg{transform-origin:50% 15%}.pf .tn{transform-origin:50% 0}.pf .an{transform-origin:50% 100%}.pf .tg{transform-origin:0 50%;transform:scaleX(0)}
-.pf .ey{transform-origin:50% 50%;animation:pBlink 4.6s infinite}
-@keyframes pBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.pf .tn{animation:pTn 1.6s ease-in-out infinite}@keyframes pTn{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-.pf .tl{animation:pTail 2s ease-in-out infinite}@keyframes pTail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
-.pf .an{animation:pTail 2.4s ease-in-out infinite}
-/* дыхание/покой */
-.a-idle .rig,.a-look .rig,.a-think .rig,.a-wave .rig,.a-eat .rig,.a-stuff .rig,.a-bamboo .rig,.a-meow .rig,.a-hoot .rig,.a-croak .rig,.a-sun .rig,.a-cling .rig,.a-hang .rig{animation:pBr 2.6s ease-in-out infinite}
-@keyframes pBr{50%{transform:scale(1.025,.965)}}
-.a-sit .rig,.a-dangle .rig{transform:rotate(-22deg)}.k-peng.a-sit .rig,.k-chick.a-sit .rig,.k-owl.a-sit .rig,.k-frog.a-sit .rig,.k-turtle.a-sit .rig,.k-octo.a-sit .rig,.k-ghost.a-sit .rig,.k-alien.a-sit .rig{transform:scale(1.04,.9)}
-.k-peng.a-dangle .rig,.k-chick.a-dangle .rig,.k-owl.a-dangle .rig,.k-frog.a-dangle .rig,.k-turtle.a-dangle .rig,.k-alien.a-dangle .rig{transform:rotate(-8deg)}
-.a-sit .lg.bk,.a-dangle .lg.bk{transform:rotate(-70deg) scaleY(.7)}
-.a-dangle .lg{animation:pDangle 1.5s ease-in-out infinite}.a-dangle .lg.b{animation-delay:-.75s}.a-dangle .lg.bk{transform:none}
-@keyframes pDangle{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(18deg)}}
-.a-dangle .sh,.a-air .sh,.a-fly .sh,.a-tumble .sh,.a-flip .sh,.a-held .sh,.a-boo .sh,.a-spin .sh{opacity:0}
-.a-lie .rig,.a-loaf .rig,.a-sleep .rig,.a-sun .rig,.a-happy .rig{transform:translateY(2px) scale(1.06,.72)}
-.a-lie .rig,.a-loaf .rig,.a-sleep .rig{animation:pLie 3s ease-in-out infinite}@keyframes pLie{50%{transform:translateY(2px) scale(1.07,.76)}}
-.a-lie .lg,.a-loaf .lg,.a-sleep .lg,.a-sun .lg{transform:scaleY(.35) rotate(-40deg)}
-.a-sleep .ey,.a-lie .ey,.a-loaf .ey,.a-happy .ey,.a-yawn .ey,.a-hide .ey,.a-dizzy .ey{animation:none;transform:scaleY(.12)}
-.a-sleep .hd{transform:rotate(16deg)}.a-sleep .tl,.a-lie .tl,.a-loaf .tl{animation-duration:4s}
-.a-happy .rig{animation:pHappy .3s ease-in-out infinite alternate}@keyframes pHappy{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}
-/* ходьба/бег */
-.a-walk .lg.a,.a-visit .lg.a,.a-follow .lg.a,.a-toCover .lg.a,.a-toWall .lg.a,.a-sneak .lg.a,.a-waddle .lg.a,.a-edgewalk .lg.a,.a-crawl .lg.a,.a-climb .lg.a,.a-descend .lg.a,.a-fetch .lg.a,.a-ballchase .lg.a{animation:pLeg .5s ease-in-out infinite}
-.a-walk .lg.b,.a-visit .lg.b,.a-follow .lg.b,.a-toCover .lg.b,.a-toWall .lg.b,.a-sneak .lg.b,.a-waddle .lg.b,.a-edgewalk .lg.b,.a-crawl .lg.b,.a-climb .lg.b,.a-descend .lg.b,.a-fetch .lg.b,.a-ballchase .lg.b{animation:pLeg .5s ease-in-out infinite reverse}
-.a-run .lg.a,.a-gallop .lg.a,.a-sprint .lg.a,.a-fetch .lg.a,.a-ballchase .lg.a{animation:pLegB .26s ease-in-out infinite}.a-run .lg.b,.a-gallop .lg.b,.a-sprint .lg.b,.a-fetch .lg.b,.a-ballchase .lg.b{animation:pLegB .26s ease-in-out infinite reverse}
-@keyframes pLeg{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}@keyframes pLegB{0%,100%{transform:rotate(42deg)}50%{transform:rotate(-42deg)}}
-.a-walk .rig,.a-follow .rig,.a-visit .rig,.a-toCover .rig,.a-toWall .rig,.a-crawl .rig,.a-climb .rig,.a-descend .rig,.a-waddle .rig{animation:pBob .5s ease-in-out infinite}
-.k-peng.a-waddle .rig,.k-peng.a-walk .rig{animation:pWaddle .7s ease-in-out infinite}@keyframes pWaddle{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-.a-run .rig,.a-fetch .rig,.a-ballchase .rig,.a-sprint .rig{animation:pBob .26s ease-in-out infinite}
-.a-gallop .rig{animation:pGallop .38s ease-in-out infinite}@keyframes pGallop{50%{transform:translateY(-5px) rotate(-6deg)}}
-@keyframes pBob{50%{transform:translateY(-2.5px)}}
-.a-sneak .rig{transform:scale(1.05,.8)}.a-sneak .hd{transform:translateY(5px)}
-.a-gallop .tl,.a-run .tl,.a-sprint .tl{animation-duration:.3s}
-.a-slide .rig{transform:rotate(80deg) translate(6px,2px)}.a-slide .lg{transform:rotate(-30deg)}
-.a-roll .rig{animation:pSpinC .8s linear infinite}@keyframes pSpinC{to{transform:rotate(360deg)}}
-.a-roll .rig,.a-spin .rig{transform-origin:50% 60%}
-.a-spin .rig,.k-ghost.a-spin .rig{animation:pSpinC .6s linear infinite}
-/* действия */
-.a-dance .rig,.a-tdance .rig{animation:pDance .5s ease-in-out infinite}@keyframes pDance{0%,100%{transform:translateY(0) rotate(-12deg)}25%{transform:translateY(-7px) scale(.95,1.06)}50%{transform:translateY(0) rotate(12deg)}75%{transform:translateY(-7px) scale(.95,1.06)}}
-.a-dance .hd,.a-tdance .hd{animation:pNod .5s ease-in-out infinite}@keyframes pNod{50%{transform:rotate(12deg)}}
-.a-dance .tl,.a-tdance .tl{animation-duration:.35s}.a-dance .lg.a{animation:pLeg .5s ease-in-out infinite}.a-dance .lg.b{animation:pLeg .5s ease-in-out infinite reverse}
-.a-tdance .tn{animation-duration:.4s}.a-dance .wg,.a-flap .wg{animation:pFlap .25s ease-in-out infinite alternate}
-.a-eat .hd,.a-stuff .hd,.a-bamboo .hd{animation:pEat .35s ease-in-out infinite}@keyframes pEat{0%,100%{transform:rotate(24deg) translateY(2px)}50%{transform:rotate(30deg) translateY(4px)}}
-.a-stuff .hd{transform-origin:50% 60%}
-.a-wave .lg.ft.b{animation:pWaveL .4s ease-in-out infinite alternate}@keyframes pWaveL{from{transform:rotate(-120deg)}to{transform:rotate(-80deg)}}
-.a-wave .wg{animation:pFlap .3s ease-in-out infinite alternate}
-.a-stretch .rig{animation:pStr 1.8s ease-in-out}@keyframes pStr{40%{transform:scale(.88,1.2)}70%{transform:scale(1.2,.82)}}
-.a-groom .hd{animation:pGroom .3s ease-in-out infinite alternate}@keyframes pGroom{from{transform:rotate(28deg) translate(-4px,6px)}to{transform:rotate(36deg) translate(-4px,8px)}}
-.a-scratch .lg.bk.b{animation:pScr .12s ease-in-out infinite alternate;transform-origin:50% 20%}.a-scratch .rig{transform:rotate(-8deg)}@keyframes pScr{from{transform:rotate(-70deg)}to{transform:rotate(-25deg)}}
-.a-dig .lg.ft{animation:pScr .14s ease-in-out infinite alternate}.a-dig .rig{transform:scale(1,.92) rotate(10deg)}.a-dig .hd{transform:rotate(30deg) translateY(4px)}
-.a-yawn .hd{animation:pYawn 1.6s ease-in-out}@keyframes pYawn{40%,70%{transform:rotate(-18deg) scale(1.1)}}
-.a-trip .rig{animation:pTrip .3s ease-out forwards}@keyframes pTrip{to{transform:rotate(80deg) translate(4px,3px)}}
-.a-trip .lg{transform:rotate(35deg)}
-.a-land .rig{animation:pLand .45s ease-out}@keyframes pLand{0%{transform:scale(1.2,.7)}60%{transform:scale(.95,1.08)}}
-.a-dizzy .rig{animation:pDiz .5s ease-in-out infinite alternate}@keyframes pDiz{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
-.a-pounce .rig{transform:scale(1.1,.76) translateX(-2px)}.a-pounce .tl{animation-duration:.14s}.a-pounce .hd{transform:translateY(3px)}
-.a-hide .hd{transform:scale(.05) translateX(-14px)}.a-hide .lg{transform:scaleY(.25)}.a-hide .rig{transform:scale(.82,.8)}
-.a-rear .rig{transform:rotate(-42deg);transform-origin:30% 100%}.a-rear .lg.ft{transform:rotate(-50deg)}
-.a-fire .hd{transform:rotate(-14deg)}.a-roar .hd,.a-howl .hd{animation:pRoar 1.5s ease-in-out}@keyframes pRoar{30%,80%{transform:rotate(-34deg)}}
-.a-bark .hd,.a-meow .hd{animation:pBark .3s ease-in-out 3}@keyframes pBark{50%{transform:rotate(-12deg) translateY(-2px)}}
-.a-peck .hd{animation:pPeck .45s ease-in-out infinite}@keyframes pPeck{0%,100%{transform:rotate(0)}50%{transform:rotate(38deg) translateY(4px)}}
-.a-headspin .hd{animation:pHs 1.5s ease-in-out}@keyframes pHs{20%,80%{transform:scaleX(-1)}50%{transform:scaleX(-1) rotate(8deg)}}
-.a-tongue .tg{animation:pTg .9s ease-out}@keyframes pTg{0%,100%{transform:scaleX(0)}35%,55%{transform:scaleX(1)}}
-.a-croak .hd{animation:pBark .3s ease-in-out 3}.a-zap .an{animation:pTail .1s infinite}.a-beam .rig{animation:pFloat 1.2s ease-in-out infinite}
-.a-boo .rig{animation:pBoo 1.4s ease-in-out}@keyframes pBoo{30%,70%{transform:scale(1.35)}}
-.a-ink .rig{animation:pStr 1.4s ease-in-out}.a-flip .rig{animation:pSpinC .6s linear infinite;transform-origin:50% 55%}
-/* воздух/полёт/стена */
-.a-air .lg.a,.a-held .lg.a{transform:rotate(40deg)}.a-air .lg.b,.a-held .lg.b{transform:rotate(-40deg)}.a-air .rig{transform:scale(.94,1.1)}.a-air .tl{animation-duration:.4s}
-.a-tumble .rig{animation:pSpinC .5s linear infinite;transform-origin:50% 55%}
-.a-held .rig{animation:pHeld .4s ease-in-out infinite alternate}@keyframes pHeld{from{transform:rotate(-14deg) scale(1.06)}to{transform:rotate(14deg) scale(1.06)}}
-.a-held .lg{animation:pLegB .22s linear infinite}
-.a-fly .wg{animation:pFlap .22s ease-in-out infinite alternate}@keyframes pFlap{from{transform:rotate(-38deg) scaleY(1)}to{transform:rotate(30deg) scaleY(.6)}}
-.a-fly .rig{animation:pFloat 1.8s ease-in-out infinite}@keyframes pFloat{50%{transform:translateY(-3px) rotate(3deg)}}
-.a-fly .lg{transform:rotate(30deg)}.k-ghost.a-fly .rig{animation:pFloat 2.4s ease-in-out infinite}
-.a-cling .lg.a{transform:rotate(-30deg)}.a-cling .lg.b{transform:rotate(30deg)}
-.a-hang .rig{transform-origin:50% 0;animation:pSwing 1.8s ease-in-out infinite}@keyframes pSwing{50%{transform:rotate(8deg)}}
-.pbub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:18px;line-height:1;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 1px 3px #000a;font-weight:700;color:#fff}
+.pet{position:fixed;left:0;top:0;width:44px;height:44px;z-index:950;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;--dir:1}
+.pet.held{cursor:grabbing;z-index:951}
+.pf{transform:scaleX(var(--dir));transform-origin:50% 100%}
+.pe{display:block;font-size:34px;line-height:44px;width:44px;text-align:center;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.pf.a-walk .pe{animation:pWalk .5s ease-in-out infinite}.pf.a-run .pe{animation:pWalk .26s ease-in-out infinite}.pf.a-follow .pe{animation:pWalk .36s ease-in-out infinite}.pf.a-visit .pe{animation:pWalk .42s ease-in-out infinite}
+@keyframes pWalk{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+.pf.a-idle .pe,.pf.a-look .pe,.pf.a-think .pe{animation:pBreath 2.4s ease-in-out infinite}.pf.a-sit .pe{animation:pSit 3s ease-in-out infinite}
+@keyframes pBreath{50%{transform:scale(1.04,.97)}}@keyframes pSit{50%{transform:scale(1.03,.9)}0%,100%{transform:scale(1,.88)}}
+.pf.a-sleep .pe{animation:pSleep 2.8s ease-in-out infinite;opacity:.8}@keyframes pSleep{0%,100%{transform:rotate(-14deg) scale(1,.92)}50%{transform:rotate(-10deg) scale(1.03,.88)}}
+.pf.a-spin .pe{animation:pSpin .6s linear infinite}@keyframes pSpin{to{transform:rotate(360deg)}}
+.pf.a-dance .pe{animation:pDance .5s ease-in-out infinite}@keyframes pDance{0%,100%{transform:translateY(0) rotate(-12deg) scaleX(1)}25%{transform:translateY(-9px) rotate(0) scaleX(.9)}50%{transform:translateY(0) rotate(12deg) scaleX(1)}75%{transform:translateY(-9px) rotate(0) scaleX(.9)}}
+.pf.a-eat .pe{animation:pEat .35s ease-in-out infinite}@keyframes pEat{50%{transform:translateY(3px) scale(1.06,.92)}}
+.pf.a-wave .pe{animation:pWave .45s ease-in-out infinite}@keyframes pWave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg) translateY(-3px)}}
+.pf.a-stretch .pe{animation:pStretch 1.8s ease-in-out}@keyframes pStretch{40%{transform:scale(.85,1.22)}70%{transform:scale(1.2,.82)}}
+.pf.air .pe{animation:pAir .3s ease-in-out infinite alternate}@keyframes pAir{from{transform:scale(.92,1.14)}to{transform:scale(.88,1.18) rotate(4deg)}}
+.pet.held .pe{animation:pHeld .5s ease-in-out infinite alternate!important}@keyframes pHeld{from{transform:rotate(-16deg) scale(1.15)}to{transform:rotate(16deg) scale(1.15)}}
+.pbub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:20px;line-height:1;opacity:0;pointer-events:none;white-space:nowrap}
 .pbub.show{animation:pBub 1.6s ease-in-out infinite;opacity:1}@keyframes pBub{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
-.pet.low .pbub{bottom:auto;top:100%}
-.pet-menu.d{bottom:auto;top:52px}
-.pet-ball{position:fixed;left:0;top:0;width:24px;height:24px;font-size:22px;line-height:24px;text-align:center;z-index:1849;pointer-events:none;will-change:transform}
-.pet-prev svg{width:68px;height:68px;overflow:visible}.pet-prev{font-size:0!important}
 .pet-menu{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;background:rgba(24,20,38,.96);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(14px);animation:fadeUp .2s;z-index:2;cursor:default}
 .pet-menu.l{left:0;transform:none}.pet-menu.r{left:auto;right:0;transform:none}
 .pet-menu b{font-size:.78rem;color:var(--text-dim);text-align:center;padding:2px 6px}.pet-menu button{background:rgba(255,255,255,.07);border:0;color:#fff;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;font-size:.84rem;text-align:left}.pet-menu button:hover{background:rgba(var(--accent-rgb),.5)}
 @media(max-width:700px){.story-btn.top{top:70px;right:20px}}
-/* v10: слайды, вкладки заданий, общий лоск */
-.st-parts{position:absolute;inset:0;pointer-events:none;overflow:hidden}.st-parts i{position:absolute;width:calc(8px * var(--z));height:calc(8px * var(--z));border-radius:50%;background:hsl(calc(var(--h) + 40) 95% 80%/.55);box-shadow:0 0 14px hsl(var(--h) 95% 70%/.7);animation:stDrift 16s ease-in-out infinite alternate}
-@keyframes stDrift{from{transform:translate(0,0)}to{transform:translate(60px,-120px)}}
-.st-x.snd{right:64px}.st-prog{right:120px}
-.st-eq{display:flex;gap:5px;align-items:flex-end;height:34px;margin-top:4px}.st-eq i{width:6px;border-radius:3px;background:#fff;height:100%;transform-origin:bottom;animation:stEq .9s ease-in-out infinite alternate}
-.st-eq i:nth-child(2){animation-delay:-.3s}.st-eq i:nth-child(3){animation-delay:-.6s}.st-eq i:nth-child(4){animation-delay:-.15s}.st-eq i:nth-child(5){animation-delay:-.45s}@keyframes stEq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-.st-row{position:relative;overflow:hidden}.st-row u{position:absolute;left:0;bottom:0;height:3px;width:var(--w);background:linear-gradient(90deg,hsl(var(--h) 90% 60%),#fff);border-radius:0 3px 0 0;transform-origin:left;animation:stGrow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + .3s)}@keyframes stGrow{from{transform:scaleX(0)}}
-.st-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px;margin-top:6px}.st-tiles>div{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:14px 8px}
-.st-tiles span{font-size:1.6rem;display:block}.st-tiles b{display:block;font-size:2rem;font-weight:900;line-height:1.1}.st-tiles small{color:rgba(255,255,255,.7);font-size:.74rem}
-.st-recs.small b{font-size:clamp(1.6rem,6vw,2.4rem)}.st-recs.small{gap:10px;margin-top:0}.st-recs.small>div{min-width:90px}
-.st-cats{display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px;margin-top:10px}.st-cats>div{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;text-align:left;font-size:.85rem}
-.st-cats u{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}.st-cats u i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,hsl(var(--h) 90% 60%),#fff);transform-origin:left;animation:stGrow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:inherit}.st-cats b{text-align:right}
-.st-pets{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;max-width:560px;margin-top:6px}.st-pets>div span{display:block;font-size:2.8rem;animation:stPet 1.4s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}.st-pets small{font-size:.7rem;color:rgba(255,255,255,.7)}
-@keyframes stPet{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
-.st-t{text-shadow:0 4px 30px rgba(0,0,0,.35)}
-/* вкладки заданий */
-.q-tabs{display:flex;gap:8px;margin:4px 0 18px;padding:5px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--border);width:fit-content;max-width:100%;overflow:auto}
-.q-tab{border:0;background:transparent;color:var(--text-dim);padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;font-size:.92rem;transition:.2s;position:relative;white-space:nowrap}
-.q-tab:hover{color:#fff;background:rgba(255,255,255,.06)}.q-tab.on{color:#fff;background:var(--accent-gradient);box-shadow:0 6px 20px rgba(var(--accent-rgb),.4)}
-.q-tab i{font-style:normal;background:#fbbf24;color:#1a1030;border-radius:10px;padding:1px 7px;font-size:.72rem;margin-left:7px;font-weight:800;animation:claimPulse 1.4s infinite}
-.q-body{animation:fadeUp .35s both}
-.q-day{padding:14px 18px 10px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid var(--border);margin-bottom:18px}
-.qd-top{display:flex;justify-content:space-between;margin-bottom:10px}.qd-top span{color:var(--text-dim)}
-.qd-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.qd-seg i{height:10px;border-radius:6px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.qd-seg i.on{background:linear-gradient(90deg,#34d399,#22d3ee);box-shadow:0 0 14px rgba(52,211,153,.5)}.qd-seg i.rdy{background:linear-gradient(90deg,#fbbf24,#f97316);animation:claimPulse 1.4s infinite}
-.qd-lab{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;margin-top:6px;font-size:1rem}
-.q-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:26px}
-.q-tile{padding:16px 12px;border-radius:16px;text-align:center;background:linear-gradient(145deg,rgba(var(--accent-rgb),.2),rgba(255,255,255,.04));border:1px solid var(--border);animation:fadeUp .5s backwards;transition:transform .25s,box-shadow .25s}
-.q-tile:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 30px rgba(var(--accent-rgb),.25)}.q-tile span{font-size:1.7rem;display:block}.q-tile b{font-size:1.9rem;display:block;line-height:1.15}.q-tile small{color:var(--text-dim)}
-/* общий лоск */
-.view-in{animation:viewIn .38s cubic-bezier(.2,.8,.2,1)}@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
-.nav-item{position:relative}.nav-item:hover{transform:translateX(3px)}.nav-item.active::before{content:'';position:absolute;left:-4px;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--accent-gradient);box-shadow:0 0 10px rgba(var(--accent-rgb),.8)}
-.pill{transition:transform .15s,background .2s,box-shadow .2s}.pill:hover{transform:translateY(-1px)}.pill.on{box-shadow:0 4px 16px rgba(var(--accent-rgb),.35)}
-.player .btn:hover{transform:scale(1.12)}.player .btn:active{transform:scale(.92)}
-.to-top{position:absolute;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(30,26,46,.85);backdrop-filter:blur(10px);color:#fff;font-size:1.2rem;cursor:pointer;z-index:50;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:.25s;box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.to-top.on{opacity:1;transform:none;pointer-events:auto}.to-top:hover{background:var(--accent-gradient);transform:translateY(-3px)}
-::selection{background:rgba(var(--accent-rgb),.5)}
-.shop-item .qbtn:not(:disabled):active,.qbtn:not(:disabled):active{transform:scale(.94)}
-.st-big{padding:0 .1em .06em}.sc .big{padding-right:.06em}
-/* v11a */
-.st-vol{position:absolute;top:19px;right:112px;width:86px;z-index:5;accent-color:#fff;cursor:pointer;height:4px}.st-prog{right:216px!important}
-.st-bg::after{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0,hsl(var(--h) 90% 60%/.16) 12%,transparent 30%,hsl(calc(var(--h) + 60) 90% 60%/.12) 55%,transparent 75%);animation:stSpin 50s linear infinite;pointer-events:none}@keyframes stSpin{to{transform:rotate(360deg)}}
-.st-wd{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:8px}.st-wd>div{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%}
-.st-wd i{display:block;width:34px;height:calc(10px + var(--v) * 130px);border-radius:10px 10px 4px 4px;background:linear-gradient(0deg,hsl(var(--h) 80% 45%),hsl(calc(var(--h) + 40) 95% 72%));transform-origin:bottom;animation:stBar .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
-.st-wd .pk i{background:#fff;box-shadow:0 0 20px #fff}.st-wd small{font-size:.78rem;color:rgba(255,255,255,.7)}.st-wd .pk small{color:#fff;font-weight:800}
-.st-big{overflow-wrap:anywhere}.st-moon{font-size:6rem;position:relative;animation:stIn .75s both,float2 4s ease-in-out .8s infinite;filter:drop-shadow(0 0 40px rgba(250,240,160,.5))}
-.st-moon b{position:absolute;font-size:1.4rem;color:#fef9c3;animation:twinkle 1.6s ease-in-out infinite}.st-moon b:nth-child(1){left:-30px;top:6px}.st-moon b:nth-child(2){right:-36px;top:30px;animation-delay:-.5s}.st-moon b:nth-child(3){right:-8px;bottom:-8px;animation-delay:-1s}
-@keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
-.st-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:520px;margin-top:8px}
-.st-badges>div{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px 12px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
-.st-badges span{display:block;font-size:2.6rem;animation:stPet 2.4s ease-in-out infinite}.st-badges b{display:block;font-size:1.05rem;margin-top:4px}.st-badges small{color:rgba(255,255,255,.7);font-size:.78rem}
-.rs-opt{display:flex;gap:14px;align-items:flex-start;padding:14px;margin:10px 0;border:1px solid var(--border);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.04);transition:.2s}.rs-opt:hover{border-color:rgba(var(--accent-rgb),.5)}
-.rs-opt input{width:20px;height:20px;margin-top:3px;accent-color:#f87171;flex:none}.rs-opt b{display:block}.rs-opt small{color:var(--text-dim)}.rs-opt:has(input:checked){border-color:#f87171;background:rgba(248,113,113,.1)}
-.danger{background:rgba(248,113,113,.18)!important;border:1px solid rgba(248,113,113,.5)!important;color:#fecaca!important}.btn-stats.danger{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;color:#fff!important}
-.dcell{display:flex;flex-direction:column;align-items:center;gap:4px}.dcell small{font-size:.62rem;color:var(--text-dim);text-transform:uppercase}.dcell.we small{color:#f9a8d4}.dcell.today small{color:#fff;font-weight:800}
-/* v11b: игры */
-.gm-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
-.gm-card{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.05);cursor:pointer;transition:.25s;animation:fadeUp .45s backwards}
-.gm-card:hover{transform:translateY(-4px);border-color:rgba(var(--accent-rgb),.6);box-shadow:0 14px 34px rgba(var(--accent-rgb),.25)}.gm-card.ready{border-color:rgba(251,191,36,.5);background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(255,255,255,.04))}
-.gm-card>span{font-size:2.4rem}.gm-card b{display:block}.gm-card small{display:block;color:var(--text-dim);margin:2px 0 4px}.gm-card em{font-style:normal;font-size:.76rem;color:#fbbf24;font-weight:700}
-.gm-q{text-align:center;margin:14px 0}.gm-cv{width:120px;height:120px;border-radius:16px;margin:0 auto 10px;overflow:hidden;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 14px 40px rgba(0,0,0,.4)}.gm-cv img{width:100%;height:100%;object-fit:cover}.gm-q h3{font-size:1.4rem}.gm-q small{color:var(--text-dim)}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:14px auto}.mem-c{aspect-ratio:1;perspective:600px;cursor:pointer}
-.mem-c .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.mem-c.open .in,.mem-c.done .in{transform:rotateY(180deg)}
-.mem-c .bk,.mem-c .fr{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.mem-c .bk{background:var(--accent-gradient);font-size:1.8rem;color:#fff8;box-shadow:inset 0 0 20px rgba(0,0,0,.25)}.mem-c .fr{transform:rotateY(180deg);background:rgba(255,255,255,.12);font-size:2.2rem}.mem-c .fr img{width:100%;height:100%;object-fit:cover}
-.mem-c.done{animation:memDone .5s}.mem-c.done .fr{box-shadow:0 0 18px #34d399;outline:2px solid #34d399}@keyframes memDone{50%{transform:scale(1.08)}}
-.rh{max-width:380px;margin:8px auto}.rh-top{display:flex;justify-content:space-between;font-size:1.1rem;margin-bottom:8px}
-.rh-field{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(var(--accent-rgb),.15));border:1px solid var(--border);touch-action:none;user-select:none}
-.rh-lane{position:relative;border-right:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .08s}.rh-lane.flash{background:rgba(255,255,255,.18)}.rh-lane u{position:absolute;bottom:16px;left:0;right:0;text-align:center;text-decoration:none;color:#fff7;font-weight:800;z-index:2}
-.rh-line{position:absolute;left:0;right:0;height:3px;background:#fff;box-shadow:0 0 16px #fff;z-index:1;pointer-events:none}
-.rh-n{position:absolute;left:12%;width:76%;height:26px;border-radius:13px;opacity:0;top:0;box-shadow:0 0 16px currentColor}.rh-n.l0{background:#f472b6;color:#f472b6}.rh-n.l1{background:#fbbf24;color:#fbbf24}.rh-n.l2{background:#34d399;color:#34d399}.rh-n.l3{background:#60a5fa;color:#60a5fa}
-.rh-fx{position:absolute;top:56%;transform:translateX(-50%);font-size:.8rem;color:#fff;z-index:3;pointer-events:none;animation:rhFx .6s forwards;text-shadow:0 0 8px #000}@keyframes rhFx{to{transform:translate(-50%,-34px);opacity:0}}
 </style>
 </head>
 <body>
@@ -1040,19 +898,8 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
     <div class="set-hint">Сохраняет в файл профиль, статистику, избранное, порядок треков и настройки (сами аудиофайлы остаются в памяти браузера).</div>
     <div class="row"><button class="raw-stats-btn" onclick="exportBackup()">⬇ Скачать копию</button><button class="raw-stats-btn" onclick="document.getElementById('backupInput').click()">⬆ Загрузить копию</button></div>
     <input type="file" id="backupInput" accept=".json,application/json" hidden>
-    <label class="set-label">Сброс данных</label>
-    <div class="set-hint">Можно обнулить профиль с заданиями и/или статистику песен. Сами треки останутся.</div>
-    <div class="row"><button class="raw-stats-btn danger" onclick="openReset()">🧹 Обнулить данные…</button></div>
   </div>
 </div>
-<div class="modal-overlay" id="resetModal"><div class="modal-content">
-  <button class="modal-close" onclick="closeModal('resetModal')">✕</button>
-  <h2>🧹 Обнуление данных</h2>
-  <div class="set-hint">Отметьте, что сбросить. Файлы треков, названия, обложки и тексты не удаляются.</div>
-  <label class="rs-opt"><input type="checkbox" id="rsProfile"><div><b>Профиль и задания</b><small>Имя, статус, аватар, ноты, магазин, питомцы, серии, достижения</small></div></label>
-  <label class="rs-opt"><input type="checkbox" id="rsSongs"><div><b>Данные о песнях</b><small>Прослушивания, время, история запусков, «Недавние»</small></div></label>
-  <div class="row"><button class="btn-stats danger" onclick="doReset()">Обнулить выбранное</button><button class="raw-stats-btn" onclick="closeModal('resetModal')">Отмена</button></div>
-</div></div>
 
 <!-- Текст песни -->
 <div class="modal-overlay" id="lyrModal">
@@ -1114,10 +961,7 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
 
 <div class="story" id="story" aria-label="Слайды итогов">
   <div class="st-bg"><i></i><i></i><i></i></div>
-  <div class="st-parts"></div>
   <div class="st-prog" id="stProg"></div>
-  <input type="range" class="st-vol" id="stVol" min="0" max="1" step="0.02" title="Громкость музыки в слайдах" aria-label="Громкость">
-  <button class="st-x snd" id="stSnd" onclick="stToggleSnd()" aria-label="Звук">🔊</button>
   <button class="st-x" onclick="closeStory()" aria-label="Закрыть">✕</button>
   <div class="st-slide" id="stSlide"></div>
   <div class="st-nav" id="stNav"></div>
@@ -1151,6 +995,9 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
       <div class="nav-item" data-view="artists" onclick="openView('artists')"><span>🎤</span><span class="nm">Исполнители</span><span class="count" id="count-artists">0</span></div>
       <div class="nav-item" data-view="albums" onclick="openView('albums')"><span>💿</span><span class="nm">Альбомы</span><span class="count" id="count-albums">0</span></div>
       <div class="nav-item" data-view="quests" onclick="openView('quests')"><span>🎯</span><span class="nm">Задания</span><span class="count" id="count-quests" style="color:#fbbf24"></span></div>
+      <div class="nav-item" data-view="friends" onclick="openView('friends')">
+  <span>👥</span><span class="nm">Друзья</span>
+</div>
     </div>
     <div class="nav-section">
       <div class="nav-title">Плейлисты</div>
@@ -1178,7 +1025,6 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
       <strong>✎ Изменение</strong>
       <span class="hint" id="editHint"></span>
       <span class="sel-acts" id="selActs"><b id="selInfo"></b><button onclick="bulkArtist()">🎤 Исполнитель</button><button onclick="bulkAlbum()">💿 Альбом</button><button onclick="bulkCover()">🖼 Обложка</button><button onclick="selClear()" title="Снять выделение">✕</button></span>
-      <button id="albCoverAll" onclick="albumCoverToAll()" style="display:none" title="Убрать отдельные обложки у треков альбома — у всех будет обложка альбома">🖼 Обложка альбома → всем трекам</button>
       <button onclick="selAll()" title="Выделить все треки списка">☑ Все</button>
       <button class="primary" onclick="addSingleTracks()" title="Добавить файлы с компьютера">＋ Треки</button>
       <button onclick="resetOrder()" title="Вернуть порядок по названию файлов">↺ Порядок</button>
@@ -1280,7 +1126,6 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
 </div></div>
 <div class="av-lb" id="avLB" onclick="closeAvatar()"><img id="avLBImg" alt=""></div>
 <datalist id="dlArtists"></datalist><datalist id="dlAlbums"></datalist>
-<div class="modal-overlay" id="gameModal"><div class="modal-content wide"><button class="modal-close" onclick="gmClose()">✕</button><h2 id="gmTitle">🎮 Мини-игры</h2><div id="gmBody"></div></div></div>
 <div class="modal-overlay" id="quizModal"><div class="modal-content wide"><button class="modal-close" onclick="quizClose()">✕</button><h2>🎯 Угадай мелодию</h2><div id="quizBody"></div></div></div>
 <div class="modal-overlay" id="mergeModal">
   <div class="modal-content wide">
@@ -1293,139 +1138,7 @@ body.edit-mode .row-actions button[data-act=edit]{background:rgba(var(--accent-r
 </div>
 <audio id="audio"></audio>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-// ПОДКЛЮЧЕНИЕ SUPABASE
-const SUPABASE_URL = 'https://bdwwoihibfzphkunxpyd.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Mn7_iVjJZx7ZvA-8IyDMKg_Ut_SJ-CC';
-
-window.MM_SUPABASE = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-// ============================================
-// ВЫБОР ПРОФИЛЯ
-// ============================================
-let currentProfileId = localStorage.getItem('currentProfileId');
-
-async function chooseProfile() {
-  const { data, error } = await window.MM_SUPABASE
-    .from('music_profiles')
-    .select('owner, display_name');
-
-  if (error || !data || !data.length) {
-    alert('Не удалось загрузить список профилей');
-    return false;
-  }
-
-  const choice = prompt(
-    'Кто сейчас слушает музыку?\n\n' +
-    '1 — Мой профиль\n' +
-    '2 — Профиль друга'
-  );
-
-  const selected = choice === '1' ? 'owner'
-                 : choice === '2' ? 'friend'
-                 : null;
-
-  if (!selected) return false;
-
-  currentProfileId = selected;
-  localStorage.setItem('currentProfileId', selected);
-
-  return true;
-}
-// ============================================
-// ЗАГРУЗКА И СОХРАНЕНИЕ ДАННЫХ ПРОФИЛЯ
-// ============================================
-
-
-async function loadCloudProfile() {
-  const { data, error } = await window.MM_SUPABASE
-    .from('music_profile_data')
-    .select('*')
-    .eq('profile_id', currentProfileId)
-    .maybeSingle();
-
-  if (error) {
-    console.error('Ошибка загрузки профиля:', error);
-    showToast('Не удалось загрузить облачные данные');
-    return;
-  }
-
-  if (data) {
-    playStats = data.play_stats || {};
-    trackListenStats = data.track_listen_stats || {};
-    playLog = data.play_log || [];
-    totalPlayTime = Number(data.total_play_time) || 0;
-    QS = data.quests || {};
-    profileData = Object.assign(
-      { name: 'Мой Профиль', avatar: null, bio: '' },
-      data.profile_data || {}
-    );
-  } else if (currentProfileId === 'friend') {
-    playStats = {};
-    trackListenStats = {};
-    playLog = [];
-    totalPlayTime = 0;
-    QS = {};
-    profileData = { name: 'Профиль друга', avatar: null, bio: '' };
-  }
-
-  LS.set('playStats', playStats);
-  LS.set('trackListenStats', trackListenStats);
-  LS.set('playLog', playLog);
-  LS.set('quests_v1', QS);
-  LS.set('profileData', profileData);
-  localStorage.setItem('totalPlayTime', String(totalPlayTime));
-
-  statsCache = null;
-  updateProfileUI();
-
-  if (!data && currentProfileId === 'owner') {
-    await saveCloudProfile();
-  }
-}
-
-
-
-let cloudSavePromise = Promise.resolve();
-
-async function saveCloudProfile() {
-  if (!currentProfileId) return;
-
-  const profileId = currentProfileId;
-
-  const statsSnapshot = {
-  play_stats: { ...playStats },
-  track_listen_stats: JSON.parse(JSON.stringify(trackListenStats)),
-  play_log: [...playLog],
-  total_play_time: totalPlayTime,
-  quests: JSON.parse(JSON.stringify(QS)),
-  profile_data: { ...profileData }
-};
-
-const payload = {
-  profile_id: profileId,
-  ...statsSnapshot,
-  updated_at: new Date().toISOString()
-};
-
-  cloudSavePromise = cloudSavePromise.then(async () => {
-    const { error } = await window.MM_SUPABASE
-      .from('music_profile_data')
-      .upsert(payload, { onConflict: 'profile_id' });
-
-    if (error) {
-      console.error('Ошибка сохранения профиля:', error);
-      showToast('Не удалось синхронизировать данные. Они остались на устройстве.');
-    }
-  });
-
-  await cloudSavePromise;
-}
-
 // =====================================================================
 // БАЗА ДАННЫХ — без изменений (имя, версия, хранилище те же)
 // =====================================================================
@@ -1487,20 +1200,7 @@ let lyrTrack = null, lyrEdit = false, achTab = 'all';
 let lyrSync = LS.get('lyrSync_v1', {});                                       // {id: {a: сек начала пения, b: сек конца}}
 // Задания 2.0: ноты (валюта), сундуки, серия, магазин. Отдельный ключ — старую память не трогает.
 let QS = Object.assign({ coins: 0, earned: 0, set: {}, days: {}, claimed: {}, notified: {}, chest: {}, rr: {}, streak: { n: 0, last: null, best: 0 }, freezes: 0, owned: [], frame: null, title: null, weekDone: {}, weeksDone: 0, chests: 0, totalClaims: 0, bought: 0, rerolls: 0, miles: [], mix: {}, wheel: {}, spins: 0, perfect: 0, perfectDays: {}, quizBest: 0, quizTotal: 0, quizGames: 0, quizPerfect: 0, rankSeen: -1, boost: 0, tickets: 0, nameFx: null, clickFx: null, vzPal: null, gift: {}, boxes: 0, petsAct: [], petsOn: true, petPos: {} }, LS.get('quests_v1', {}));
-const saveQ = () => {
-  LS.set('quests_v1', QS);
-
-  try {
-    updateRankUI();
-  } catch (e) {}
-
-  if (currentProfileId) {
-    clearTimeout(window.cloudSaveTimer);
-    window.cloudSaveTimer = setTimeout(() => {
-      saveCloudProfile();
-    }, 1500);
-  }
-};
+const saveQ = () => { LS.set('quests_v1', QS); try { updateRankUI(); } catch (e) {} };
 const saveMeta = () => LS.set('meta_v1', meta);
 const albumKeyOf = (t) => { const k = normName(t.album || ''); return (meta.merge && meta.merge[k]) || k; };
 const hueOf = (s) => { s = String(s || ''); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; };
@@ -1778,7 +1478,6 @@ function achievements(s) {
   ];
 }
 function showAchToast(a) {
-  petCheer();
   const t = document.createElement('div'); t.className = 'ach-toast';
   t.innerHTML = `<span class="ic">${a.ic}</span><div><b>Достижение · ${TIERS[a.tier][0]}</b>${esc(a.n)}<br><small style="color:#bbb">${esc(a.d)}</small></div>`;
   $('toast-container').appendChild(t); trimToasts(); confetti();
@@ -1800,6 +1499,7 @@ function renderAch() {
   $('achTabs').innerHTML = [['all', 'Все']].concat(Object.entries(ACATS)).map(([k, v]) => `<button class="pill${achTab === k ? ' on' : ''}" onclick="achTab='${k}';renderAch()">${v}</button>`).join('');
   $('achCards').innerHTML = list.filter(a => achTab === 'all' || a.cat === achTab).sort((a, b) => b.ok - a.ok).map(a => `<div class="ach-card${a.ok ? ' ok' : ''} b-${TCLS[a.tier]}"><span class="tier tier-${TCLS[a.tier]}">${TIERS[a.tier][0]}</span><span class="ic">${a.ic}</span><b>${esc(a.n)}</b><div>${esc(a.d)}</div>${!a.ok && a.p != null ? `<div class="meter" style="margin-top:6px"><i style="width:${a.p * 100}%"></i></div>` : ''}</div>`).join('');
 }
+
 // ---- Задания дня 2.0 ----
 // Три задания (лёгкое/среднее/сложное) + бонус на день. Набор создаётся один раз в сутки и хранится, поэтому не «прыгает».
 // Награды — «ноты» ♪: забираются вручную. Все 3 награды → сундук; сундуки продолжают серию; заморозка спасает серию.
@@ -1917,8 +1617,6 @@ const QMOD = [
 function modOf() { const r = rng(hashStr(dayKey() + ':mod')), tot = QMOD.reduce((a, m) => a + m.w, 0); let x = r() * tot; for (const m of QMOD) { x -= m.w; if (x < 0) return m; } return QMOD[0]; }
 function rewOf(tier, slot) { const m = modOf().id; let v = QREW[tier]; if (m === 'plus') v += 5; if (m === 'x2') v *= 2; if (m === 'bonus' && slot === 'b') v *= 2; return Math.round(v * (1 + RANKS[rankOf()].perk / 100)); }
 const rerollCost = () => modOf().id === 'free' || QS.tickets > 0 ? 0 : REROLL;
-const spentNow = () => { if (QS.spent == null) { QS.spent = Math.max(0, QS.earned - QS.coins); saveQ(); } return QS.spent; };
-function spend(n) { spentNow(); QS.coins -= n; QS.spent += n; }
 const takeBoost = (v) => { if (QS.boost > 0) { QS.boost--; return v * 2; } return v; };
 function claimAll() {
   const rd = questList().filter(x => x.done && !x.got); if (!rd.length) return; let sum = 0;
@@ -1976,7 +1674,7 @@ function showReward(ic, title, lines, sub) {
   const o = document.createElement('div'); o.className = 'reward-pop';
   o.innerHTML = `<div class="reward-box"><span class="big-ic">${ic}</span><h2>${esc(title)}</h2>${lines.map(l => `<div class="rl">${esc(l)}</div>`).join('')}<small>${esc(sub || 'Нажмите, чтобы закрыть')}</small></div>`;
   o.onclick = () => o.remove(); document.body.appendChild(o); setTimeout(() => o.isConnected && o.remove(), 6000);
-  confetti(innerWidth / 2, innerHeight / 2, 60); petCheer();
+  confetti(innerWidth / 2, innerHeight / 2, 60);
 }
 let qSig = '';
 function questTick() {
@@ -2097,7 +1795,7 @@ function rankHtml() {
 function funHtml() {
   const w = QS.wheel[dayKey()], ready = wheelReady(), c = dayC();
   return `<div class="fun"><div class="funcard${ready ? ' ready' : ''}" onclick="openWheel()"><div class="f-ic spin">🎡</div><div><b>Колесо удачи</b><small>${w ? 'Сегодня выпало: ' + (w.freeze ? '🧊 заморозка' : '+' + w.coins + ' ♪') : ready ? 'Готово — крутите!' : 'Откроется после первой награды за задание'}</small></div></div>
-  ${giftCardHtml()}${gamesCardHtml()}<div class="funcard" onclick="quizStart()"><div class="f-ic">🎯</div><div><b>Угадай мелодию</b><small>5 фрагментов по 8 секунд из вашей музыки · рекорд ${QS.quizBest}/5 · сегодня угадано ${c.quiz || 0}</small></div></div></div>`;
+  ${giftCardHtml()}<div class="funcard" onclick="quizStart()"><div class="f-ic">🎯</div><div><b>Угадай мелодию</b><small>5 фрагментов по 8 секунд из вашей музыки · рекорд ${QS.quizBest}/5 · сегодня угадано ${c.quiz || 0}</small></div></div></div>`;
 }
 const giftReady = () => !QS.gift[dayKey()];
 function giftStreak() { let n = 0; const d = new Date(); for (let i = 1; i < 60; i++) { d.setDate(d.getDate() - 1); if (QS.gift[dkOf(d)]) n++; else break; } return n; }
@@ -2129,7 +1827,7 @@ function rerollQuest(s) {
   const used = QSLOTS.filter(z => z !== s).map(z => slotQuest(d, z).id).concat(x.q.id);
   const nq = genQuest(x.q.tier, used, key + ':' + n);
   if (s === 'b') d.bonus = nq; else d.list[+s] = nq;
-  spend(cost); QS.rerolls++; (QS.notified[dayKey()] = (QS.notified[dayKey()] || []).filter(z => z !== s)); saveQ();
+  QS.coins -= cost; QS.rerolls++; (QS.notified[dayKey()] = (QS.notified[dayKey()] || []).filter(z => z !== s)); saveQ();
   showToast('🔄 Задание заменено: ' + QT[nq.id].t(nq.n, nq)); refreshQuestUI(true); updateQuestBadge(); checkAch();
 }
 function openChest(el) {
@@ -2252,11 +1950,11 @@ function shopAct(id, el) {
   if (it.use) {
     if (QS.coins < it.p) return showToast('Не хватает нот: нужно ' + it.p + ' ♪');
     const st = STOCK[it.use]; if (st && QS[st[0]] >= st[1]) return showToast('Уже максимум: ' + st[1]);
-    spend(it.p); QS.bought++; if (st) QS[st[0]]++; saveQ(); floatText(el, '−' + it.p + ' ♪');
+    QS.coins -= it.p; QS.bought++; if (st) QS[st[0]]++; saveQ(); floatText(el, '−' + it.p + ' ♪');
     if (it.use === 'box') { openBox(el); return updateQuestBadge(); }
   } else if (!QS.owned.includes(id)) {
     if (QS.coins < it.p) return showToast('Не хватает нот: нужно ' + it.p + ' ♪');
-    spend(it.p); QS.owned.push(id); QS.bought++; QS[it.slot] = it.val; saveQ();
+    QS.coins -= it.p; QS.owned.push(id); QS.bought++; QS[it.slot] = it.val; saveQ();
     const [cx, cy] = centerOf(el); confetti(cx, cy, 26); showToast('🛍️ Куплено и надето: ' + it.n);
     if (it.slot === 'clickFx') clickBurst(cx, cy, CFX[it.val], 10);
   } else { QS[it.slot] = QS[it.slot] === it.val ? null : it.val; saveQ(); if (it.slot === 'clickFx' && QS.clickFx) { const [cx, cy] = centerOf(el); clickBurst(cx, cy, CFX[it.val], 10); } }
@@ -2285,7 +1983,7 @@ function daysHtml() {
   let h = '<div class="days">';
   for (let i = 13; i >= 0; i--) {
     const d = new Date(); d.setDate(d.getDate() - i); const k = dkOf(d), n = (QS.claimed[k] || []).length, on = !!QS.chest[k];
-    h += `<div class="dcell${i === 0 ? ' today' : ''}${d.getDay() % 6 === 0 ? ' we' : ''}"><i class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" style="animation-delay:${(13 - i) * 30}ms${!on && n ? ';background:rgba(var(--accent-rgb),.25)' : ''}" title="${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')} — наград: ${n}${on ? ', сундук открыт' : ''}">${n && !on ? '' : ''}</i><small>${['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d.getDay()]}</small></div>`;
+    h += `<i class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" style="animation-delay:${(13 - i) * 30}ms${!on && n ? ';background:rgba(var(--accent-rgb),.25)' : ''}" title="${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')} — наград: ${n}${on ? ', сундук открыт' : ''}"></i>`;
   }
   return h + '</div>';
 }
@@ -2297,7 +1995,7 @@ function shopPrev(it) {
   if (it.cat === 'frame') return `<span class="s-av" data-frame="${it.val}">${it.ic}</span>`;
   if (it.cat === 'name') return `<span class="s-nm" data-nfx="${it.val}">Ваше имя</span>`;
   if (it.cat === 'vz') return `<span class="s-pal${it.val === 'cycle' ? ' cyc' : ''}" style="--h:${VPAL[it.val]}"><i></i><i></i><i></i><i></i><i></i><i></i></span>`;
-  if (it.cat === 'pet') return `<div class="s-ic pet-prev">${petSvg(it.pet)}</div>`;
+  if (it.cat === 'pet') return `<div class="s-ic pet-prev">${it.ic}</div>`;
   if (it.cat === 'fx') return `<div class="s-ic click" onclick="previewFx('${it.val}',this)" title="Нажмите — посмотреть эффект">${it.ic}</div>`;
   return `<div class="s-ic">${it.ic}</div>`;
 }
@@ -2315,45 +2013,32 @@ function shopInner() {
   }).join('')}</div>`;
 }
 function shopHtml() { return `<div id="shopBox">${shopInner()}</div>`; }
-let qTab = 'today';
-function setQTab(t) { qTab = t; renderQuestsView(); cardsContainer.scrollTop = 0; }
-function qStatsHtml() {
-  const T = [['✅', QS.totalClaims, 'наград за задания'], ['💎', QS.perfect, 'идеальных дней'], ['🎁', QS.chests, 'сундуков открыто'], ['🔥', QS.streak.best || 0, 'рекорд серии'], ['🏆', QS.weeksDone, 'недельных вызовов'], ['🎯', QS.quizTotal, 'мелодий угадано'], ['🎡', QS.spins, 'вращений колеса'], ['🔄', QS.rerolls, 'замен заданий']];
-  return `<div class="section-title">Статистика заданий</div><div class="q-tiles">${T.map((t, i) => `<div class="q-tile" style="animation-delay:${i * 45}ms"><span>${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>`;
-}
-function qDayBar(L) {
-  const seg = L.map(x => x.got ? 'on' : x.done ? 'rdy' : ''); seg.push(QS.chest[dayKey()] ? 'on' : chestReady() ? 'rdy' : '');
-  return `<div class="q-day"><div class="qd-top"><b>План дня</b><span>${seg.filter(x => x === 'on').length} из 5</span></div><div class="qd-seg">${seg.map((c, i) => `<i class="${c}" style="--i:${i}"></i>`).join('')}</div><div class="qd-lab"><span>🌱</span><span>🌿</span><span>🌳</span><span>⭐</span><span>🎁</span></div></div>`;
-}
 function questsPageHtml() {
-  const L = questList(), cl = L.filter(x => x.got && x.s !== 'b').length, sn = streakNow(), rc = readyCount();
-  const head = `<div class="q-head">
+  const L = questList(), cl = L.filter(x => x.got && x.s !== 'b').length, sn = streakNow();
+  return `<div class="q-head">
     <div class="q-stat" style="animation-delay:0ms"><span class="ic">🎵</span><div><b id="qCoins" data-count="${QS.coins}">${QS.coins}</b><span>нот · всего заработано ${QS.earned}</span></div></div>
     <div class="q-stat" style="animation-delay:70ms"><span class="ic"><span class="flame">${sn ? '🔥' : '🕯️'}</span></span><div><b>${sn}</b><span>${sn ? plural(sn, ['день', 'дня', 'дней']) + ' серии' : 'серия не начата'} · рекорд ${QS.streak.best || 0}</span></div></div>
     <div class="q-stat" style="animation-delay:140ms"><span class="ic">🧊</span><div><b>${QS.freezes}</b><span>заморозок серии (макс. 3)</span></div></div>
     <div class="q-stat" style="animation-delay:180ms"><span class="ic">⚡</span><div><b>${QS.boost}</b><span>бустеров ×2 · билетов замены ${QS.tickets}</span></div></div>
-  </div>${rankHtml()}`;
-  const tabs = `<div class="q-tabs">${[['today', '🎯 Сегодня', rc], ['shop', '🛍️ Магазин', 0], ['prog', '🏆 Прогресс', milesReady().length]].map(([k, n, b]) => `<button class="q-tab${qTab === k ? ' on' : ''}" onclick="setQTab('${k}')">${n}${b ? `<i>${b}</i>` : ''}</button>`).join('')}</div>`;
-  let body;
-  if (qTab === 'shop') body = `<div class="section-title">Магазин<span class="qleft">${shopCollection()} · у вас ${QS.coins} ♪</span></div>${shopHtml()}`;
-  else if (qTab === 'prog') body = `${qStatsHtml()}
-  <div class="section-title">Дорога серии · рекорд ${QS.streak.best || 0}</div>${roadHtml()}
-  <div class="section-title">Серия сундуков · 14 дней</div>${daysHtml()}
-  <p class="note" style="margin-bottom:24px">Откройте сундук хотя бы раз в день — серия растёт, а бонус к сундуку становится больше (до +30 ♪). Пропустили день? Заморозка сохранит серию.</p>`;
-  else body = `${modHtml(false)}${qDayBar(L)}${claimAllHtml()}
+    <div class="q-stat" style="animation-delay:210ms"><span class="ic">✅</span><div><b>${QS.totalClaims}</b><span>наград получено · сундуков ${QS.chests}</span></div></div>
+  </div>
+  ${rankHtml()}${modHtml(false)}${claimAllHtml()}
   <div class="section-title">Сегодня · ${cl}/3<span class="qleft">обновится через <span id="qTimer">${msLeft()}</span></span></div>
   <div class="qgrid">${L.slice(0, 3).map((x, i) => questCardHtml(x, i)).join('')}${chestCardHtml(3)}</div>
   <div class="section-title">Бонус дня и недельный вызов</div>
   <div class="qgrid">${questCardHtml(L[3], 0)}${weekCardHtml(1)}</div>
   <p class="note" style="margin:10px 0 4px">💎 Идеальный день: заберите награды за все 4 задания — +${PERFECT_REW} ♪${QS.perfectDays[dayKey()] ? ' · получено ✓' : ''} · всего идеальных дней: ${QS.perfect}</p>
-  <div class="section-title">Развлечения</div>${funHtml()}`;
-  return head + tabs + `<div class="q-body">${body}</div>`;
+  <div class="section-title">Развлечения</div>${funHtml()}
+  <div class="section-title">Дорога серии · рекорд ${QS.streak.best || 0}</div>${roadHtml()}
+  <div class="section-title">Серия сундуков · 14 дней</div>${daysHtml()}
+  <p class="note" style="margin-bottom:24px">Откройте сундук хотя бы раз в день — серия растёт, а бонус к сундуку становится больше (до +30 ♪). Пропустили день? Заморозка сохранит серию.</p>
+  <div class="section-title">Магазин<span class="qleft">${shopCollection()}</span></div>${shopHtml()}`;
 }
 function renderQuestsView() {
   setMode('cards'); cardsContainer.classList.remove('static'); cardsContainer.innerHTML = questsPageHtml(); qSig = questSig(); document.querySelectorAll('#qCoins').forEach(countUp);
   clearInterval(renderQuestsView.t); renderQuestsView.t = setInterval(() => { const e = $('qTimer'); if (e) e.textContent = msLeft(); else clearInterval(renderQuestsView.t); }, 30000);
 }
-const questSig = () => JSON.stringify([questList().map(x => [x.s, x.q.id, x.q.n, Math.floor(x.v), x.got]), qTab, QS.coins, QS.freezes, QS.owned.length, QS.boost, QS.tickets, QS.petsOn, QS.petsAct.join(), QS.spent, QS.nameFx, QS.clickFx, QS.vzPal, giftReady(), QS.miles.length, modOf().id, QS.frame, QS.title, chestReady(), !!QS.chest[dayKey()], weekClaims(), streakNow(), wheelReady(), !!QS.wheel[dayKey()], rankOf(), QS.perfect, QS.quizBest, dayC().quiz]);
+const questSig = () => JSON.stringify([questList().map(x => [x.s, x.q.id, x.q.n, Math.floor(x.v), x.got]), QS.coins, QS.freezes, QS.owned.length, QS.boost, QS.tickets, QS.petsOn, QS.petsAct.join(), QS.nameFx, QS.clickFx, QS.vzPal, giftReady(), QS.miles.length, modOf().id, QS.frame, QS.title, chestReady(), !!QS.chest[dayKey()], weekClaims(), streakNow(), wheelReady(), !!QS.wheel[dayKey()], rankOf(), QS.perfect, QS.quizBest, dayC().quiz]);
 function questsHtml() {
   const L = questList(), cl = L.filter(x => x.got && x.s !== 'b').length;
   return `<div id="homeQ">${questsInner(L, cl)}</div>`;
@@ -2632,10 +2317,13 @@ function download(name, text, type) {
 // =====================================================================
 function updateRankUI() { const lv = levelInfo(); $('sidebarStatus').textContent = profileData.bio || (QS.title ? '«' + QS.title + '»' : lv.cur.e + ' ' + lv.cur.n); }
 function updateProfileUI() {
+  if (!$('profCard').classList.contains('editing')) {
   $('sidebarUserName').textContent = profileData.name;
+  $('profName').textContent =
+    profileData.name === 'Мой Профиль' ? 'Без имени' : profileData.name;
+  }
   if (document.activeElement !== $('modalUserName')) $('modalUserName').value = profileData.name === 'Мой Профиль' ? '' : profileData.name;
   if (document.activeElement !== $('modalBio')) $('modalBio').value = profileData.bio || '';
-  $('profName').textContent = profileData.name === 'Мой Профиль' ? 'Без имени' : profileData.name;
   $('profBio').textContent = profileData.bio || '';
   $('profBio').style.display = profileData.bio ? '' : 'none';
   $('avDel').style.display = profileData.avatar ? '' : 'none';
@@ -2649,11 +2337,33 @@ function updateProfileUI() {
     if (has) $(p + 'AvatarImg').src = profileData.avatar;
   });
 }
-function saveProfile() {
+
+async function saveProfile() {
   LS.set('profileData', profileData);
   updateProfileUI();
-  saveCloudProfile();
+
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const { error } = await db
+      .from('music_public_profiles')
+      .upsert({
+        profile_id: profile.id,
+        display_name: profileData.name || 'Без имени',
+        avatar: profileData.avatar || null,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) console.error('Ошибка сохранения профиля:', error);
+  } catch (e) {
+    console.error('Ошибка профиля:', e);
+  }
 }
+
 function openProfile() {
   $('profCard').classList.remove('editing'); $('profEditBtn').textContent = '✎';
   updateProfileUI();
@@ -2667,11 +2377,27 @@ function openProfile() {
   $('profileModal').classList.add('active');
 }
 function closeProfile() { $('profileModal').classList.remove('active'); closeAvatar(true); }
-$('modalUserName').oninput = (e) => { profileData.name = e.target.value.trim() || 'Мой Профиль'; saveProfile(); };
-$('modalBio').oninput = (e) => { profileData.bio = e.target.value; saveProfile(); };
+$('modalUserName').oninput = (e) => {
+  profileData.name = e.target.value;
+};
+$('modalBio').oninput = (e) => {
+  profileData.bio = e.target.value;
+};
 function toggleProfileEdit() {
-  const on = $('profCard').classList.toggle('editing'); $('profEditBtn').textContent = on ? '✓' : '✎'; $('profEditBtn').title = on ? 'Готово' : 'Изменить профиль';
-  if (on) setTimeout(() => $('modalUserName').focus(), 50); else updateProfileUI();
+  const card = $('profCard');
+  const on = card.classList.contains('editing');
+
+  if (on) {
+    saveProfile();
+    card.classList.remove('editing');
+    $('profEditBtn').textContent = '✎';
+    $('profEditBtn').title = 'Изменить профиль';
+  } else {
+    card.classList.add('editing');
+    $('profEditBtn').textContent = '✓';
+    $('profEditBtn').title = 'Готово';
+    setTimeout(() => $('modalUserName').focus(), 50);
+  }
 }
 function avatarClick() { if ($('profCard').classList.contains('editing')) $('avatarInput').click(); else openAvatar(); }
 function removeAvatar() { profileData.avatar = null; saveProfile(); showToast('Фото убрано'); }
@@ -2712,15 +2438,6 @@ function renderThemeRow() { $('themeRow').innerHTML = Object.entries(THEMES).map
 function setTheme(k) {
   prefs.theme = k; LS.set('uiPrefs', prefs); applyTheme(); renderThemeRow();
   flags.th = flags.th || []; if (!flags.th.includes(k)) flags.th.push(k); LS.set('achFlags', flags); flag('theme'); checkAch();
-}
-function openReset() { $('rsProfile').checked = false; $('rsSongs').checked = false; $('resetModal').classList.add('active'); }
-function doReset() {
-  const p = $('rsProfile').checked, g = $('rsSongs').checked; if (!p && !g) return showToast('Отметьте, что нужно обнулить');
-  if (!confirm('Обнулить: ' + [p && 'профиль и задания', g && 'данные о песнях'].filter(Boolean).join(' и ') + '?\nЭто нельзя отменить. Сами треки останутся.')) return;
-  const K = (p ? ['profileData', 'quests_v1', 'achFlags', 'achSeen', 'stVol'] : []).concat(g ? ['playStats', 'totalPlayTime', 'trackListenStats', 'playLog', 'lastTrackId', 'lastTrackPos'] : []);
-  K.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  Storage.prototype.setItem = function () {};   // чтобы ничего не записалось обратно до перезагрузки
-  showToast('Готово — перезагружаю…'); setTimeout(() => location.reload(), 700);
 }
 function closeModal(id) { $(id).classList.remove('active'); }
 function openSettings() { renderThemeRow(); closeProfile(); $('aliasArea').value = aliasText; $('settingsModal').classList.add('active'); }
@@ -2948,7 +2665,6 @@ function smartTracks(k) {
   return arr.map(g => g.rep);
 }
 function openView(view, arg) {
-  cardsContainer.classList.remove('view-in'); trackContainer.classList.remove('view-in'); void cardsContainer.offsetWidth; cardsContainer.classList.add('view-in'); trackContainer.classList.add('view-in');
   currentView = view; currentPlaylist = null; currentArtistKey = null; currentArtistName = '';
   currentSmart = view === 'smart' ? arg : null;
   currentAlbumKey = null; if (view === 'album') { currentAlbumKey = arg.key; currentAlbumName = arg.name; }
@@ -2957,13 +2673,19 @@ function openView(view, arg) {
   if (view === 'smart' && arg === 'random') { flag('random'); randomPick = Array.from(groups.values()).sort(() => Math.random() - .5).slice(0, 30); }
   if (view === 'playlist') currentPlaylist = arg;
   if (view === 'artist') { currentArtistKey = arg.key; currentArtistName = arg.name; }
-  viewTitle.textContent = { all: 'Все треки', fav: 'Избранное', recent: 'Недавно слушали', artists: 'Исполнители', playlist: currentPlaylist, artist: currentArtistName, home: 'Моя Музыка', quests: 'Задания', smart: SMART[currentSmart], albums: 'Альбомы', album: meta.names['album:' + currentAlbumKey] || currentAlbumName }[view];
+  viewTitle.textContent = { all: 'Все треки', fav: 'Избранное', recent: 'Недавно слушали', artists: 'Исполнители', playlist: currentPlaylist, artist: currentArtistName, home: 'Моя Музыка', quests: 'Задания', smart: SMART[currentSmart], albums: 'Альбомы', friends: 'Друзья', album: meta.names['album:' + currentAlbumKey] || currentAlbumName }[view];
   highlightNav();
   if (view === 'home') renderHome();
   else if (view === 'artists') renderArtistsGrid();
   else if (view === 'albums') renderAlbumsGrid();
   else if (view === 'quests') renderQuestsView();
-  else { setMode('tracks'); applyFilter(); }
+  else if (view === 'friends') {
+    renderFriendsView();
+  }
+  else {
+    setMode('tracks');
+    applyFilter();
+  }
   if (view === 'home' || view === 'quests') $('view-count').textContent = '';
   [cardsContainer, trackContainer].forEach(el => { el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in'); });
   { const sig = view + ':' + (arg && arg.key ? arg.key : arg || ''); if (sig !== openView.last) { cardsContainer.scrollTop = 0; trackContainer.scrollTop = 0; document.querySelector('.header').classList.remove('scrolled'); } openView.last = sig; }   // новый раздел открывается сверху, а обновление текущего не сбрасывает прокрутку
@@ -3143,17 +2865,8 @@ function renderAlbumsGrid() {
 }
 let bannerSig = '';
 function bannerKey() { return currentView === 'all' ? 'all:all' : currentView === 'album' ? 'album:' + currentAlbumKey : currentView === 'artist' ? 'artist:' + currentArtistKey : currentView === 'playlist' ? 'pl:' + currentPlaylist : null; }
-function urlToData(u, size) { return new Promise((res) => { const img = new Image(); img.crossOrigin = 'anonymous'; img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = size || 360; const m = Math.min(img.width, img.height); c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .85)); }; img.onerror = () => res(null); img.src = u; }); }
-async function albumCoverToAll() {
-  const k = bannerKey(); if (!k || k.split(':')[0] !== 'album') return; const col = lastCollection; if (!col.length) return;
-  let cover = meta.covers[k];
-  if (!cover) { const ft = col.find(t => rawCover(t)); cover = ft && rawCover(ft); if (!cover) return showToast('У альбома пока нет обложки — сначала выберите её'); if (!cover.startsWith('data:')) { cover = await urlToData(cover); if (!cover) return showToast('Не удалось прочитать обложку'); } meta.covers[k] = cover; }
-  const n = col.filter(t => (meta.tracks[t.id] || {}).pic).length;
-  setTrackMeta(col.map(t => t.id), { pic: null }); bannerSig = '';
-  showToast(n ? '🖼 Обложка альбома теперь у всех треков (' + n + ' заменено)' : '🖼 У всех треков уже обложка альбома');
-}
 function renderBanner() {
-  const el = $('banner'), k = bannerKey(), bb = $('albCoverAll'); if (bb) bb.style.display = k && k.split(':')[0] === 'album' ? '' : 'none';
+  const el = $('banner'), k = bannerKey();
   if (!k) { el.innerHTML = ''; bannerSig = ''; return; }
   const kind = k.split(':')[0], col = lastCollection;
   const title = kind === 'all' ? 'Все треки' : kind === 'album' ? (meta.names[k] || currentAlbumName) : kind === 'artist' ? currentArtistName : currentPlaylist;
@@ -3481,7 +3194,61 @@ function playTrack(track, idx, opts) {
     s.sessions++; s.lastPlayed = new Date().toISOString();
     playLog.push([Date.now(), track.id]); if (playLog.length > 8000) playLog.splice(0, playLog.length - 8000);
     LS.set('playStats', playStats); LS.set('trackListenStats', trackListenStats); LS.set('playLog', playLog);
-    saveCloudProfile();
+    // Отправка топ-5 песен в Supabase
+// Автоматическое обновление топ-5
+window.MM_UPDATE_TOP = async function () {
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const topSongs = Object.entries(playStats)
+      .map(([id, plays]) => {
+        const s = trackListenStats[id] || {};
+        return {
+          id,
+          plays,
+          seconds: Math.round(s.seconds || 0),
+          sessions: s.sessions || 0,
+          lastPlayed: s.lastPlayed || null
+        };
+      })
+      .sort((a, b) => b.plays - a.plays)
+      .slice(0, 5);
+
+    const { error } = await db.from('music_top').upsert({
+      profile_id: profile.id,
+      top_songs: topSongs,
+      updated_at: new Date().toISOString()
+    });
+
+    if (error) console.error('Ошибка топ-5:', error);
+  } catch (e) {
+    console.error('Ошибка топ-5:', e);
+  }
+};
+
+window.MM_UPDATE_TOP();
+    // Отправка количества запусков песни в Supabase
+(async () => {
+  try {
+    const social = window.MM_SOCIAL;
+    const profile = social?.getProfile();
+    const db = social?.supabase();
+
+    if (!profile || !db) return;
+
+    const { error } = await db.rpc('increment_music_stats', {
+      p_profile_id: profile.id
+    });
+
+    if (error) console.error('Ошибка статистики:', error);
+  } catch (e) {
+    console.error('Ошибка отправки статистики:', e);
+  }
+})();
     const g = groupById.get(track.id); if (g) { g.plays++; g.last = s.lastPlayed; }
     statsCache = null; setTimeout(checkAch, 60);
   }
@@ -3503,17 +3270,9 @@ function persistTimes() {
   saveQ();
   localStorage.setItem('totalPlayTime', Math.floor(totalPlayTime));
   LS.set('trackListenStats', trackListenStats);
-
-  if (audio.src && currentTrackId) {
-    localStorage.setItem('lastTrackPos', Math.floor(audio.currentTime || 0));
-  }
-
-  clearTimeout(window.cloudSaveTimer);
-  window.cloudSaveTimer = setTimeout(() => {
-    saveCloudProfile();
-  }, 1500);
+  if (audio.src && currentTrackId) localStorage.setItem('lastTrackPos', Math.floor(audio.currentTime || 0));
 }
-audio.addEventListener('play', () => { petMusic(); lastTick = null; $('btnPlay').textContent = '⏸'; document.body.classList.remove('is-paused'); });
+audio.addEventListener('play', () => { lastTick = null; $('btnPlay').textContent = '⏸'; document.body.classList.remove('is-paused'); });
 audio.addEventListener('pause', () => { $('btnPlay').textContent = '▶'; document.body.classList.add('is-paused'); persistTimes(); setTimeout(questTick, 30); });
 audio.addEventListener('seeking', () => { lastTick = null; });
 audio.addEventListener('ended', () => { persistTimes(); qEnd(); if (!isLoop) nextTrack(); });
@@ -4038,108 +3797,14 @@ function pickApply() {
 // =====================================================================
 // ПИТОМЦЫ: живут внизу экрана, сами выбирают, что делать; их можно таскать и прятать
 // =====================================================================
-const petLive = new Map(); let petRaf = 0, petLast = 0, petMouseX = 0, petMouseT = -1e9, petBall = null;
-const PET_S = 56, PET_G = 1900, PET_FT = 53;
+const petLive = new Map(); let petRaf = 0, petLast = 0, petMouseX = 0, petMouseT = -1e9;
+const PET_W = 44;
 document.addEventListener('pointermove', (e) => { petMouseX = e.clientX; petMouseT = performance.now(); }, { passive: true });
-const pRnd = (a, b) => a + Math.random() * (b - a), pOne = (a) => a[Math.floor(Math.random() * a.length)];
-
-// ---------- модели: векторные животные (вид сбоку, смотрят вправо) ----------
-const PS = {
-  cat: { k: 'quad', b: '#f59e42', l: '#fde4c4', d: '#b85c0e', f: '#d9792a', ear: 'pt', inner: '#f9a8b8', tail: 'long', nose: '#e5738f', stripe: 1, whisk: 1, climb: 1, x: [['pounce', 1.4, [.6]], ['meow', .8, [1.5]], ['groom', 1.2, [2.5, 3.5]], ['loaf', 1, [4, 8]]] },
-  dog: { k: 'quad', b: '#c99560', l: '#f5dcb4', d: '#7a4a22', f: '#a97640', ear: 'flop', tail: 'short', nose: '#1f1a1a', patch: 1, x: [['bark', 1.2, [1.2]], ['roll', 1, [2, 3]], ['dig', 1, [2, 3]], ['fetch', 1.5, [6]]] },
-  fox: { k: 'quad', b: '#f26b1d', l: '#fff3e6', d: '#2e1d14', f: '#d95a14', ear: 'ptd', tail: 'bush', nose: '#1f1a1a', paw: '#2e1d14', cheek: 1, x: [['pounce', 1.4, [.6]], ['sneak', 1.2, [3, 5]], ['howl', .7, [2.2]]] },
-  hamster: { k: 'quad', b: '#e9b97a', l: '#fff4de', d: '#9c6a32', f: '#c99458', ear: 'rd', inner: '#f6b6c0', tail: 'none', nose: '#e5738f', fat: 1, patch: 2, climb: 1, x: [['stuff', 1.6, [3, 4]], ['sprint', 1.5, [3, 5]], ['roll', .6, [2, 3]]] },
-  bunny: { k: 'quad', b: '#f7f3f4', l: '#ffffff', d: '#bdb2b9', f: '#dcd3d8', ear: 'long', inner: '#f9b4c8', tail: 'puff', nose: '#f08aa5', hop: 1, x: [['hop', 3, [3, 5]], ['binky', 1.3, [.1]], ['stuff', .8, [2.5, 3.5]]] },
-  panda: { k: 'quad', b: '#fbfbfb', l: '#ffffff', d: '#23232b', f: '#23232b', lg: '#23232b', paw: '#23232b', ear: 'rdd', tail: 'none', nose: '#23232b', fat: 1, panda: 1, climb: 1, slow: 1, x: [['roll', 1.6, [2.5, 3.5]], ['bamboo', 2, [4, 6]], ['loaf', 1.4, [4, 8]]] },
-  unicorn: { k: 'quad', b: '#fcf3ff', l: '#ffffff', d: '#c084fc', f: '#e5c8f7', ear: 'pt', inner: '#f9a8d4', tail: 'rainbow', nose: '#f0a0c8', horn: 1, mane: 1, tall: 1, paw: '#d9b8f5', x: [['gallop', 2, [2, 3.5]], ['rear', 1, [1.6]], ['binky', 1, [.1]]] },
-  dragon: { k: 'quad', b: '#4ade80', l: '#fde68a', d: '#15803d', f: '#2fae62', ear: 'horn', tail: 'spike', nose: '#14532d', wings: 1, spikes: 1, paw: '#15803d', climb: 1, fly: 'often', glide: 1, x: [['fire', 1.4, [1.8]], ['roar', .8, [1.5]]] },
-  turtle: { k: 'turtle', x: [['hide', 1.8, [3, 5]], ['sun', 1.2, [4, 7]]] },
-  owl: { k: 'owl', fly: 'often', glide: 1, x: [['headspin', 1.5, [1.5]], ['hoot', 1, [1.5]]] },
-  penguin: { k: 'peng', x: [['slide', 2, [2, 3.5]], ['waddle', 1.6, [3, 5]], ['flap', 1, [1.6]]] },
-  chick: { k: 'chick', glide: 1, hop: 1, x: [['peck', 2, [2.5, 4]], ['flutter', 1.4, [.1]], ['hop', 1.2, [2, 4]]] },
-  frog: { k: 'frog', hop: 1, climb: 1, x: [['tongue', 2, [1.2]], ['hop', 1.8, [3, 5]], ['croak', 1, [1.5]]] },
-  octopus: { k: 'octo', climb: 1, ceil: 1, x: [['ink', 1, [1.5]], ['tdance', 1.4, [2.5, 4]]] },
-  ghost: { k: 'ghost', fly: 'always', glide: 1, x: [['boo', 2, [1.5]], ['spin', 1, [1.5]]] },
-  alien: { k: 'alien', climb: 1, ceil: 1, fly: 'often', glide: 1, x: [['zap', 1.4, [1.4]], ['beam', 1, [3]]] }
-};
-Object.keys(PS).forEach(k => { if (PETS[k]) Object.assign(PETS[k], { fly: PS[k].fly, glide: PS[k].glide, climb: PS[k].climb, ceil: PS[k].ceil, hop: PS[k].hop }); });
-const pEye = (x, y, rx, ry) => `<g class="ey"><ellipse cx="${x}" cy="${y}" rx="${rx || 2.3}" ry="${ry || 2.8}" fill="#1b1230"/><circle cx="${x + .8}" cy="${y - 1}" r=".95" fill="#fff"/></g>`;
-const pLeg = (x, y, h, col, cls, paw, w) => `<g class="lg ${cls}"><rect x="${x}" y="${y}" width="${w || 7}" height="${h}" rx="${(w || 7) / 2}" fill="${col}"/><ellipse cx="${x + (w || 7) / 2 + .6}" cy="60.2" rx="${(w || 7) / 2 + 1}" ry="2.1" fill="${paw || col}"/></g>`;
-function svgQuad(s) {
-  const fat = s.fat ? 2 : 0, tl = s.tall ? 4 : 0, by = 44 - tl, lh = 16 + tl, nl = s.lg || s.b; let o = '';
-  if (s.wings) o += `<g class="wg"><path d="M24 36 L7 15 L15 24 L13 9 L23 22 L29 7 L33 31Z" fill="#22c55e" stroke="#15803d" stroke-width="1" stroke-linejoin="round"/></g>`;
-  const T = { long: `<path d="M14 40 C2 40 3 24 9 22" stroke="${s.b}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`, bush: `<path d="M16 40 C2 44 0 28 8 24 C12 30 16 34 18 36Z" fill="${s.b}"/><path d="M8 24 C4 27 2 32 3 36 C7 33 9 29 8 24Z" fill="#fff"/>`, short: `<ellipse cx="12" cy="37" rx="5" ry="3" fill="${s.b}" transform="rotate(-25 12 37)"/>`, puff: `<circle cx="11" cy="38" r="5" fill="#fff"/>`, spike: `<path d="M16 42 C6 44 2 38 0 32 L7 36 L5 28 L12 35 L12 30 L18 38Z" fill="${s.b}" stroke="${s.d}" stroke-width=".8" stroke-linejoin="round"/>`, rainbow: `<path d="M14 40 C4 40 2 30 6 22" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 38 C5 38 4 30 8 24" stroke="#60a5fa" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 36 C7 36 6 31 9 26" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/>`, none: '' };
-  o += `<g class="tl">${T[s.tail] || ''}</g>`;
-  o += pLeg(22, by, lh, s.f, 'bk b', s.paw) + pLeg(36, by, lh, s.f, 'ft a', s.paw);
-  o += `<ellipse cx="30" cy="40" rx="19" ry="${12 + fat}" fill="${s.b}"/>`;
-  if (s.stripe) o += `<path d="M22 29 L24 36 M30 28 L31 36 M38 29 L38 36" stroke="${s.d}" stroke-width="2.4" stroke-linecap="round"/>`;
-  if (s.patch === 1) o += `<ellipse cx="24" cy="34" rx="8" ry="6" fill="${s.d}" opacity=".85"/>`;
-  if (s.patch === 2) o += `<ellipse cx="25" cy="33" rx="8" ry="5" fill="${s.d}" opacity=".45"/>`;
-  if (s.panda) o += `<path d="M38 29 Q42 40 38 52 L30 52 Q34 40 30 29Z" fill="${s.d}"/>`;
-  o += `<ellipse cx="31" cy="46" rx="12" ry="5.5" fill="${s.l}" opacity=".9"/>`;
-  if (s.spikes) o += [18, 25, 32, 39].map(x => `<path d="M${x} 29 L${x + 3} 21 L${x + 6} 30Z" fill="${s.d}"/>`).join('');
-  o += pLeg(15, by, lh, nl, 'bk a', s.paw) + pLeg(43, by, lh, nl, 'ft b', s.paw);
-  const hr = 11.5 + fat * .4; o += '<g class="hd">';
-  if (s.mane) o += `<path d="M39 17 Q28 20 29 36 Q35 31 38 38Z" fill="#f472b6"/><path d="M41 16 Q33 18 32 30" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  const E = { pt: `<path d="M37 22 L37.5 8 L47 17Z M47 17 L55 8 L55 22Z" fill="${s.b}"/>` + (s.inner ? `<path d="M39 18 L39.5 12 L44 16Z M49 16 L53 12 L53 19Z" fill="${s.inner}"/>` : ''), ptd: `<path d="M37 22 L37.5 8 L47 17Z M47 17 L55 8 L55 22Z" fill="${s.b}"/><path d="M37.5 8 L41.5 14 L38 17Z M55 8 L51 14 L54 17Z" fill="${s.d}"/>`, long: `<g transform="rotate(-10 42 20)"><ellipse cx="42" cy="9" rx="3.4" ry="10.5" fill="${s.b}"/><ellipse cx="42" cy="9.5" rx="1.7" ry="7.5" fill="${s.inner}"/></g><g transform="rotate(8 50 20)"><ellipse cx="51" cy="9" rx="3.4" ry="10.5" fill="${s.b}"/><ellipse cx="51" cy="9.5" rx="1.7" ry="7.5" fill="${s.inner}"/></g>`, rd: `<circle cx="38.5" cy="19" r="4.3" fill="${s.b}"/><circle cx="38.5" cy="19" r="2.2" fill="${s.inner}"/><circle cx="54" cy="19" r="4.3" fill="${s.b}"/><circle cx="54" cy="19" r="2.2" fill="${s.inner}"/>`, rdd: `<circle cx="38" cy="18" r="5" fill="${s.d}"/><circle cx="54.5" cy="18" r="5" fill="${s.d}"/>`, horn: `<path d="M39 19 L35 7 L45 17Z M49 17 L56 7 L55 20Z" fill="${s.l}"/>` };
-  o += E[s.ear] || '';
-  o += `<circle cx="46" cy="28" r="${hr}" fill="${s.b}"/>`;
-  if (s.ear === 'flop') o += `<ellipse cx="38.5" cy="29" rx="4.6" ry="8.5" fill="${s.d}" transform="rotate(14 38.5 29)"/>`;
-  if (s.cheek) o += `<path d="M44 35 Q50 41 59 34 Q56 29 50 31 Q46 31 44 35Z" fill="#fff"/>`;
-  o += `<ellipse cx="53.5" cy="32.5" rx="6.5" ry="4.6" fill="${s.l}"/><ellipse cx="58.3" cy="30.6" rx="2.1" ry="1.6" fill="${s.nose}"/><path d="M54 35.5 Q56.5 37.5 59 35" stroke="${s.d === '#23232b' ? '#555' : s.d}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
-  if (s.panda) o += `<ellipse cx="48" cy="26" rx="3.6" ry="4.6" fill="${s.d}" transform="rotate(20 48 26)"/>`;
-  o += pEye(49, 26) + `<circle cx="50.5" cy="33.5" r="2.2" fill="#ff8aa8" opacity=".3"/>`;
-  if (s.whisk) o += `<path d="M55 33 L63 31 M55 34.5 L63 35.5" stroke="#fff" stroke-width=".8" opacity=".9"/>`;
-  if (s.horn) o += `<path d="M46 18 L51 1 L53.5 19Z" fill="#fde047" stroke="#f59e0b" stroke-width=".6" stroke-linejoin="round"/>`;
-  return o + '</g>';
-}
-function svgSpecial(k) {
-  if (k === 'chick') return `<g class="tl"><path d="M16 38 L6 32 L9 38 L5 41 L16 42Z" fill="#facc15"/></g>` + pLeg(25, 52, 8, '#f59e0b', 'bk a', '#f59e0b', 3) + pLeg(36, 52, 8, '#f59e0b', 'ft b', '#f59e0b', 3) +
-    `<ellipse cx="32" cy="38" rx="19" ry="18" fill="#fde047"/><ellipse cx="34" cy="44" rx="12" ry="11" fill="#fef9c3"/><g class="wg"><ellipse cx="24" cy="40" rx="8" ry="11" fill="#facc15" transform="rotate(14 24 40)"/></g><g class="hd"><path d="M30 21 Q29 12 34 14 Q35 9 38 16 Q41 12 41 21Z" fill="#facc15"/><path d="M47 33 L57 36 L47 39.5Z" fill="#fb923c"/>${pEye(41, 30, 2.4, 2.9)}<circle cx="44" cy="37" r="2.6" fill="#ff8aa8" opacity=".4"/></g>`;
-  if (k === 'owl') return pLeg(23, 54, 7, '#f59e0b', 'bk a', '#f59e0b', 3.5) + pLeg(35, 54, 7, '#f59e0b', 'ft b', '#f59e0b', 3.5) +
-    `<ellipse cx="32" cy="38" rx="17" ry="20" fill="#a16b3c"/><ellipse cx="32" cy="44" rx="11" ry="14" fill="#f3dcb8"/><path d="M25 38 q3.5 3.5 7 0 q3.5 3.5 7 0 M25 45 q3.5 3.5 7 0 q3.5 3.5 7 0 M27 52 q2.5 3 5 0 q2.5 3 5 0" stroke="#c79a63" stroke-width="1.3" fill="none" stroke-linecap="round"/><g class="wg"><ellipse cx="14.5" cy="40" rx="5.5" ry="14" fill="#7c4a22"/></g><g class="wg"><ellipse cx="49.5" cy="40" rx="5.5" ry="14" fill="#7c4a22"/></g>` +
-    `<g class="hd"><path d="M16 23 L18 7 L28 16Z M48 23 L46 7 L36 16Z" fill="#7c4a22"/><ellipse cx="32" cy="26" rx="17" ry="14" fill="#b97b45"/><circle cx="24" cy="26" r="7.2" fill="#fff3d6" stroke="#7c4a22" stroke-width="1.4"/><circle cx="40" cy="26" r="7.2" fill="#fff3d6" stroke="#7c4a22" stroke-width="1.4"/>${pEye(25, 26, 3.4, 3.8)}${pEye(39, 26, 3.4, 3.8)}<path d="M29 30 L32 37 L35 30Z" fill="#f59e0b"/></g>`;
-  if (k === 'peng') return pLeg(24, 56, 5, '#fb923c', 'bk a', '#fb923c', 5) + pLeg(35, 56, 5, '#fb923c', 'ft b', '#fb923c', 5) +
-    `<ellipse cx="32" cy="36" rx="16" ry="23" fill="#1f2a44"/><ellipse cx="36" cy="41" rx="10.5" ry="16.5" fill="#f8fafc"/><g class="wg"><ellipse cx="19" cy="38" rx="4.5" ry="13" fill="#161f36" transform="rotate(10 19 38)"/></g><g class="hd"><path d="M44 25 L55 29 L44 32.5Z" fill="#fb923c"/>${pEye(40, 22, 2.6, 3)}<circle cx="38" cy="27" r="2.4" fill="#ff8aa8" opacity=".35"/></g>`;
-  if (k === 'frog') return pLeg(14, 50, 11, '#3fbf5a', 'bk a', '#3fbf5a', 11) + `<ellipse cx="32" cy="46" rx="20" ry="13" fill="#4ade80"/><ellipse cx="34" cy="52" rx="12" ry="7" fill="#d9f99d"/>` + pLeg(42, 50, 11, '#3fbf5a', 'ft b', '#3fbf5a', 7) +
-    `<g class="hd"><rect class="tg" x="55" y="40" width="22" height="3.2" rx="1.6" fill="#fb7185"/><circle cx="40" cy="30" r="6.5" fill="#4ade80"/><circle cx="51" cy="30" r="6.5" fill="#4ade80"/><circle cx="40" cy="29.5" r="4.4" fill="#fff"/><circle cx="51" cy="29.5" r="4.4" fill="#fff"/>${pEye(41.3, 29.5, 2.2, 2.5)}${pEye(52.3, 29.5, 2.2, 2.5)}<path d="M34 42 Q46 50 58 40" stroke="#166534" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="55" cy="44" r="2.4" fill="#ff8aa8" opacity=".4"/></g>`;
-  if (k === 'turtle') return `<g class="tl"><path d="M8 48 L1 50 L8 52Z" fill="#84cc16"/></g>` + pLeg(12, 50, 10, '#65a30d', 'bk a', '#65a30d', 8) + pLeg(30, 50, 10, '#65a30d', 'ft b', '#65a30d', 8) + pLeg(20, 50, 10, '#84cc16', 'bk b', '#84cc16', 8) + pLeg(38, 50, 10, '#84cc16', 'ft a', '#84cc16', 8) +
-    `<path d="M6 50 Q6 19 30 19 Q54 19 54 50Z" fill="#16a34a" stroke="#166534" stroke-width="1.2"/><path d="M30 21 V50 M17 50 Q18 34 30 33 Q42 34 43 50 M10 41 Q30 32 50 41" stroke="#14532d" stroke-width="1.6" fill="none" opacity=".55"/><rect x="6" y="47" width="48" height="5.5" rx="2.7" fill="#fde68a"/><g class="hd"><rect x="50" y="38" width="8" height="8" rx="3" fill="#84cc16"/><circle cx="58" cy="40" r="6.5" fill="#84cc16"/>${pEye(60, 38.5, 1.9, 2.3)}<path d="M59 43.5 Q62 45 64 43" stroke="#3f6212" stroke-width="1" fill="none"/></g>`;
-  if (k === 'octo') { let t = ''; [10, 18, 26, 34, 42, 50].forEach((x, i) => { t += `<path class="tn" style="animation-delay:${-i * .27}s" d="M${x + 2} 38 q-5 8 0 13 t0 11" stroke="${i % 2 ? '#c084fc' : '#a855f7'}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`; }); return t + `<g class="hd"><circle cx="32" cy="26" r="19" fill="#c084fc"/><ellipse cx="25" cy="14" rx="6" ry="3" fill="#fff" opacity=".28" transform="rotate(-20 25 14)"/><circle cx="23" cy="29" r="5.6" fill="#fff"/><circle cx="41" cy="29" r="5.6" fill="#fff"/>${pEye(24, 29.5, 2.6, 3)}${pEye(42, 29.5, 2.6, 3)}<circle cx="17" cy="35" r="2.6" fill="#ff8aa8" opacity=".5"/><circle cx="47" cy="35" r="2.6" fill="#ff8aa8" opacity=".5"/><path d="M28 38 Q32 41 36 38" stroke="#6b21a8" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`; }
-  if (k === 'ghost') return `<path d="M13 59 V30 Q13 7 32 7 Q51 7 51 30 V59 L44 53 L38 59 L32 53 L26 59 L20 53Z" fill="#f1f5ff" stroke="#c7d2fe" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="25" cy="16" rx="5" ry="2.6" fill="#fff" opacity=".8" transform="rotate(-25 25 16)"/><g class="wg"><ellipse cx="12" cy="40" rx="5" ry="3.6" fill="#f1f5ff" stroke="#c7d2fe" stroke-width="1"/></g><g class="wg"><ellipse cx="52" cy="40" rx="5" ry="3.6" fill="#f1f5ff" stroke="#c7d2fe" stroke-width="1"/></g><g class="hd">${pEye(25, 28, 3, 4)}${pEye(39, 28, 3, 4)}<ellipse cx="32" cy="38" rx="3.2" ry="4" fill="#312e57"/><circle cx="20" cy="34" r="2.6" fill="#ff8aa8" opacity=".45"/><circle cx="44" cy="34" r="2.6" fill="#ff8aa8" opacity=".45"/></g>`;
-  if (k === 'alien') return pLeg(23, 50, 11, '#4ade80', 'bk a', '#4ade80', 5) + pLeg(36, 50, 11, '#4ade80', 'ft b', '#4ade80', 5) + `<ellipse cx="32" cy="48" rx="11" ry="10" fill="#86efac"/><g class="hd"><path class="an" d="M22 14 Q18 4 14 5 M42 14 Q46 4 50 5" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14" cy="5" r="3" fill="#f0abfc"/><circle cx="50" cy="5" r="3" fill="#f0abfc"/><ellipse cx="32" cy="28" rx="19" ry="17" fill="#86efac"/><ellipse cx="24" cy="29" rx="6" ry="8" fill="#1b1230" transform="rotate(18 24 29)"/><ellipse cx="40" cy="29" rx="6" ry="8" fill="#1b1230" transform="rotate(-18 40 29)"/><circle cx="22" cy="26" r="1.8" fill="#fff"/><circle cx="38" cy="26" r="1.8" fill="#fff"/><path d="M28 40 Q32 43 36 40" stroke="#166534" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`;
-  return '';
-}
-function petSvg(key) { const s = PS[key]; if (!s) return ''; return `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="sh" cx="32" cy="61.5" rx="15" ry="2.6" fill="#000" opacity=".22"/><g class="rig">${s.k === 'quad' ? svgQuad(s) : svgSpecial(s.k)}</g></svg>`; }
-
-// ---------- платформы и мяч ----------
-function petFloor() { const np = $('npView'), open = np && np.getClientRects().length > 0; const p = document.querySelector('footer.player'), r = p && p.getBoundingClientRect(); return (open || !r || !r.height ? innerHeight + 4 : r.top) - PET_FT; }
-function petPlats() {
-  const np = $('npView'), open = np && np.getClientRects().length > 0, img = $('npImg');
-  const el = open ? $('npvCover') : (img && img.style.display !== 'none' ? img : $('npImgPlaceholder')), r = el && el.getBoundingClientRect();
-  return r && r.width > 20 && r.height > 20 && r.top > 60 && r.bottom <= innerHeight + 4 ? [{ id: 'cover', l: r.left, r: r.right, top: r.top }] : [];
-}
-function petBallSpawn(x) {
-  if (petBall) { petBall.age = 0; return; }
-  const el = document.createElement('div'); el.className = 'pet-ball'; el.textContent = '⚽'; document.body.appendChild(el);
-  petBall = { el, x, y: petFloor() - 120, vx: 0, vy: 0, age: 0, rot: 0 };
-}
-function petBallStep(dt, W, floor) {
-  const b = petBall; b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vx * dt * 3;
-  const gy = floor + PET_FT - 24;
-  if (b.y >= gy) { b.y = gy; if (b.vy > 220) b.vy = -b.vy * .55; else b.vy = 0; b.vx *= Math.max(0, 1 - 1.6 * dt); }
-  if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * .7; } else if (b.x > W - 24) { b.x = W - 24; b.vx = -Math.abs(b.vx) * .7; }
-  if (Math.abs(b.vx) < 8 && b.vy === 0) b.age += dt; else b.age = 0;
-  b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0) rotate(${b.rot.toFixed(0)}deg)`;
-  if (b.age > 20) { b.el.remove(); petBall = null; }
-}
-
-// ---------- жизненный цикл ----------
+const petFloor = () => { const p = document.querySelector('footer.player'), r = p && p.getBoundingClientRect(); return (r && r.height ? r.top : innerHeight) - PET_W + 5; };
 function petsSync() {
   const want = QS.petsOn ? QS.petsAct.filter(id => QS.owned.includes(id) && PETS[id.slice(2)]) : [];
   petLive.forEach((o, id) => { if (!want.includes(id)) { o.el.remove(); petLive.delete(id); } });
   want.forEach(id => { if (!petLive.has(id)) petSpawn(id); });
-  if (!petLive.size && petBall) { petBall.el.remove(); petBall = null; }
   if (petLive.size && !petRaf) { petLast = 0; petRaf = requestAnimationFrame(petLoop); }
 }
 function petSay(o, txt, ms) {
@@ -4147,235 +3812,80 @@ function petSay(o, txt, ms) {
   b.textContent = txt; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); if (ms) o.bt = setTimeout(() => b.classList.remove('show'), ms);
 }
 function petSpawn(id) {
-  const key = id.slice(2), c = PETS[key], el = document.createElement('div'); el.className = 'pet'; el.title = c.n;
-  el.innerHTML = `<div class="pbub"></div><div class="pf">${petSvg(key)}</div>`;
-  const fr = QS.petPos[id], W = Math.max(100, innerWidth - PET_S);
-  const o = { id, key, c, s: PS[key], el, bub: el.firstChild, pf: el.children[1], x: (fr != null ? fr : Math.random() * .8 + .1) * W, y: -80, vx: 0, vy: 0, dir: Math.random() < .5 ? -1 : 1, surf: 'air', act: 'idle', t: 1, age: 0, cd: 0, n: 0, up: true, side: -1, edge: petLive.size % 2, hist: [], bobp: Math.random() * 6 };
-  if (c.fly === 'always') { o.surf = 'fly'; o.y = petFloor() - 140; }
-  petLive.set(id, o); document.body.appendChild(el); petDraw(o);
+  const c = PETS[id.slice(2)], el = document.createElement('div'); el.className = 'pet'; el.title = c.n;
+  el.innerHTML = `<div class="pbub"></div><div class="pf"><span class="pe">${c.ic}</span></div>`;
+  const fr = QS.petPos[id], o = { id, c, el, bub: el.firstChild, pf: el.children[1], x: (fr != null ? fr : Math.random() * .8 + .1) * Math.max(100, innerWidth - PET_W), y: -80, vx: 0, vy: 0, dir: Math.random() < .5 ? -1 : 1, act: 'idle', t: 1.2, goal: null, held: false, down: null, hist: [], menu: null, air: true };
+  petLive.set(id, o); document.body.appendChild(el); petClass(o);
   el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { el.setPointerCapture(e.pointerId); } catch (x) {} o.down = { x: e.clientX, y: e.clientY, ox: e.clientX - o.x, oy: e.clientY - o.y, moved: false }; o.hist = []; });
   el.addEventListener('pointermove', (e) => {
     const d = o.down; if (!d) return;
     if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) { d.moved = true; o.held = true; el.classList.add('held'); closePetMenu(); petSay(o, '😮', 1200); }
-    if (o.held) { o.x = e.clientX - d.ox; o.y = e.clientY - d.oy; o.hist.push([performance.now(), o.x, o.y]); if (o.hist.length > 6) o.hist.shift(); petDraw(o); }
+    if (o.held) { o.x = e.clientX - d.ox; o.y = e.clientY - d.oy; o.hist.push([performance.now(), o.x, o.y]); if (o.hist.length > 6) o.hist.shift(); }
   });
   const up = () => {
     const d = o.down; o.down = null; if (!d) return;
     if (o.held) {
-      o.held = false; el.classList.remove('held'); const h = o.hist, a = h[0], b = h[h.length - 1]; let vx = 0, vy = 0;
-      if (a && b && b[0] - a[0] > 10) { vx = Math.max(-1000, Math.min(1000, (b[1] - a[1]) / (b[0] - a[0]) * 1000)); vy = Math.max(-1000, Math.min(1000, (b[2] - a[2]) / (b[0] - a[0]) * 1000)); }
-      o.vx = vx; o.vy = vy; o.plat = null; o.goal = null; o.then = null; o.aimed = false; o.act = 'idle'; o.t = 1;
-      if (o.c.fly === 'always') { o.surf = 'fly'; o.fg = null; } else { o.surf = 'air'; o.tumble = !o.c.glide && Math.hypot(vx, vy) > 520; }
+      o.held = false; el.classList.remove('held'); const h = o.hist, a = h[0], b = h[h.length - 1];
+      if (a && b && b[0] - a[0] > 10) { o.vx = Math.max(-900, Math.min(900, (b[1] - a[1]) / (b[0] - a[0]) * 1000)); o.vy = Math.max(-900, Math.min(900, (b[2] - a[2]) / (b[0] - a[0]) * 1000)); } else { o.vx = 0; o.vy = 0; }
+      o.act = 'idle'; o.t = 1; o.goal = null; petClass(o);
     } else openPetMenu(o);
   };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   petSay(o, '👋', 1500);
 }
-function petDraw(o) {
-  let rot = 0, sx = o.dir;
-  if (o.surf === 'wall') { rot = o.side < 0 ? 90 : -90; sx = o.side < 0 ? (o.up ? -1 : 1) : (o.up ? 1 : -1); } else if (o.surf === 'ceil') { rot = 180; sx = -o.dir; }
-  const pose = o.held ? 'held' : o.surf === 'air' ? (o.tumble ? 'tumble' : o.flip ? 'flip' : 'air') : o.surf === 'fly' ? (o.act === 'boo' || o.act === 'spin' ? o.act : 'fly') : o.act;
-  const cls = 'pf k-' + o.s.k + ' a-' + pose; if (o._c !== cls) { o._c = cls; o.pf.className = cls; }
-  const k = rot + '/' + sx; if (o._k !== k) { o._k = k; o.pf.style.setProperty('--rot', rot + 'deg'); o.pf.style.setProperty('--sx', sx); }
-  const low = o.surf === 'ceil' || o.y < 40; if (o._l !== low) { o._l = low; o.el.classList.toggle('low', low); }
-  const yy = o.surf === 'fly' ? o.y + Math.sin(o.age * 3 + o.bobp) * 3 : o.y;
-  o.el.style.transform = `translate3d(${o.x.toFixed(1)}px,${yy.toFixed(1)}px,0)`;
-}
-// ---------- поведение ----------
-const PSPD = { walk: 46, run: 125, follow: 80, visit: 70, sneak: 24, gallop: 190, ballchase: 130, toCover: 95, toWall: 85, slide: 230, roll: 80, waddle: 38, edgewalk: 34, crawl: 48, fetch: 130 };
-function petSlotX(pl, o, act) {
-  const S = PET_S, w = pl.r - pl.l;
-  if (act === 'dangle') return o.edge ? pl.r - S * .55 : pl.l - S * .45;
-  if (act === 'lie' || act === 'loaf') return (pl.l + pl.r) / 2 - S / 2 + (o.edge ? 1 : -1) * Math.min(14, w * .12);
-  return pl.l + w * (.25 + .5 * Math.random()) - S / 2;
-}
-function petAir(o, vx, vy, tumble) { o.surf = 'air'; o.plat = null; o.vx = vx; o.vy = vy; o.tumble = !!tumble && !o.c.glide; o.aimed = false; }
-function petJump(o, tx, ty) {
-  const h = o.y - ty, up = Math.max(h + 70, 140), vy = -Math.sqrt(2 * PET_G * up), disc = vy * vy + 2 * PET_G * (ty - o.y), tt = (-vy + Math.sqrt(Math.max(0, disc))) / PET_G;
-  o.surf = 'air'; o.plat = null; o.vy = vy; o.vx = Math.max(-900, Math.min(900, (tx - o.x) / tt)); o.aimed = true; o.tumble = false; o.dir = tx > o.x ? 1 : -1;
-}
-function petGoCover(o) {
-  const pl = petPlats()[0]; if (!pl || o.held || (o.surf !== 'floor' && o.surf !== 'fly')) return false;
-  const next = pOne(['dangle', 'dangle', 'lie', 'dance']), tx = petSlotX(pl, o, next), ty = pl.top - PET_FT + (next === 'dangle' ? 9 : 0);
-  if (o.c.fly === 'always') { o.surf = 'fly'; o.fg = { x: tx, y: ty - 20 }; petSay(o, '🎧', 1400); return true; }
-  if (o.c.fly) { o.surf = 'fly'; o.fg = { x: tx, y: ty, land: pl.id, next }; o.act = 'fly'; petSay(o, '🎧', 1400); return true; }
-  petAct(o, 'toCover', 9); o.goal = Math.max(0, Math.min(innerWidth - PET_S, tx - Math.sign(tx - o.x || 1) * 70));
-  o.then = () => { const p2 = petPlats()[0]; if (!p2) return petPick(o); o.landAct = next; petJump(o, petSlotX(p2, o, next), p2.top - PET_FT + (next === 'dangle' ? 9 : 0)); petSay(o, '🎵', 1000); };
-  return true;
-}
-function petLand(o, kind, id, imp) {
-  o.surf = kind; o.plat = id || null; o.aimed = false; o.vx = 0; o.vy = 0; const tum = o.tumble, fl = o.flip; o.tumble = false; o.flip = false;
-  if ((o.act === 'ballchase' || o.act === 'fetch') && o.n > 0 && petBall && o.t > 0) return;
-  const la = o.landAct; o.landAct = null;
-  if (kind === 'plat' && la) { o.dir = la === 'dangle' ? (o.edge ? 1 : -1) : o.dir; return petAct(o, la, pRnd(7, 14)); }
-  if (o.act === 'hop' && o.t > 0) return;
-  if (tum && imp > 520) { clickBurst(o.x + PET_S / 2, o.y + PET_FT, ['💫', '⭐'], 4); return petAct(o, 'dizzy', 2.2); }
-  if (!fl && imp > 380) return petAct(o, 'land', .45);
-  petAct(o, kind === 'plat' ? 'sit' : 'idle', .6);
-}
+function petClass(o) { o.pf.className = 'pf a-' + o.act + (o.air ? ' air' : ''); o.el.style.setProperty('--dir', o.dir); }
 function petAct(o, act, t) {
-  o.act = act; o.t = t || 2; o.goal = null; o.then = null; o.ht = 0; const playing = !audio.paused && !!audio.src, c = o.c, ms = o.t * 1000, say = (s) => petSay(o, s, ms);
-  switch (act) {
-    case 'sleep': case 'loaf': petSay(o, act === 'sleep' ? '💤' : ''); break;
-    case 'eat': say(c.food); break; case 'stuff': say('🌻'); break; case 'bamboo': say('🎋'); break;
-    case 'think': say(pOne(['🎵', '💭', '❓', '💡', '🎧', '🤔'])); break;
-    case 'wave': say('👋'); break; case 'spin': say('💫'); break; case 'dance': case 'tdance': say(playing ? '🎶' : '🎵'); break;
-    case 'dangle': say(playing ? '🎵' : ''); break; case 'sun': say('☀️'); break;
-    case 'yawn': say('🥱'); break; case 'dizzy': say('💫'); break; case 'trip': say('💥'); break;
-    case 'jump': petAir(o, o.dir * 70, -560 * c.jump); petSay(o, ''); break;
-    case 'flutter': petAir(o, o.dir * 120, -330); break;
-    case 'binky': petAir(o, o.dir * 110, -640); o.flip = true; say('✨'); break;
-    case 'meow': say('Мяу!'); break; case 'bark': say('Гав!'); petAir(o, 0, -240); break; case 'hoot': say('У-ху!'); break; case 'croak': say('Ква!'); break; case 'roar': say('Р-р-р!'); break;
-    case 'howl': say('🌙'); break; case 'tongue': say('🪰'); break; case 'zap': say('⚡'); clickBurst(o.x + 28, o.y + 14, ['⚡', '✨'], 4); break; case 'beam': say('🛸'); break;
-    case 'ink': say('💨'); clickBurst(o.x + 28, o.y + 30, ['💨', '🫧'], 5); break;
-    case 'fire': say('🔥'); o.fx = .3; break; case 'rear': say('🦄'); break;
-    case 'dig': o.fx = .25; break; case 'hide': say('🫥'); break;
-    case 'boo': say('Бу!'); petLive.forEach(p => { if (p !== o && !p.held && Math.hypot(p.x - o.x, p.y - o.y) < 260) { petSay(p, '😱', 1400); if (p.surf === 'floor' || p.surf === 'plat') { petAir(p, (p.x < o.x ? -1 : 1) * 90, -360); } } }); break;
-    case 'pounce': o.then = () => { petAir(o, o.dir * 300, -380); petAct(o, 'jump2', .1); }; break;
-    case 'jumpoff': { const pl = petPlats()[0]; o.dir = pl && o.x + PET_S / 2 < (pl.l + pl.r) / 2 ? -1 : 1; petAir(o, o.dir * 90, -300); break; }
-    case 'jump2': o.t = .1; break;
-    case 'takeoff': o.surf = 'fly'; o.plat = null; o.fg = null; o.n = 2; o.act = 'fly'; petSay(o, '🪽', 1200); break;
-    case 'edgewalk': { const pl = petPlats()[0]; if (!pl) { o.act = 'idle'; break; } const d = o.x + PET_S / 2 < (pl.l + pl.r) / 2 ? -1 : 1; o.dir = d; o.goal = d < 0 ? pl.l - 26 - PET_S / 2 : pl.r + 26 - PET_S / 2; o.t = 8; o.then = () => { petSay(o, '🙀', 1500); petAir(o, d * 50, 0, true); }; break; }
-    case 'fetch': case 'ballchase': if (!petBall) { o.act = 'idle'; break; } o.n = 3 + Math.floor(Math.random() * 3); o.t = 14; petSay(o, '⚽', 1200); break;
-    case 'toWall': { const l = o.x < innerWidth / 2; o.goal = l ? 0 : innerWidth - PET_S; o.t = 12; o.then = () => { o.surf = 'wall'; o.side = l ? -1 : 1; o.up = true; o.x = l ? 0 : innerWidth - PET_S; o.ty = pRnd(80, Math.max(120, o.y - 60)); petAct(o, 'climb', 12); petSay(o, '🧗', 1200); }; break; }
-    case 'follow': o.goal = petMouseX - PET_S / 2; petSay(o, '👀', 1500); break;
-    case 'visit': { const oth = Array.from(petLive.values()).filter(p => p !== o && p.surf === 'floor'); if (oth.length) { const p = pOne(oth); o.goal = p.x + (o.x < p.x ? -40 : 40); o.t = 10; o.then = () => { petSay(o, '💞', 1500); clickBurst(o.x + 28, o.y + 8, ['💕'], 3); petAct(o, 'wave', 1.6); }; } else { o.act = 'idle'; } break; }
-    case 'hop': o.ht = 0; break;
-    default: petSay(o, '');
-  }
+  o.act = act; o.t = t; o.goal = null; const playing = !audio.paused && !!audio.src, fd = o.c.food;
+  if (act === 'sleep') petSay(o, '💤'); else if (act === 'eat') petSay(o, fd, t * 1000); else if (act === 'think') petSay(o, ['🎵', '💭', '❓', '💡', '🎧', '🤔'][Math.floor(Math.random() * 6)], t * 1000);
+  else if (act === 'wave') petSay(o, '👋', t * 1000); else if (act === 'dance') petSay(o, playing ? '🎶' : '🎵', t * 1000); else if (act === 'spin') petSay(o, '💫', t * 1000);
+  else if (act === 'jump') { o.vy = -560 * o.c.jump; o.vx = o.dir * 70; petSay(o, ''); }
+  else if (act === 'follow') { o.goal = petMouseX - PET_W / 2; petSay(o, '👀', 1500); }
+  else if (act === 'visit') { const others = Array.from(petLive.values()).filter(p => p !== o); if (others.length) { const p = others[Math.floor(Math.random() * others.length)]; o.goal = p.x + (o.x < p.x ? -40 : 40); o.visit = p; } else o.act = 'idle'; }
+  else if (act === 'stretch') petSay(o, '😌', t * 1000); else if (act === 'sit') petSay(o, Math.random() < .3 ? '🙂' : '', 1500); else petSay(o, '');
   if (o.goal != null) o.dir = o.goal > o.x ? 1 : -1;
+  petClass(o);
 }
 function petPick(o) {
-  const playing = !audio.paused && !!audio.src, mouse = performance.now() - petMouseT < 9000, c = o.c, L = [], add = (a, w, r) => { if (w > 0) L.push([a, w, r || [1.5, 3]]); };
-  const pl = petPlats()[0];
-  if (o.surf === 'plat') {
-    add('dangle', playing ? 7 : 3, [8, 14]); add('lie', playing ? 4 : 2.5, [7, 13]); add('dance', playing ? 6 : .3, [3, 6]); add('sit', 2, [3, 6]); add('sleep', playing ? .4 : 2, [6, 10]);
-    add('look', 1, [1.5, 2.5]); add('groom', 1, [2, 3]); add('wave', 1, [1.5, 2]); add('think', 1, [2, 3.5]); add('yawn', .8, [1.6]); add('edgewalk', playing ? .25 : .9, [3, 5]); add('jumpoff', playing ? .2 : 1.5, [.1]);
-    if (c.fly) add('takeoff', 2, [1]);
-    L.forEach(a => { if (a[0] === o.act) a[1] *= .2; });
-    const sel = wpick(L); if ((sel[0] === 'dangle' || sel[0] === 'lie') && pl) { o.edge = Math.random() < .5 ? 1 : 0; const act = sel[0]; petAct(o, 'walk', 6); o.goal = petSlotX(pl, o, act); o.dir = o.goal > o.x ? 1 : -1; o.then = () => { o.dir = act === 'dangle' ? (o.edge ? 1 : -1) : o.dir; petAct(o, act, pRr(sel[2])); }; return; }
-    return petAct(o, sel[0], pRr(sel[2]));
-  }
-  add('idle', 3, [1.5, 3.5]); add('walk', 4, [2, 5]); add('run', 1.2, [1.2, 2.4]); add('sit', 2, [3, 6]); add('sleep', 1.4, [5, 9]); add('jump', 2, [.1]); add('spin', .8, [1.2, 1.8]); add('dance', playing ? 5 : .6, [3, 6]);
-  add('eat', 1.2, [2.5, 3.5]); add('think', 1.5, [2.5, 4]); add('wave', 1, [1.5, 2.2]); add('stretch', 1, [1.5, 2.2]); add('look', 1.2, [1.2, 2]); add('yawn', .9, [1.6]); add('scratch', 1, [1.5, 2.5]); add('trip', .5, [1.5]);
-  add('follow', mouse ? 2.5 : 0, [2, 5]); add('visit', petLive.size > 1 ? 1.5 : 0, [3, 6]);
-  if (c.climb) add('toWall', 1.6, [10]); if (c.hop) add('hop', 1.5, [3, 5]); if (c.fly) add('fly', c.fly === 'always' ? 6 : 2.2, [10]);
-  if (petBall) { add('ballchase', 4, [14]); }
-  if (pl) add('gocover', playing ? 5 : .8, [1]);
-  (o.s.x || []).forEach(a => { if (a[0] === 'fetch' && !petBall) return; add(a[0], a[1], a[2]); });
+  const playing = !audio.paused && !!audio.src, mouse = performance.now() - petMouseT < 9000, others = petLive.size > 1;
+  const L = [['idle', 3, [1.5, 3.5]], ['walk', 4, [2, 5]], ['run', 1.2, [1.2, 2.4]], ['sit', 2, [3, 6]], ['sleep', 1.6, [5, 9]], ['jump', 2, [.1]], ['spin', 1, [1.2, 1.8]], ['dance', playing ? 6 : .7, [3, 6]],
+    ['eat', 1.2, [2.5, 3.5]], ['think', 1.5, [2.5, 4]], ['wave', 1, [1.5, 2.2]], ['stretch', 1, [1.5, 2.2]], ['look', 1.2, [1.2, 2]], ['follow', mouse ? 2.5 : 0, [2, 5]], ['visit', others ? 1.5 : 0, [3, 6]]];
   L.forEach(a => { if (a[0] === o.act) a[1] *= .15; });
-  const sel = wpick(L), a = sel[0];
-  if (a === 'walk' || a === 'run' || a === 'gallop' || a === 'sneak' || a === 'waddle' || a === 'slide' || a === 'roll') { if (Math.random() < .5) o.dir = -o.dir; if (o.x < 80) o.dir = 1; if (o.x > innerWidth - 130) o.dir = -1; }
-  if (a === 'look') o.dir = -o.dir;
-  if (a === 'gocover') { if (!petGoCover(o)) petAct(o, 'idle', 1); return; }
-  if (a === 'fly') { o.surf = 'fly'; o.n = 2 + Math.floor(Math.random() * 2); o.fg = null; o.act = 'fly'; petSay(o, '🪽', 1200); return; }
-  petAct(o, a, pRr(sel[2]));
-}
-const pRr = (r) => r.length > 1 ? pRnd(r[0], r[1]) : r[0];
-function wpick(L) { let x = Math.random() * L.reduce((a, b) => a + b[1], 0); for (const a of L) { x -= a[1]; if (x < 0) return a; } return L[0]; }
-function petThen(o) { const f = o.then; o.then = null; if (f) f(o); else petPick(o); }
-
-function petStep(o, dt, ctx) {
-  o.age += dt; o.t -= dt; o.cd -= dt;
-  if (o.surf === 'air') return airStep(o, dt, ctx);
-  if (o.surf === 'fly') return flyStep(o, dt, ctx);
-  if (o.surf === 'wall') return wallStep(o, dt, ctx);
-  if (o.surf === 'ceil') return ceilStep(o, dt, ctx);
-  groundStep(o, dt, ctx);
-}
-function groundStep(o, dt, ctx) {
-  const c = o.c, S = PET_S, W = ctx.W; let pl = null;
-  if (o.surf === 'plat') { pl = ctx.plats.find(p => p.id === o.plat); if (!pl) { petAir(o, 0, 0, true); return; } }
-  const base = pl ? pl.top - PET_FT : ctx.floor, ty = base + (o.act === 'dangle' ? 9 : 0); o.y += (ty - o.y) * Math.min(1, dt * 14);
-  if ((o.act === 'ballchase' || o.act === 'fetch') && petBall) o.goal = petBall.x - S / 2 + 12;
-  if (o.act === 'follow' && performance.now() - petMouseT < 9000) o.goal = petMouseX - S / 2;
-  let sp = c.spd * (PSPD[o.act] || 0) * (o.s.slow ? .8 : 1);
-  if (o.act === 'sprint') { o.fx = (o.fx || 0) - dt; if (o.fx <= 0) { o.fx = .25; clickBurst(o.x + 10, o.y + 50, ['💨'], 1); } }
-  if (o.act === 'gallop') { o.fx = (o.fx || 0) - dt; if (o.fx <= 0) { o.fx = .16; clickBurst(o.x + (o.dir > 0 ? 6 : 50), o.y + 36, ['✨', '🌈'], 1); } }
-  if (o.act === 'fire' && o.fx > 0) { o.fx -= dt; if (o.fx <= 0) clickBurst(o.x + 28 + o.dir * 30, o.y + 24, ['🔥', '🔥', '✨'], 5); }
-  if (o.act === 'dig') { o.fx = (o.fx || 0) - dt; if (o.fx <= 0) { o.fx = .3; clickBurst(o.x + 28 - o.dir * 16, o.y + 50, ['🟤', '💨'], 2); } }
-  if (o.act === 'hop' && o.ht != null) { o.ht -= dt; if (o.ht <= 0) { o.ht = .55; const t0 = o.t; petAir(o, o.dir * 110, -380 * c.jump); o.hopSurf = o.surf; o.t = t0; return; } }
-  if (o.act === 'tdance' || o.act === 'dance') { o.fx = (o.fx || 0) - dt; if (o.fx <= 0) { o.fx = 1.1; if (!audio.paused) clickBurst(o.x + 28, o.y + 6, ['🎵', '🎶'], 1); } }
-  if (o.goal != null) { const d = o.goal - o.x; if (Math.abs(d) < (o.act === 'ballchase' || o.act === 'fetch' ? 24 : 8)) { if (o.act === 'ballchase' || o.act === 'fetch') petKick(o); else { o.goal = null; petThen(o); } } else { o.dir = d > 0 ? 1 : -1; } }
-  if (sp && (o.goal != null || !o.then)) {
-    const step = sp * dt; if (o.goal != null && Math.abs(o.goal - o.x) < step) o.x = o.goal; else o.x += o.dir * step;
-    if ((o.act === 'walk' || o.act === 'run') && !pl && Math.random() < dt * .012) { petAct(o, 'trip', 1.5); clickBurst(o.x + 28, o.y + 52, ['💨'], 2); return; }
-  }
-  if (pl) { const cx = o.x + S / 2; if (cx < pl.l - 3 || cx > pl.r + 3) { if (o.act === 'edgewalk') { petThen(o); return; } if (o.goal == null && sp) { o.dir = -o.dir; o.x = Math.max(pl.l - S / 2 + 2, Math.min(pl.r - S / 2 - 2, o.x)); } else if (o.goal == null) { o.x = Math.max(pl.l - S / 2, Math.min(pl.r - S / 2, o.x)); } } }
-  if (!pl || o.act !== 'edgewalk') { if (o.x < 0) { o.x = 0; o.dir = 1; } else if (o.x > W - S) { o.x = W - S; o.dir = -1; } }
-  if (o.t <= 0) { if (o.act === 'trip') { petAct(o, 'stretch', 1.2); } else { o.goal = null; petThen(o); } if (Math.random() < .3 && o.surf === 'floor') { QS.petPos[o.id] = o.x / Math.max(100, W - S); saveQ(); } }
-}
-function petKick(o) {
-  if (!petBall || o.cd > 0) return; const b = petBall; o.cd = .6; o.n--; b.age = 0; const d = (b.x + 12) > (o.x + PET_S / 2) ? 1 : -1; o.dir = d;
-  b.vx = d * (260 + Math.random() * 260) * Math.min(1.4, o.c.spd + .2); b.vy = -(240 + Math.random() * 280); o.goal = null;
-  petAir(o, d * 60, -260 * o.c.jump * .8); o.landAct = null; o.keepAct = 1;
-  if (o.n <= 0) { o.act = 'idle'; o.t = .5; petSay(o, '🥳', 1500); clickBurst(o.x + 28, o.y, ['❤️', '⭐'], 3); } else o.t = 14;
-}
-function airStep(o, dt, ctx) {
-  const c = o.c, S = PET_S, W = ctx.W, glide = c.glide && o.vy > 0 && !o.tumble;
-  o.vy += (glide ? 320 : PET_G) * dt; if (glide && o.vy > 190) o.vy = 190; if (!o.aimed) o.vx *= (1 - (glide ? .6 : 1.1) * dt);
-  const oy = o.y; o.x += o.vx * dt; o.y += o.vy * dt;
-  if (o.x < 0 || o.x > W - S) {
-    const side = o.x < 0 ? -1 : 1;
-    if (c.climb && !o.aimed && Math.random() < .75) { o.surf = 'wall'; o.side = side; o.up = true; o.x = side < 0 ? 0 : W - S; o.vx = 0; o.vy = 0; o.ty = pRnd(80, Math.max(120, o.y)); o.tumble = false; petAct(o, 'cling', pRnd(1.2, 2.5)); petSay(o, '🧗', 1000); return; }
-    o.x = side < 0 ? 0 : W - S; o.vx = -o.vx * .45;
-  }
-  if (o.y < -10 && o.vy < 0) { if (c.ceil && Math.random() < .8) { o.surf = 'ceil'; o.y = -1; o.vy = 0; o.vx = 0; o.tumble = false; petAct(o, 'crawl', pRnd(4, 8)); return; } o.y = -10; o.vy = Math.abs(o.vy) * .3; }
-  if (o.vy > 0) {
-    for (const p of ctx.plats) { const cx = o.x + S / 2; if (cx > p.l - 6 && cx < p.r + 6 && oy + PET_FT <= p.top + 4 && o.y + PET_FT >= p.top) { o.y = p.top - PET_FT; return petLand(o, 'plat', p.id, o.vy); } }
-    if (o.y >= ctx.floor) { o.y = ctx.floor; const imp = o.vy; if (o.act === 'hop' && o.t > 0) { o.surf = 'floor'; o.aimed = false; o.vx = 0; o.vy = 0; o.tumble = false; return; } return petLand(o, 'floor', null, imp); }
-  }
-}
-function flyStep(o, dt, ctx) {
-  const c = o.c, S = PET_S, W = ctx.W, floor = ctx.floor; if (o.pause > 0) { o.pause -= dt; if (o.act === 'boo' || o.act === 'spin') { if (o.pause <= 0) o.act = 'fly'; } return; }
-  if (!o.fg) o.fg = { x: pRnd(10, W - S - 10), y: pRnd(Math.max(40, floor * .12), floor - 40) };
-  const dx = o.fg.x - o.x, dy = o.fg.y - o.y, d = Math.hypot(dx, dy), sp = Math.min(180, 40 + d * 1.1) * Math.max(.7, c.spd) * (c.fly === 'always' ? .6 : 1);
-  if (Math.abs(dx) > 6) o.dir = dx > 0 ? 1 : -1;
-  if (d > 4) { const m = Math.min(d, sp * dt); o.x += dx / d * m; o.y += dy / d * m; return; }
-  const fg = o.fg; o.fg = null;
-  if (fg.land) { const pl = ctx.plats.find(p => p.id === fg.land); o.vx = o.vy = 0; if (pl) { o.surf = 'plat'; o.plat = pl.id; o.dir = fg.next === 'dangle' ? (o.edge ? 1 : -1) : o.dir; return petAct(o, fg.next || 'sit', pRnd(7, 13)); } o.surf = 'floor'; o.y = floor; return petAct(o, 'idle', 1); }
-  if (c.fly === 'always') { const r = Math.random(); if (r < .3) { petAct(o, 'boo', 1.5); o.pause = 1.4; } else if (r < .45) { petAct(o, 'spin', 1.5); o.pause = 1.4; } else { o.act = 'fly'; o.pause = pRnd(.5, 2.2); } return; }
-  o.n--; if (o.n > 0) { o.pause = pRnd(.3, 1.2); return; }
-  const pl = ctx.plats[0], playing = !audio.paused && !!audio.src;
-  if (pl && (playing || Math.random() < .3)) { const nx = pOne(['dangle', 'lie', 'dance']); o.fg = { x: petSlotX(pl, o, nx), y: pl.top - PET_FT + (nx === 'dangle' ? 9 : 0), land: pl.id, next: nx }; } else o.fg = { x: pRnd(20, W - S - 20), y: floor, land: 'floor' };
-}
-function wallStep(o, dt, ctx) {
-  const c = o.c, S = PET_S, W = ctx.W, floor = ctx.floor; o.x = o.side < 0 ? 0 : W - S;
-  if (o.act === 'climb' || o.act === 'descend') {
-    const sp = c.spd * (o.s.slow ? 36 : 56) * (o.act === 'descend' ? 1.2 : 1); o.up = o.act === 'climb'; o.y += (o.up ? -1 : 1) * sp * dt;
-    if (o.up && (o.y <= o.ty || o.y <= 0)) { if (o.y <= 6 && c.ceil && Math.random() < .7) { o.surf = 'ceil'; o.y = -1; o.dir = o.side < 0 ? 1 : -1; return petAct(o, 'crawl', pRnd(5, 9)); } return wallNext(o, floor); }
-    if (!o.up && o.y >= floor) { o.y = floor; o.surf = 'floor'; return petAct(o, 'idle', 1); }
-    if (o.t <= 0) wallNext(o, floor);
-  } else if (o.t <= 0) wallNext(o, floor);
-}
-function wallNext(o, floor) {
-  const r = Math.random();
-  if (r < .3) petAct(o, 'cling', pRnd(2, 4)); else if (r < .5 && o.y > 140) { o.ty = pRnd(70, o.y - 40); petAct(o, 'climb', 12); }
-  else if (r < .75) { petSay(o, '🙈', 1200); o.vx = (o.side < 0 ? 1 : -1) * 80; petAir(o, o.vx, 0, true); o.act = 'idle'; o.t = 1; }
-  else petAct(o, 'descend', 12);
-  if (o.act === 'cling') o.up = true;
-}
-function ceilStep(o, dt, ctx) {
-  const c = o.c, S = PET_S, W = ctx.W; o.y = -1;
-  if (o.act === 'crawl') { o.x += o.dir * c.spd * 48 * dt; if (o.x < 0 || o.x > W - S) { o.x = o.x < 0 ? 0 : W - S; if (Math.random() < .5) { o.surf = 'wall'; o.side = o.x < 1 ? -1 : 1; o.up = false; return petAct(o, 'descend', 12); } o.dir = -o.dir; } }
-  if (o.t <= 0) { if (o.act === 'crawl' && Math.random() < .5) return petAct(o, 'hang', pRnd(2, 4)); petSay(o, '🪂', 1200); petAir(o, 0, 0, true); o.act = 'idle'; o.t = 1; }
+  let x = Math.random() * L.reduce((a, b) => a + b[1], 0), pick = L[0];
+  for (const a of L) { x -= a[1]; if (x < 0) { pick = a; break; } }
+  if (pick[0] === 'walk' || pick[0] === 'run') { if (Math.random() < .5) o.dir = -o.dir; if (o.x < 80) o.dir = 1; if (o.x > innerWidth - 130) o.dir = -1; }
+  if (pick[0] === 'look') o.dir = -o.dir;
+  const r = pick[2]; petAct(o, pick[0], r.length > 1 ? r[0] + Math.random() * (r[1] - r[0]) : r[0]);
 }
 function petLoop(ts) {
   petRaf = 0; if (!petLive.size) return; petRaf = requestAnimationFrame(petLoop);
-  const dt = Math.min(.05, (ts - (petLast || ts)) / 1000); petLast = ts; const ctx = { W: innerWidth, floor: petFloor(), plats: petPlats() };
-  petLive.forEach(o => { if (!o.held) petStep(o, dt, ctx); petDraw(o); });
-  if (petBall) petBallStep(dt, ctx.W, ctx.floor);
+  const dt = Math.min(.05, (ts - (petLast || ts)) / 1000); petLast = ts; const floor = petFloor(), W = innerWidth;
+  petLive.forEach(o => {
+    if (!o.held) {
+      if (o.y < floor - .5 || o.vy < 0) {
+        if (!o.air) { o.air = true; petClass(o); }
+        o.vy += 1900 * dt; o.y += o.vy * dt; o.x += o.vx * dt; o.vx *= (1 - 1.1 * dt);
+        if (o.y >= floor) { o.y = floor; if (o.vy > 380) { o.vy = -o.vy * .36; o.vx *= .6; } else { o.vy = 0; o.vx = 0; o.air = false; if (o.act === 'jump' || o.t <= 0) { o.act = 'idle'; o.t = .35; } petClass(o); if (Math.random() < .5) petSay(o, ['😺', '❤️', '😅'][Math.floor(Math.random() * 3)], 900); } }
+      } else {
+        o.y = floor; o.t -= dt;
+        const sp = o.c.spd * ({ walk: 46, run: 125, follow: 80, visit: 70 }[o.act] || 0);
+        if (o.goal != null) { if (o.act === 'follow' && performance.now() - petMouseT < 9000) o.goal = petMouseX - PET_W / 2; const d = o.goal - o.x; if (Math.abs(d) < 22) { if (o.act === 'visit') { petSay(o, '💞', 1500); if (o.visit && petLive.has(o.visit.id)) petSay(o.visit, '💞', 1500); } o.goal = null; o.t = 0; } else { const nd = d > 0 ? 1 : -1; if (nd !== o.dir) { o.dir = nd; o.el.style.setProperty('--dir', nd); } } }
+        if (sp) { o.x += o.dir * sp * dt; if (o.x < 0) { o.x = 0; o.dir = 1; o.el.style.setProperty('--dir', 1); } else if (o.x > W - PET_W) { o.x = W - PET_W; o.dir = -1; o.el.style.setProperty('--dir', -1); } }
+        if (o.t <= 0) { petPick(o); if (Math.random() < .3) { QS.petPos[o.id] = o.x / Math.max(100, W - PET_W); saveQ(); } }
+      }
+      o.x = Math.max(-4, Math.min(W - PET_W + 4, o.x));
+    }
+    o.el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0)`;
+  });
 }
 function closePetMenu() { document.querySelectorAll('.pet-menu').forEach(m => m.remove()); petLive.forEach(o => o.menu = null); }
 function openPetMenu(o) {
-  closePetMenu(); const m = document.createElement('div'); m.className = 'pet-menu' + (o.x < 70 ? ' l' : o.x > innerWidth - 120 ? ' r' : '') + (o.y < 140 ? ' d' : '');
-  m.innerHTML = `<b>${esc(o.c.n)}</b><button data-a="pet">💖 Погладить</button><button data-a="feed">${o.c.food} Покормить</button><button data-a="play">⚽ Поиграть</button><button data-a="hide">🙈 Спрятать</button>`;
+  closePetMenu(); const m = document.createElement('div'); m.className = 'pet-menu' + (o.x < 70 ? ' l' : o.x > innerWidth - 120 ? ' r' : '');
+  m.innerHTML = `<b>${esc(o.c.n)}</b><button data-a="pet">💖 Погладить</button><button data-a="feed">${o.c.food} Покормить</button><button data-a="hide">🙈 Спрятать</button>`;
   m.addEventListener('pointerdown', (e) => e.stopPropagation());
   m.addEventListener('click', (e) => {
-    const a = e.target.closest('button'); if (!a) return; const [cx, cy] = [o.x + PET_S / 2, o.y + 10];
-    if (a.dataset.a === 'pet') { clickBurst(cx, cy, ['❤️', '💖', '💕'], 7); if (o.surf === 'floor' || o.surf === 'plat') petAct(o, 'happy', 2.2); }
-    else if (a.dataset.a === 'feed') { clickBurst(cx, cy, [o.c.food], 5); if (o.surf === 'floor' || o.surf === 'plat') petAct(o, 'eat', 3); }
-    else if (a.dataset.a === 'play') { petBallSpawn(Math.max(10, Math.min(innerWidth - 40, o.x + (o.dir > 0 ? 90 : -60)))); petLive.forEach(p => { if (!p.held && p.surf === 'floor') { p.n = 3; petAct(p, 'ballchase', 14); } }); }
+    const a = e.target.closest('button'); if (!a) return; const [cx, cy] = [o.x + PET_W / 2, o.y + 10];
+    if (a.dataset.a === 'pet') { clickBurst(cx, cy, ['❤️', '💖', '💕'], 7); petAct(o, 'jump', .1); }
+    else if (a.dataset.a === 'feed') { clickBurst(cx, cy, [o.c.food], 5); o.dir = o.dir; petAct(o, 'eat', 3); }
     else { QS.petsAct = QS.petsAct.filter(x => x !== o.id); saveQ(); petsSync(); if (currentView === 'quests') refreshQuestUI(true); }
     closePetMenu();
   });
@@ -4383,111 +3893,56 @@ function openPetMenu(o) {
   setTimeout(() => { if (o.menu === m) closePetMenu(); }, 6000);
 }
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pet')) closePetMenu(); }, true);
-function petCheer() { petLive.forEach((o, id) => { if (o.held) return; setTimeout(() => { if (!petLive.has(id) || o.held) return; if (o.surf === 'floor' || o.surf === 'plat') petAct(o, 'jump', .1); petSay(o, pOne(['🎉', '❤️', '🥳', '👏']), 1800); }, Math.random() * 500); }); }
-function petMusic() { petLive.forEach(o => { if (o.held || o.surf === 'air' || o.surf === 'wall' || o.surf === 'ceil' || Math.random() < .25) return; if ((o.surf === 'floor' || o.surf === 'fly') && Math.random() < .75 && petGoCover(o)) return; if (o.surf === 'floor' || o.surf === 'plat') petAct(o, 'dance', 4 + Math.random() * 3); }); }
 function petShopAct(it, el) {
   const id = it.id, on = QS.petsAct.includes(id), [cx, cy] = centerOf(el);
   if (!QS.owned.includes(id)) {
     if (QS.coins < it.p) return showToast('Не хватает нот: нужно ' + it.p + ' ♪');
-    spend(it.p); QS.owned.push(id); QS.bought++; floatText(el, '−' + it.p + ' ♪'); confetti(cx, cy, 30);
+    QS.coins -= it.p; QS.owned.push(id); QS.bought++; floatText(el, '−' + it.p + ' ♪'); confetti(cx, cy, 30);
     if (QS.petsAct.length < 4) { QS.petsAct.push(id); QS.petsOn = true; showToast('🐾 ' + it.n + ' теперь живёт у вас внизу экрана!'); } else showToast('🐾 ' + it.n + ' куплен(а). На экране максимум 4 питомца — выпустите, убрав другого');
   } else if (on) QS.petsAct = QS.petsAct.filter(x => x !== id);
   else { if (QS.petsAct.length >= 4) return showToast('На экране максимум 4 питомца — уберите кого-нибудь'); QS.petsAct.push(id); QS.petsOn = true; }
   saveQ(); petsSync(); refreshQuestUI(true); updateQuestBadge(); checkAch();
 }
-addEventListener('resize', () => { petLive.forEach(o => { o.x = Math.min(o.x, Math.max(0, innerWidth - PET_S)); }); });
 function togglePets() { QS.petsOn = !QS.petsOn; saveQ(); petsSync(); const b = $('shopBox'); if (b) b.innerHTML = shopInner(); }
+addEventListener('resize', () => { petLive.forEach(o => { o.x = Math.min(o.x, Math.max(0, innerWidth - PET_W)); }); });
 
 // =====================================================================
 // СЛАЙДЫ ИТОГОВ (как в «Яндекс Музыке» / VK)
 // =====================================================================
 const ST = { i: 0, slides: [], raf: 0, el: 0, hold: false, t0: 0, last: 0, dur: 6500 };
 const stN = (n) => Number(n).toLocaleString('ru-RU');
-// ---- музыка в слайдах: отдельный плеер, не засчитывается в статистику ----
-const SM = { cur: null, on: true, was: false, fade: 0, vol: (() => { const v = LS.get('stVol', null); return typeof v === 'number' ? v : null; })() };
-function smVol() { return SM.vol != null ? SM.vol : Math.max(.3, Math.min(.9, audio.volume || .5)); }
-function smFade(o, to, ms, done) {
-  const from = o.a.volume, t0 = performance.now();
-  const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); try { o.a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) {} if (k < 1) o.f = requestAnimationFrame(step); else if (done) done(); };
-  cancelAnimationFrame(o.f); o.f = requestAnimationFrame(step);
-}
-function smKill(o) { if (!o) return; smFade(o, 0, 700, () => { try { o.a.pause(); } catch (e) {} URL.revokeObjectURL(o.url); }); }
-function smPlay(g) {
-  if (!SM.on || !g || !g.rep || !g.rep.file) return; if (SM.cur && SM.cur.id === g.rep.id) return;
-  const t = g.rep, a = new Audio(), url = URL.createObjectURL(t.file), o = { a, url, id: t.id, f: 0 }; a.src = url; a.volume = 0; a.loop = false;
-  smKill(SM.cur); SM.cur = o;
-  a.onloadedmetadata = () => { const d = a.duration || 0; try { a.currentTime = d > 80 ? d * .28 : d > 30 ? d * .2 : 0; } catch (e) {} a.play().then(() => smFade(o, smVol(), 1400)).catch(() => {}); };
-  a.onended = () => { try { a.currentTime = 0; a.play(); } catch (e) {} };
-}
-function smStop() { smKill(SM.cur); SM.cur = null; }
-$('stVol').addEventListener('input', (e) => { SM.vol = +e.target.value; LS.set('stVol', SM.vol); if (SM.cur) { cancelAnimationFrame(SM.cur.f); try { SM.cur.a.volume = SM.vol; } catch (x) {} } if (SM.vol > 0 && !SM.on) { SM.on = true; $('stSnd').textContent = '🔊'; const sl = ST.slides[ST.i]; if (sl) smPlay(sl.g); } });
-function stToggleSnd() { SM.on = !SM.on; $('stSnd').textContent = SM.on ? '🔊' : '🔇'; if (!SM.on) smStop(); else { const sl = ST.slides[ST.i]; if (sl) smPlay(sl.g); } }
-const CATN = { use: 'Расходники', frame: 'Рамки', name: 'Цвет имени', title: 'Титулы', fx: 'Эффекты', vz: 'Палитры', pet: 'Питомцы' };
 function storySlides() {
   const s = computeStats(), lv = levelInfo(), nm = profileData.name && profileData.name !== 'Мой Профиль' ? profileData.name : '', out = [];
   const top5 = s.songs.filter(g => g.plays > 0).slice(0, 5), tt = top5[0], ta = s.artistArr[0] && s.artistArr[0].plays > 0 ? s.artistArr[0] : null, alb = s.albumArr.filter(a => a.plays > 0).slice(0, 3);
   const mins = Math.floor(s.seconds / 60), hrs = s.hoursTotal, films = Math.floor(s.seconds / 7200), total = s.totalPlays || 1;
   const cv = (g) => rawCover(g.rep), sa = (d, c, h) => `<div class="sa ${c}" style="--d:${d}s">${h}</div>`;
-  const g1 = tt || s.songs[0], g2 = top5[1] || g1, g3 = top5[2] || g2;
-  const gArt = ta ? s.songs.find(g => g.artists.some(x => normName(x) === ta.key)) || g1 : g1, gAlb = alb[0] ? s.songs.find(g => albumKeyOf(g.rep) === alb[0].key) || g1 : g1;
-  out.push({ h: 272, g: g1, html: sa(0, 'st-emoji', '🎧') + sa(.2, 'st-k', 'Ваши итоги') + sa(.35, 'st-t', (nm ? esc(nm) + ', в' : 'В') + 'от как звучала ваша музыка') + sa(.7, 'st-s', 'Нажимайте справа, чтобы листать · звучат ваши любимые треки') });
-  out.push({ h: 205, g: g1, html: sa(0, 'st-k', 'Вы провели с музыкой') + sa(.2, 'st-big', hrs >= 1 ? `<span data-count="${Math.floor(hrs)}">0</span> ч` : `<span data-count="${mins}">0</span> мин`) + sa(.5, 'st-t', films >= 1 ? `Это ${films} ${plural(films, ['фильм', 'фильма', 'фильмов'])} подряд` : 'И это только начало') + sa(.7, 'st-s', `${stN(mins)} ${plural(mins, ['минута', 'минуты', 'минут'])} в наушниках`) });
-  out.push({ h: 322, g: g1, html: sa(0, 'st-k', 'Вы запустили треки') + sa(.2, 'st-big', `<span data-count="${s.totalPlays}">0</span>`) + sa(.5, 'st-t', plural(s.totalPlays, ['раз', 'раза', 'раз'])) + sa(.7, 'st-s', `${s.playedUnique} из ${s.unique} песен вы уже слушали`) });
-  if (tt) out.push({ h: 18, keep: 1, g: tt, cover: cv(tt), html: sa(0, 'st-k', 'Главный трек') + sa(.2, 'st-cover spin', cv(tt) ? `<img src="${esc(cv(tt))}">` : '🎵') + sa(.5, 'st-t', esc(tt.rep.title)) + sa(.65, 'st-s', esc(tt.artists.join(', ') || UNKNOWN) + ` · ${tt.plays} ${plural(tt.plays, ['раз', 'раза', 'раз'])}`) + sa(.8, 'st-eq', '<i></i><i></i><i></i><i></i><i></i>') });
-  if (top5.length > 1) out.push({ h: 150, g: g2, html: sa(0, 'st-k', 'Топ-5 треков') + `<div class="st-list">${top5.map((g, i) => `<div class="sa st-row" style="--d:${.2 + i * .12}s;--w:${(g.plays / top5[0].plays * 100).toFixed(0)}%"><span class="n">${i + 1}</span>${cv(g) ? `<img src="${esc(cv(g))}">` : '<span class="ph">🎵</span>'}<span class="tx"><b>${esc(g.rep.title)}</b><small>${esc(g.artists.join(', ') || UNKNOWN)}</small></span><span class="v">${g.plays}</span><u></u></div>`).join('')}</div>` });
-  if (ta) out.push({ h: 300, keep: 1, g: gArt, cover: ta.cover, html: sa(0, 'st-k', 'Ваш артист') + `<div class="sa st-circle" style="--d:.2s"><i></i><i></i>${ta.cover ? `<img src="${esc(ta.cover)}">` : '<span>🎤</span>'}</div>` + sa(.5, 'st-t', esc(ta.name)) + sa(.65, 'st-s', `${ta.plays} ${plural(ta.plays, ['раз', 'раза', 'раз'])} · ${Math.round(ta.plays / total * 100)}% всех запусков`) });
-  const art5 = s.artistArr.filter(a => a.plays > 0).slice(0, 5);
-  if (art5.length > 2) out.push({ h: 330, g: g2, html: sa(0, 'st-k', 'Топ исполнителей') + `<div class="st-list">${art5.map((a, i) => `<div class="sa st-row" style="--d:${.2 + i * .12}s;--w:${(a.plays / art5[0].plays * 100).toFixed(0)}%"><span class="n">${i + 1}</span>${a.cover ? `<img src="${esc(a.cover)}" style="border-radius:50%">` : '<span class="ph" style="border-radius:50%">🎤</span>'}<span class="tx"><b>${esc(a.name)}</b><small>${a.songs} ${plural(a.songs, ['песня', 'песни', 'песен'])}</small></span><span class="v">${a.plays}</span><u></u></div>`).join('')}</div>` });
-  if (alb.length) out.push({ h: 42, keep: 1, g: gAlb, html: sa(0, 'st-k', 'Любимые альбомы') + `<div class="st-fan">${alb.map((a, i) => `<div class="sa st-alb" style="--d:${.2 + i * .15}s"><div class="im">${a.cover ? `<img src="${esc(a.cover)}">` : '💿'}</div><b>${esc(a.name)}</b><small>${a.plays} ${plural(a.plays, ['раз', 'раза', 'раз'])}</small></div>`).join('')}</div>` });
-  if (s.logCount && s.peakWd >= 0) {
-    const wdS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], wdL = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'], wm = Math.max(1, ...s.wd);
-    out.push({ h: 215, html: sa(0, 'st-k', 'Любимый день') + sa(.2, 'st-big', wdL[s.peakWd]) + `<div class="st-wd">${s.wd.map((v, i) => `<div class="${i === s.peakWd ? 'pk' : ''}"><i style="--v:${(v / wm).toFixed(2)};--d:${(.4 + i * .08).toFixed(2)}s"></i><small>${wdS[i]}</small></div>`).join('')}</div>` + sa(1.1, 'st-s', `${s.wd[s.peakWd]} ${plural(s.wd[s.peakWd], ['запуск', 'запуска', 'запусков'])} в этот день`) });
-  }
+  out.push({ h: 272, html: sa(0, 'st-emoji', '🎧') + sa(.2, 'st-k', 'Ваши итоги') + sa(.35, 'st-t', (nm ? esc(nm) + ', в' : 'В') + 'от как звучала ваша музыка') + sa(.7, 'st-s', 'Нажимайте справа, чтобы листать') });
+  out.push({ h: 205, html: sa(0, 'st-k', 'Вы провели с музыкой') + sa(.2, 'st-big', hrs >= 1 ? `<span data-count="${Math.floor(hrs)}">0</span> ч` : `<span data-count="${mins}">0</span> мин`) + sa(.5, 'st-t', films >= 1 ? `Это ${films} ${plural(films, ['фильм', 'фильма', 'фильмов'])} подряд` : 'И это только начало') + sa(.7, 'st-s', `${mins} ${plural(mins, ['минута', 'минуты', 'минут'])} в наушниках`) });
+  out.push({ h: 322, html: sa(0, 'st-k', 'Вы запустили треки') + sa(.2, 'st-big', `<span data-count="${s.totalPlays}">0</span>`) + sa(.5, 'st-t', plural(s.totalPlays, ['раз', 'раза', 'раз'])) + sa(.7, 'st-s', `${s.playedUnique} из ${s.unique} песен вы уже слушали`) });
+  if (tt) out.push({ h: 18, cover: cv(tt), html: sa(0, 'st-k', 'Главный трек') + sa(.2, 'st-cover spin', cv(tt) ? `<img src="${esc(cv(tt))}">` : '🎵') + sa(.5, 'st-t', esc(tt.rep.title)) + sa(.65, 'st-s', esc(tt.artists.join(', ') || UNKNOWN) + ` · ${tt.plays} ${plural(tt.plays, ['раз', 'раза', 'раз'])}`) });
+  if (top5.length > 1) out.push({ h: 150, html: sa(0, 'st-k', 'Топ-5 треков') + `<div class="st-list">${top5.map((g, i) => `<div class="sa st-row" style="--d:${.2 + i * .12}s"><span class="n">${i + 1}</span>${cv(g) ? `<img src="${esc(cv(g))}">` : '<span class="ph">🎵</span>'}<span class="tx"><b>${esc(g.rep.title)}</b><small>${esc(g.artists.join(', ') || UNKNOWN)}</small></span><span class="v">${g.plays}</span></div>`).join('')}</div>` });
+  if (ta) out.push({ h: 300, html: sa(0, 'st-k', 'Ваш артист') + `<div class="sa st-circle" style="--d:.2s"><i></i><i></i>${ta.cover ? `<img src="${esc(ta.cover)}">` : '<span>🎤</span>'}</div>` + sa(.5, 'st-t', esc(ta.name)) + sa(.65, 'st-s', `${ta.plays} ${plural(ta.plays, ['раз', 'раза', 'раз'])} · ${Math.round(ta.plays / total * 100)}% всех запусков`) });
+  if (alb.length) out.push({ h: 42, html: sa(0, 'st-k', 'Любимые альбомы') + `<div class="st-fan">${alb.map((a, i) => `<div class="sa st-alb" style="--d:${.2 + i * .15}s"><div class="im">${a.cover ? `<img src="${esc(a.cover)}">` : '💿'}</div><b>${esc(a.name)}</b><small>${a.plays} ${plural(a.plays, ['раз', 'раза', 'раз'])}</small></div>`).join('')}</div>` });
   if (s.logCount && s.peakHour >= 0) {
     const mx = Math.max(1, ...s.hours), persona = s.peakHour < 5 ? '🦉 Ночная сова' : s.peakHour < 11 ? '🐓 Жаворонок' : s.peakHour < 18 ? '☀️ Дневной слушатель' : '🌆 Вечерний меломан', wd = ['понедельникам', 'вторникам', 'средам', 'четвергам', 'пятницам', 'субботам', 'воскресеньям'];
-    out.push({ h: s.peakHour < 5 ? 250 : s.peakHour < 11 ? 45 : s.peakHour < 18 ? 190 : 330, g: g3, html: sa(0, 'st-k', 'Когда вы слушаете') + sa(.2, 'st-t', persona) + `<div class="st-bars">${s.hours.map((v, i) => `<i class="${i === s.peakHour ? 'pk' : ''}" style="--v:${(v / mx).toFixed(2)};--d:${(.3 + i * .03).toFixed(2)}s"></i>`).join('')}</div><div class="st-axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>` + sa(1.1, 'st-s', `Пик — в ${s.peakHour}:00` + (s.peakWd >= 0 ? `, чаще всего по ${wd[s.peakWd]}` : '')) });
+    out.push({ h: s.peakHour < 5 ? 250 : s.peakHour < 11 ? 45 : s.peakHour < 18 ? 190 : 330, html: sa(0, 'st-k', 'Когда вы слушаете') + sa(.2, 'st-t', persona) + `<div class="st-bars">${s.hours.map((v, i) => `<i class="${i === s.peakHour ? 'pk' : ''}" style="--v:${(v / mx).toFixed(2)};--d:${(.3 + i * .03).toFixed(2)}s"></i>`).join('')}</div><div class="st-axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>` + sa(1.1, 'st-s', `Пик — в ${s.peakHour}:00` + (s.peakWd >= 0 ? `, чаще всего по ${wd[s.peakWd]}` : '')) });
   }
-  if (s.night > 0 && s.logCount) { const pcN = Math.round(s.night / s.logCount * 100); out.push({ h: 245, html: sa(0, 'st-moon', '🌙<b>✦</b><b>✧</b><b>✦</b>') + sa(.25, 'st-k', 'Ночной режим') + sa(.4, 'st-big', `<span data-count="${s.night}">0</span>`) + sa(.65, 'st-t', plural(s.night, ['прослушивание', 'прослушивания', 'прослушиваний']) + ' с полуночи до 6 утра') + sa(.85, 'st-s', `${pcN}% ваших запусков — ночью`) }); }
-  out.push({ h: 8, g: g2, html: sa(0, 'st-k', 'Ваши рекорды') + `<div class="st-recs"><div class="sa" style="--d:.2s"><b data-count="${s.bestStreak}">0</b><small>${plural(s.bestStreak, ['день', 'дня', 'дней'])} подряд</small></div><div class="sa" style="--d:.4s"><b data-count="${s.bestDay}">0</b><small>запусков за день</small></div><div class="sa" style="--d:.6s"><b data-count="${s.maxSong}">0</b><small>раз — любимая песня</small></div></div>` });
-  if (QS.totalClaims || QS.chests || QS.quizTotal) {
-    const T = [['✅', QS.totalClaims, 'наград за задания'], ['💎', QS.perfect, 'идеальных дней'], ['🎁', QS.chests, 'сундуков открыто'], ['🔥', QS.streak.best || 0, 'рекорд серии'], ['🏆', QS.weeksDone, 'недельных вызовов'], ['🎯', QS.quizTotal, 'мелодий угадано']];
-    out.push({ h: 38, g: g3, html: sa(0, 'st-k', 'Задания') + sa(.15, 'st-t', 'Ваш путь через задания') + `<div class="st-tiles">${T.map((t, i) => `<div class="sa" style="--d:${.3 + i * .1}s"><span>${t[0]}</span><b data-count="${t[1]}">0</b><small>${t[2]}</small></div>`).join('')}</div>` });
-  }
-  const sp = spentNow(), owned = SHOP.filter(i => !i.use && !i.ex && QS.owned.includes(i.id)), byC = {}; owned.forEach(i => { byC[i.cat] = (byC[i.cat] || 0) + (i.p || 0); });
-  const catArr = Object.entries(byC).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  if (QS.earned || sp) out.push({ h: 48, g: g2, html: sa(0, 'st-k', 'Ноты ♪') + sa(.2, 'st-big', `<span data-count="${QS.earned}">0</span>`) + sa(.45, 'st-t', 'нот заработано за задания') + `<div class="st-recs small"><div class="sa" style="--d:.6s"><b data-count="${sp}">0</b><small>потрачено</small></div><div class="sa" style="--d:.75s"><b data-count="${QS.coins}">0</b><small>на счету</small></div><div class="sa" style="--d:.9s"><b data-count="${QS.bought}">0</b><small>покупок</small></div></div>` + (catArr.length ? `<div class="st-cats">${catArr.map((c, i) => `<div class="sa" style="--d:${1.05 + i * .12}s;--w:${(c[1] / catArr[0][1] * 100).toFixed(0)}%"><span>${CATN[c[0]] || c[0]}</span><u><i></i></u><b>${c[1]}</b></div>`).join('')}</div>` : '') });
-  { const sec = s.groups.reduce((a, g) => a + (g.seconds || 0), 0), favN = s.favCount, T = [['💿', s.files, 'файлов в медиатеке'], ['🎵', s.unique, 'уникальных песен'], ['🧹', s.dupes, 'повторов убрано'], ['💜', favN, 'в избранном'], ['🎤', s.artistArr.length, 'исполнителей'], ['⏱️', Math.round(sec / 3600), 'часов музыки']];
-    out.push({ h: 195, html: sa(0, 'st-k', 'Коллекция') + sa(.15, 'st-t', 'Ваша медиатека') + `<div class="st-tiles">${T.map((t, i) => `<div class="sa" style="--d:${.3 + i * .1}s"><span>${t[0]}</span><b data-count="${t[1]}">0</b><small>${t[2]}</small></div>`).join('')}</div>` }); }
-  const pets = Object.keys(PETS).filter(k => QS.owned.includes('p_' + k));
-  if (pets.length) out.push({ h: 130, g: g3, html: sa(0, 'st-k', 'Ваши питомцы') + sa(.15, 'st-t', `${pets.length} из ${Object.keys(PETS).length} живут у вас`) + `<div class="st-pets">${pets.map((k, i) => `<div class="sa" style="--d:${.3 + i * .08}s"><span style="animation-delay:${-i * .27}s">${PETS[k].ic}</span><small>${PETS[k].n}</small></div>`).join('')}</div>` + sa(.9, 'st-s', 'Они ждут вас внизу экрана') });
+  out.push({ h: 8, html: sa(0, 'st-k', 'Ваши рекорды') + `<div class="st-recs"><div class="sa" style="--d:.2s"><b data-count="${s.bestStreak}">0</b><small>${plural(s.bestStreak, ['день', 'дня', 'дней'])} подряд</small></div><div class="sa" style="--d:.4s"><b data-count="${s.bestDay}">0</b><small>запусков за день</small></div><div class="sa" style="--d:.6s"><b data-count="${QS.streak.best || 0}">0</b><small>дней серии заданий</small></div></div>` });
   const pc = s.unique ? Math.round(s.playedUnique / s.unique * 100) : 0;
-  out.push({ h: 165, g: g1, html: sa(0, 'st-k', 'Библиотека исследована') + `<div class="sa st-ring" style="--d:.2s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" style="--p:${pc}"/></svg><b><span data-count="${pc}">0</span>%</b></div>` + sa(.6, 'st-s', `${s.playedUnique} из ${s.unique} песен хотя бы раз звучали`) });
-  { const share = ta ? ta.plays / total : 0, rep0 = s.maxSong / total, wkP = s.logCount ? s.weekend / s.logCount : 0;
-    const B = [s.peakHour >= 0 ? (s.peakHour < 5 ? ['🦉', 'Ночная сова', 'пик после полуночи'] : s.peakHour < 11 ? ['🐓', 'Жаворонок', 'утро — ваше время'] : s.peakHour < 18 ? ['☀️', 'Дневной слушатель', 'музыка днём'] : ['🌆', 'Вечерний меломан', 'вечер — ваше время']) : ['🎧', 'Слушатель', 'история копится'],
-      share >= .35 ? ['💍', 'Верный фанат', Math.round(share * 100) + '% — один артист'] : share >= .15 ? ['🎯', 'Любитель', 'есть любимчик'] : ['🧭', 'Исследователь', 'слушаете разное'],
-      rep0 >= .12 ? ['🔁', 'На репите', 'любимая песня звучит чаще всех'] : ['🎲', 'Разнообразие', 'не зацикливаетесь на одном'],
-      wkP >= .4 ? ['🎉', 'Выходной слушатель', 'суббота и воскресенье'] : ['💼', 'Будничный ритм', 'музыка каждый день']];
-    out.push({ h: 285, html: sa(0, 'st-k', 'Ваш портрет') + sa(.15, 'st-t', 'Какой вы слушатель') + `<div class="st-badges">${B.map((b, i) => `<div class="sa" style="--d:${.35 + i * .15}s"><span style="animation-delay:${-i * .4}s">${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>` }); }
-  out.push({ h: 272, g: g1, end: true, html: sa(0, 'st-emoji', lv.cur.e) + sa(.2, 'st-k', 'Ваш ранг') + sa(.35, 'st-t', lv.cur.n + (QS.title ? ' · «' + esc(QS.title) + '»' : '')) + sa(.6, 'st-s', `${stN(s.totalPlays)} запусков · ${s.unique} песен · ${s.artistArr.length} исполнителей`) + sa(.9, 'st-btns', '<button class="story-btn" onclick="stShow(0)">↺ Ещё раз</button><button class="story-btn ghost" onclick="closeStory()">Закрыть</button>') });
-  const pool = s.songs.filter(g => g.rep && g.rep.file), act = pool.filter(g => g.plays > 0), take = (act.length >= 6 ? act : pool).slice(0, out.length > 12 ? 15 : 10), used = new Set();
-  out.forEach(sl => { if (sl.keep && sl.g && sl.g.rep && sl.g.rep.file && !used.has(sl.g)) used.add(sl.g); else if (sl.keep) sl.g = null; else sl.g = null; });
-  let qi = 0; out.forEach((sl, i) => { if (sl.g) return; let g = null; while (qi < take.length) { const c = take[qi++]; if (!used.has(c)) { g = c; break; } } if (!g && take.length) g = take[i % take.length]; if (g) used.add(g); sl.g = g; });
+  out.push({ h: 165, html: sa(0, 'st-k', 'Библиотека исследована') + `<div class="sa st-ring" style="--d:.2s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" style="--p:${pc}"/></svg><b><span data-count="${pc}">0</span>%</b></div>` + sa(.6, 'st-s', `${s.playedUnique} из ${s.unique} песен хотя бы раз звучали`) });
+  out.push({ h: 272, end: true, html: sa(0, 'st-emoji', lv.cur.e) + sa(.2, 'st-k', 'Ваш ранг') + sa(.35, 'st-t', lv.cur.n + (QS.title ? ' · «' + esc(QS.title) + '»' : '')) + sa(.6, 'st-s', `${stN(s.totalPlays)} запусков · ${s.unique} песен · ${s.artistArr.length} исполнителей`) + sa(.9, 'st-btns', '<button class="story-btn" onclick="stShow(0)">↺ Ещё раз</button><button class="story-btn ghost" onclick="closeStory()">Закрыть</button>') });
   return out;
 }
 function openStory() {
-  ST.slides = storySlides(); $('stProg').innerHTML = ST.slides.map(() => '<i><b></b></i>').join('');
-  const P = $('story').querySelector('.st-parts'); if (!P.children.length) for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;--z:${(.4 + Math.random() * 1.1).toFixed(2)};animation-delay:${(-Math.random() * 14).toFixed(1)}s;animation-duration:${(10 + Math.random() * 12).toFixed(1)}s`; P.appendChild(e); }
-  SM.was = !audio.paused; if (SM.was) audio.pause(); $('stSnd').textContent = SM.on ? '🔊' : '🔇'; $('stVol').value = smVol();
-  $('story').classList.add('active'); stShow(0); flag('story');
+  ST.slides = storySlides(); $('stProg').innerHTML = ST.slides.map(() => '<i><b></b></i>').join(''); $('story').classList.add('active'); stShow(0); flag('story');
 }
-function closeStory() { $('story').classList.remove('active'); cancelAnimationFrame(ST.raf); ST.raf = 0; smStop(); if (SM.was) { SM.was = false; audio.play().catch(() => {}); } }
+function closeStory() { $('story').classList.remove('active'); cancelAnimationFrame(ST.raf); ST.raf = 0; }
 function stShow(i) {
   ST.i = Math.max(0, Math.min(ST.slides.length - 1, i)); const sl = ST.slides[ST.i], st = $('story');
   st.style.setProperty('--h', sl.h); st.style.setProperty('--cv', sl.cover ? `url("${sl.cover}")` : 'none'); st.classList.toggle('hascv', !!sl.cover);
   const box = $('stSlide'); box.innerHTML = sl.html; box.querySelectorAll('[data-count]').forEach(countUp);
   Array.from($('stProg').children).forEach((s, k) => { s.firstChild.style.width = k < ST.i ? '100%' : '0'; });
   ST.el = 0; ST.last = 0; if (!ST.raf) ST.raf = requestAnimationFrame(stLoop);
-  smPlay(sl.g); if (sl.end) setTimeout(() => $('story').classList.contains('active') && ST.i === ST.slides.length - 1 && confetti(innerWidth / 2, innerHeight / 2.6, 70), 500);
 }
 function storyGo(d) { const n = ST.i + d; if (n < 0) return stShow(0); if (n >= ST.slides.length) return; stShow(n); }
 function stLoop(ts) {
@@ -4505,150 +3960,810 @@ document.addEventListener('keydown', (e) => {
   e.stopPropagation(); e.preventDefault();
 }, true);
 
-// кнопка «наверх» в длинных списках
-(function () {
-  const mc = document.querySelector('.main-content'), b = document.createElement('button'); b.className = 'to-top'; b.textContent = '↑'; b.title = 'Наверх'; mc.appendChild(b); let el = null;
-  mc.addEventListener('scroll', (e) => { const t = e.target; if (!t || t === document || t.scrollTop === undefined) return; el = t; b.classList.toggle('on', t.scrollTop > 700); }, true);
-  b.onclick = () => { if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); };
-})();
-// =====================================================================
-// МИНИ-ИГРЫ: ноты за игру (награда — один раз в день за каждую игру)
-// =====================================================================
-const GM = { raf: 0, music: null, key: null, id: null };
-const GMG = [
-  { id: 'quiz', ic: '🎯', n: 'Угадай мелодию', d: 'Узнайте песню по фрагменту', max: 45 },
-  { id: 'artist', ic: '🎤', n: 'Угадай артиста', d: 'Чья это песня? 6 вопросов', max: 20 },
-  { id: 'mem', ic: '🧠', n: 'Память', d: 'Найдите пары обложек за минимум ходов', max: 15 },
-  { id: 'rhythm', ic: '🥁', n: 'Ритм', d: 'Ловите ноты в такт — D F J K или касанием', max: 20 }
-];
-const gmLeft = (id) => ((dayC()['gm_' + id] || 0) < 1);
-function gamesCardHtml() { const n = GMG.filter(g => g.id !== 'quiz' && gmLeft(g.id)).length; return `<div class="funcard${n ? ' ready' : ''}" onclick="openGames()"><div class="f-ic${n ? ' bob' : ''}">🎮</div><div><b>Мини-игры</b><small>Угадай артиста, память, ритм · ${n ? 'награды сегодня ещё доступны: ' + n : 'сегодняшние награды получены — можно играть ради удовольствия'}</small></div></div>`; }
-function openGames() { gmStop(); $('gmTitle').textContent = '🎮 Мини-игры'; $('gmBody').innerHTML = `<div class="gm-hub">${GMG.map((g, i) => { const l = g.id === 'quiz' ? ((dayC().games || 0) < 2) : gmLeft(g.id); return `<div class="gm-card${l ? ' ready' : ''}" style="animation-delay:${i * 70}ms" onclick="gmStart('${g.id}')"><span>${g.ic}</span><div><b>${g.n}</b><small>${g.d}</small><em>${l ? 'до +' + g.max + ' ♪ сегодня' : 'награда получена'}</em></div></div>`; }).join('')}</div><p class="note">Награда за каждую игру выдаётся один раз в день (в «Угадай мелодию» — дважды). Дальше можно играть просто так.</p>`; $('gameModal').classList.add('active'); }
-function gmStop() { cancelAnimationFrame(GM.raf); GM.raf = 0; if (GM.key) { document.removeEventListener('keydown', GM.key, true); GM.key = null; } if (GM.music) { const a = GM.music; GM.music = null; try { a.pause(); } catch (e) {} URL.revokeObjectURL(a._u); } GM.id = null; }
-function gmClose() { gmStop(); closeModal('gameModal'); if (currentView === 'quests') refreshQuestUI(true); }
-function gmStart(id) {
-  if (id === 'quiz') { gmClose(); return quizStart(); }
-  const gs = Array.from(groups.values()).filter(g => g.tracks.some(t => t.file));
-  if (id === 'artist' && new Set(gs.map(g => g.artists[0]).filter(Boolean)).size < 4) return showToast('Нужно минимум 4 разных исполнителя');
-  if (gs.length < 4 && id !== 'rhythm') return showToast('Для игры нужно хотя бы 4 песни в медиатеке');
-  gmStop(); GM.id = id; ({ artist: gmArtist, mem: gmMem, rhythm: gmRhythm })[id](gs);
-}
-function gmReward(id, coins) {
-  const c = dayC(), k = 'gm_' + id, first = (c[k] || 0) < 1; c[k] = (c[k] || 0) + 1; const got = first ? coins : 0;
-  QS.coins += got; QS.earned += got; QS.gamesPlayed = (QS.gamesPlayed || 0) + 1; saveQ(); questTick(); updateQuestBadge(); checkAch(); return { got, first };
-}
-function gmResult(ic, title, sub, r, again) {
-  $('gmBody').innerHTML = `<div class="qz-res"><div class="big-ic">${ic}</div><h2>${title}</h2><p>${sub}</p><p class="note">${r.first ? (r.got ? '+' + r.got + ' ♪ за игру' : 'Награды нет, но тренировка полезна') : 'Награда за эту игру сегодня уже получена'}</p><div class="row" style="justify-content:center"><button class="btn-stats" onclick="${again}">Ещё раз</button><button class="raw-stats-btn" onclick="openGames()">К списку игр</button></div></div>`;
-  if (r.got) confetti(innerWidth / 2, innerHeight / 3, 50);
-}
-// ---- Угадай артиста ----
-function gmArtist(gs) {
-  $('gmTitle').textContent = '🎤 Угадай артиста';
-  const names = Array.from(new Set(gs.map(g => g.artists[0]).filter(Boolean))), sh = gs.filter(g => g.artists[0]).sort(() => Math.random() - .5), seen = new Set(), L = [];
-  for (const g of sh) { if (L.length >= 6) break; if (seen.has(g.artists[0])) continue; seen.add(g.artists[0]); const w = names.filter(n => n !== g.artists[0]).sort(() => Math.random() - .5).slice(0, 3); L.push({ g, a: g.artists[0], opts: w.concat(g.artists[0]).sort(() => Math.random() - .5) }); }
-  let i = 0, ok = 0, lock = false;
-  const round = () => {
-    const r = L[i], cv = rawCover(r.g.rep); lock = false;
-    $('gmBody').innerHTML = `<div class="qz-top"><span>Вопрос ${i + 1} из ${L.length}</span><span>✅ ${ok}</span></div><div class="gm-q"><div class="gm-cv">${cv ? `<img src="${esc(cv)}">` : '🎵'}</div><h3>${esc(r.g.rep.title)}</h3><small>Кто исполнитель?</small></div><div class="qz-opts">${r.opts.map((o, k) => `<button class="qz-opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
-    $('gmBody').querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
-      if (lock) return; lock = true; const good = b.textContent === r.a; if (good) ok++;
-      $('gmBody').querySelectorAll('.qz-opt').forEach(x => { x.disabled = true; if (x.textContent === r.a) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
-      if (good) { const [cx, cy] = centerOf(b); confetti(cx, cy, 12); }
-      setTimeout(() => { if (GM.id !== 'artist') return; i++; i < L.length ? round() : fin(); }, 1100);
-    });
-  };
-  const fin = () => { const n = L.length, rw = gmReward('artist', ok * 3 + (ok === n ? 2 : 0)); gmResult(ok === n ? '🏆' : '🎤', ok + ' из ' + n, ok === n ? 'Вы знаете свою музыку наизусть!' : ok >= n / 2 ? 'Хороший результат' : 'Есть куда расти', rw, "gmStart('artist')"); };
-  round();
-}
-// ---- Память ----
-function gmMem(gs) {
-  $('gmTitle').textContent = '🧠 Память';
-  const withCv = gs.filter(g => rawCover(g.rep)).sort(() => Math.random() - .5), seenC = new Set(), faces = [];
-  for (const g of withCv) { const c = rawCover(g.rep); if (seenC.has(c)) continue; seenC.add(c); faces.push({ img: c }); if (faces.length >= 8) break; }
-  const em = ['🎸', '🥁', '🎹', '🎺', '🎻', '🎤', '🎧', '🎷', '🪕', '🪗']; let e = 0; while (faces.length < 8) faces.push({ em: em[e++] });
-  const deck = faces.concat(faces).map((f, i) => ({ f, id: i })).sort(() => Math.random() - .5);
-  let first = null, moves = 0, found = 0, lock = false;
-  $('gmBody').innerHTML = `<div class="qz-top"><span>Ходов: <b id="mvN">0</b></span><span>Пар: <b id="pairN">0</b> из 8</span></div><div class="mem">${deck.map((c, k) => `<div class="mem-c" data-k="${k}"><div class="in"><div class="bk">♪</div><div class="fr">${c.f.img ? `<img src="${esc(c.f.img)}">` : c.f.em}</div></div></div>`).join('')}</div>`;
-  const cells = $('gmBody').querySelectorAll('.mem-c');
-  cells.forEach(el => el.onclick = () => {
-    const k = +el.dataset.k; if (lock || el.classList.contains('open') || el.classList.contains('done')) return;
-    el.classList.add('open');
-    if (first == null) { first = k; return; }
-    moves++; $('mvN').textContent = moves; const a = first, b = k; first = null;
-    const same = deck[a].f === deck[b].f;
-    if (same) { setTimeout(() => { cells[a].classList.add('done'); cells[b].classList.add('done'); found++; $('pairN').textContent = found; const [cx, cy] = centerOf(el); confetti(cx, cy, 10); if (found === 8) setTimeout(() => { if (GM.id !== 'mem') return; const rw = gmReward('mem', moves <= 12 ? 15 : moves <= 16 ? 11 : moves <= 22 ? 7 : 4); gmResult(moves <= 12 ? '🏆' : '🧠', moves + ' ' + plural(moves, ['ход', 'хода', 'ходов']), moves <= 12 ? 'Феноменальная память!' : moves <= 18 ? 'Отличная работа' : 'Неплохо — попробуйте быстрее', rw, "gmStart('mem')"); }, 700); }, 350); }
-    else { lock = true; setTimeout(() => { cells[a].classList.remove('open'); cells[b].classList.remove('open'); lock = false; }, 850); }
-  });
-}
-// ---- Ритм ----
-function gmRhythm(gs) {
-  $('gmTitle').textContent = '🥁 Ритм';
-  const FALL = 1.6, BEAT = .5, N = 48, H = 400, LINE = H - 76, notes = []; let last = -1, rep = 0;
-  for (let b = 0; b < N; b++) { if (Math.random() < .72) { let l = Math.floor(Math.random() * 4); if (l === last && ++rep > 1) l = (l + 1 + Math.floor(Math.random() * 3)) % 4; if (l !== last) rep = 0; last = l; notes.push({ l, t: 2.2 + b * BEAT }); if (b > 8 && Math.random() < .16) notes.push({ l: (l + 2) % 4, t: 2.2 + b * BEAT }); } }
-  $('gmBody').innerHTML = `<div class="rh"><div class="rh-top"><span>Счёт: <b id="rhS">0</b></span><span id="rhC"></span></div><div class="rh-field" id="rhF" style="height:${H}px">${[0, 1, 2, 3].map(i => `<div class="rh-lane" data-l="${i}"><u>${'DFJK'[i]}</u></div>`).join('')}<div class="rh-line" style="top:${LINE}px"></div></div><p class="note">Нажимайте D F J K или касайтесь дорожек, когда нота касается линии</p></div>`;
-  const F = $('rhF'); notes.forEach(n => { const el = document.createElement('i'); el.className = 'rh-n l' + n.l; F.querySelector(`.rh-lane[data-l="${n.l}"]`).appendChild(el); n.el = el; n.st = 0; });
-  const t0 = performance.now() + 300; let sc = 0, combo = 0, perf = 0, good = 0, miss = 0, fin = false;
-  const g0 = gs.filter(g => g.plays > 0).concat(gs).slice(0, 12), mg = g0.length ? g0[Math.floor(Math.random() * g0.length)] : null;
-  if (mg) { const t = mg.rep, a = new Audio(), u = URL.createObjectURL(t.file); a._u = u; a.src = u; a.volume = Math.min(.6, smVol()); GM.music = a; a.onloadedmetadata = () => { try { a.currentTime = (a.duration || 0) > 90 ? a.duration * .3 : 0; } catch (e) {} setTimeout(() => GM.music === a && a.play().catch(() => {}), 300); }; }
-  const say = (txt, l) => { const e = document.createElement('b'); e.className = 'rh-fx'; e.textContent = txt; e.style.left = (l * 25 + 12.5) + '%'; F.appendChild(e); setTimeout(() => e.remove(), 650); };
-  const hit = (l) => {
-    if (fin) return; const now = (performance.now() - t0) / 1000, lane = F.querySelector(`.rh-lane[data-l="${l}"]`); lane.classList.add('flash'); setTimeout(() => lane.classList.remove('flash'), 90);
-    let best = null; notes.forEach(n => { if (n.l === l && !n.st) { const d = Math.abs(now - n.t); if (d < .2 && (!best || d < best.d)) best = { n, d }; } });
-    if (!best) { combo = 0; $('rhC').textContent = ''; return; }
-    best.n.st = 1; best.n.el.style.display = 'none';
-    if (best.d < .075) { perf++; sc += 100 + combo * 5; say('PERFECT', l); } else { good++; sc += 50 + combo * 2; say('GOOD', l); }
-    combo++; $('rhS').textContent = sc; $('rhC').textContent = combo > 2 ? '🔥 x' + combo : '';
-  };
-  F.querySelectorAll('.rh-lane').forEach(el => el.addEventListener('pointerdown', (e) => { e.preventDefault(); hit(+el.dataset.l); }));
-  GM.key = (e) => { if (e.key === 'Escape') return; const m = { d: 0, f: 1, j: 2, k: 3, 'в': 0, 'а': 1, 'о': 2, 'л': 3 }[(e.key || '').toLowerCase()]; e.stopPropagation(); e.preventDefault(); if (m != null && !e.repeat) hit(m); };
-  document.addEventListener('keydown', GM.key, true);
-  const loop = () => {
-    if (GM.id !== 'rhythm') return; GM.raf = requestAnimationFrame(loop); const now = (performance.now() - t0) / 1000;
-    notes.forEach(n => { if (n.st) return; const p = (now - (n.t - FALL)) / FALL; n.el.style.transform = `translateY(${(p * LINE - 20).toFixed(1)}px)`; n.el.style.opacity = p < 0 ? 0 : 1; if (now > n.t + .2) { n.st = 2; miss++; combo = 0; $('rhC').textContent = ''; n.el.style.opacity = .25; } });
-    if (!fin && now > notes[notes.length - 1].t + 1) { fin = true; const tot = notes.length, acc = (perf + good * .6) / tot, rw = gmReward('rhythm', Math.round(acc * 20)); if (GM.key) { document.removeEventListener('keydown', GM.key, true); GM.key = null; } if (GM.music) { const a = GM.music; GM.music = null; a.pause(); URL.revokeObjectURL(a._u); } cancelAnimationFrame(GM.raf); GM.raf = 0; gmResult(acc > .85 ? '🏆' : '🥁', sc + ' очков', `Perfect: ${perf} · Good: ${good} · Мимо: ${miss} · точность ${Math.round(acc * 100)}%`, rw, "gmStart('rhythm')"); }
-  };
-  GM.raf = requestAnimationFrame(loop);
-}
-
 // СТАРТ
 // =====================================================================
 initDB().then(async () => {
-  const chosen = await chooseProfile();
-  if (!chosen) {
-    showToast('Профиль не выбран');
+  applyTheme(); updateProfileUI(); setTimeout(petsSync, 600);
+  await loadTracks();
+  document.body.classList.add('is-paused');
+  openView('home');
+  checkAch(); updateQuestBadge();
+  const rc = readyCount(); if (rc) setTimeout(() => showToast('🎯 Награды за задания ждут вас: ' + rc), 1500);
+  let lastDk = dayKey();
+  setInterval(() => { if (dayKey() !== lastDk) { lastDk = dayKey(); statsCache = null; updateQuestBadge(); if (currentView === 'home') renderHome(); else refreshQuestUI(true); showToast('🌅 Новый день — новые задания!'); } }, 60000);
+}).catch(() => { showToast('Ошибка базы данных'); });
+
+
+
+async function renderFriendsView() {
+  setMode('cards');
+  cardsContainer.classList.remove('static');
+  cardsContainer.innerHTML = '<div class="friends-wrap">Загружаем профили...</div>';
+
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db) {
+    cardsContainer.innerHTML = '<p>Нет подключения к Supabase</p>';
     return;
   }
 
-await loadCloudProfile();
+  const [statsResult, profilesResult] = await Promise.all([
+    db.from('music_top')
+      .select('profile_id, top_songs, updated_at')
+      .in('profile_id', ['owner', 'friend']),
+    db.from('music_public_profiles')
+      .select('profile_id, display_name, avatar')
+      .in('profile_id', ['owner', 'friend'])
+  ]);
 
-  applyTheme();
-  updateProfileUI();
-  setTimeout(petsSync, 600);
+  if (statsResult.error || profilesResult.error) {
+    console.error(statsResult.error || profilesResult.error);
+    cardsContainer.innerHTML = '<p>Ошибка загрузки профилей</p>';
+    return;
+  }
 
-  await loadTracks();
+  const stats = statsResult.data || [];
+  const publicProfiles = profilesResult.data || [];
 
-  document.body.classList.add('is-paused');
-  openView('home');
-  checkAch();
-  updateQuestBadge();
+  const defaults = [
+    { id: 'owner', name: 'Мой профиль', icon: '🎧', color: '#a78bfa' },
+    { id: 'friend', name: 'Профиль друга', icon: '🎵', color: '#38bdf8' }
+  ];
 
-  const rc = readyCount();
-  if (rc) setTimeout(() => showToast('🎯 Награды за задания ждут вас: ' + rc), 1500);
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;',
+    '"': '&quot;', "'": '&#39;'
+  })[c]);
 
-  let lastDk = dayKey();
-  setInterval(() => {
-    if (dayKey() !== lastDk) {
-      lastDk = dayKey();
-      statsCache = null;
-      updateQuestBadge();
-      if (currentView === 'home') renderHome();
-      else refreshQuestUI(true);
-      showToast('🌅 Новый день — новые задания!');
+  const cleanName = id => String(id || 'Без названия')
+    .replace(/^\d+\.\s*/, '')
+    .replace(/\.(mp3|flac|wav|m4a|ogg)(?:_\d+)?$/i, '')
+    .replace(/_\d{5,}$/, '')
+    .trim();
+
+  const formatTime = seconds => {
+    seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    return h ? `${h} ч ${m} мин` : m ? `${m} мин ${s} сек` : `${s} сек`;
+  };
+
+  const formatDate = value => {
+    if (!value) return 'Пока нет данных';
+    const d = new Date(value);
+    return Number.isNaN(d.getTime())
+      ? 'Пока нет данных'
+      : d.toLocaleString('ru-RU', {
+          day: 'numeric', month: 'short',
+          hour: '2-digit', minute: '2-digit'
+        });
+  };
+
+  const profiles = defaults.map(def => {
+    const saved = publicProfiles.find(x => x.profile_id === def.id);
+    return {
+      ...def,
+      name: saved?.display_name || def.name,
+      avatar: saved?.avatar || null
+    };
+  });
+
+  if (!document.getElementById('friends-premium-style')) {
+    const style = document.createElement('style');
+    style.id = 'friends-premium-style';
+    style.textContent = `
+      .friends-wrap {padding:24px;color:var(--text);animation:friendsIn .4s ease}
+      @keyframes friendsIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+      .friends-hero {padding:28px;border-radius:24px;background:linear-gradient(120deg,#302052,#172b48 65%,#142b35);margin-bottom:22px}
+      .friends-hero h2 {margin:0;font-size:27px}
+      .friends-hero p {opacity:.65;margin:8px 0 0}
+      .friends-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+      .friend-card {border:1px solid var(--border,#ffffff18);background:var(--card,rgba(255,255,255,.035));border-radius:22px;padding:20px;min-width:0;overflow:hidden}
+      .friend-heading {display:flex;align-items:center;gap:13px;margin-bottom:20px}
+      .friend-avatar {width:54px;height:54px;flex-shrink:0;border-radius:17px;display:grid;place-items:center;font-size:24px;background:var(--friend-color);overflow:hidden}
+      .friend-avatar img {width:100%;height:100%;object-fit:cover}
+      .friend-heading h3 {margin:0;font-size:18px}
+      .friend-heading small {opacity:.5}
+      .friend-song {display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border,#ffffff12)}
+      .friend-rank {width:30px;height:30px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.07);opacity:.8}
+      .friend-rank.first {color:#fbbf24;background:#fbbf241c}
+      .friend-song-info {flex:1;min-width:0}
+      .friend-song-name {font-weight:650;overflow-wrap:anywhere;line-height:1.35}
+      .friend-song-meta {font-size:12px;opacity:.55;margin-top:5px}
+      .friend-play-count {font-weight:800;white-space:nowrap;font-size:13px}
+      .friend-updated {margin-top:15px;font-size:11px;opacity:.4}
+      .friend-empty {padding:22px 10px;text-align:center;opacity:.55;line-height:1.6}
+      @media(max-width:600px){.friends-wrap{padding:12px}.friends-hero{padding:21px}.friends-hero h2{font-size:22px}.friend-card{padding:15px}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  cardsContainer.innerHTML = `
+    <div class="friends-wrap">
+      <div class="friends-hero">
+        <h2>🎶 Наш музыкальный мир</h2>
+        <p>Любимые треки, прослушивания и музыкальные открытия</p>
+      </div>
+      <div class="friends-grid">
+        ${profiles.map(profile => {
+          const row = stats.find(x => x.profile_id === profile.id);
+          const songs = Array.isArray(row?.top_songs) ? row.top_songs.slice(0, 5) : [];
+          const avatar = profile.avatar
+            ? `<img src="${escapeHTML(profile.avatar)}" alt="">`
+            : profile.icon;
+
+          return `
+            <section class="friend-card" data-profile-id="${profile.id}" onclick="openFriendProfile('${profile.id}')"
+  style="--friend-color:${profile.color}; cursor:pointer">
+              <div class="friend-heading">
+                <div class="friend-avatar" data-role="avatar">${avatar}</div>
+                <div>
+                  <h3 data-role="name">${escapeHTML(profile.name)}</h3>
+                  <small>ТОП-5 любимых треков</small>
+                </div>
+              </div>
+              <div data-role="songs">
+                ${songs.length ? songs.map((song, i) => `
+                  <div class="friend-song">
+                    <div class="friend-rank ${i === 0 ? 'first' : ''}">${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}</div>
+                    <div class="friend-song-info">
+                      <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
+                      <div class="friend-song-meta">⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий</div>
+                    </div>
+                    <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
+                  </div>
+                `).join('') : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>'}
+              </div>
+              <div class="friend-updated" data-role="updated">Обновлено: ${formatDate(row?.updated_at)}</div>
+            </section>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function openFriendProfile(profileId) {
+  if (!['owner', 'friend'].includes(profileId)) return;
+
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db) return;
+
+  cardsContainer.innerHTML = `
+    <div class="friends-wrap">
+      <div class="friend-loading">🎧 Загружаем музыкальный профиль...</div>
+    </div>
+  `;
+  setMode('cards');
+
+  const [statsResult, profileResult] = await Promise.all([
+    db.from('music_top')
+      .select('top_songs, updated_at')
+      .eq('profile_id', profileId)
+      .maybeSingle(),
+
+    db.from('music_public_profiles')
+      .select('display_name, avatar')
+      .eq('profile_id', profileId)
+      .maybeSingle()
+  ]);
+
+  if (statsResult.error || profileResult.error) {
+    console.error(statsResult.error || profileResult.error);
+    cardsContainer.innerHTML = '<p>Не удалось загрузить профиль</p>';
+    return;
+  }
+
+  const defaults = {
+    owner: 'Мой профиль',
+    friend: 'Профиль друга'
+  };
+
+  const profile = profileResult.data || {};
+  const songs = Array.isArray(statsResult.data?.top_songs)
+    ? statsResult.data.top_songs.slice(0, 5)
+    : [];
+
+  const name = profile.display_name || defaults[profileId];
+  const avatar = profile.avatar || null;
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;',
+    '"': '&quot;', "'": '&#39;'
+  })[c]);
+
+  const cleanName = id => String(id || 'Без названия')
+    .replace(/^\d+\.\s*/, '')
+    .replace(/\.(mp3|flac|wav|m4a|ogg)(?:_\d+)?$/i, '')
+    .replace(/_\d{5,}$/, '')
+    .trim();
+
+  const formatTime = seconds => {
+    seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    return h ? `${h} ч ${m} мин` : `${m} мин`;
+  };
+
+  const totalPlays = songs.reduce((sum, s) => sum + (Number(s.plays) || 0), 0);
+  const totalSeconds = songs.reduce((sum, s) => sum + (Number(s.seconds) || 0), 0);
+  const totalSessions = songs.reduce((sum, s) => sum + (Number(s.sessions) || 0), 0);
+  const maxPlays = Math.max(1, ...songs.map(s => Number(s.plays) || 0));
+
+  if (!document.getElementById('friend-detail-style')) {
+    const style = document.createElement('style');
+    style.id = 'friend-detail-style';
+    style.textContent = `
+      .fd-page {padding:24px;max-width:1100px;margin:auto;color:var(--text);animation:fdIn .45s ease}
+      @keyframes fdIn {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+      .fd-back {border:1px solid var(--border,#ffffff20);background:var(--card,rgba(255,255,255,.05));color:var(--text);padding:11px 17px;border-radius:13px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:20px;transition:.2s}
+      .fd-back:hover {background:#8b5cf6;color:white;transform:translateX(-3px)}
+      .fd-hero {position:relative;overflow:hidden;padding:34px;border-radius:26px;background:linear-gradient(125deg,#38205e,#202c55 55%,#123b4a);margin-bottom:20px;box-shadow:0 18px 50px #0003}
+      .fd-hero:after {content:"♫";position:absolute;right:35px;bottom:-75px;font-size:230px;color:#ffffff0b;pointer-events:none}
+      .fd-person {display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+      .fd-avatar {width:100px;height:100px;flex-shrink:0;border-radius:27px;background:#ffffff20;border:2px solid #ffffff35;display:grid;place-items:center;font-size:42px;overflow:hidden;box-shadow:0 10px 30px #0003}
+      .fd-avatar img {width:100%;height:100%;object-fit:cover}
+      .fd-label {font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c4b5fd;font-weight:800}
+      .fd-name {font-size:clamp(25px,4vw,38px);font-weight:850;margin:7px 0}
+      .fd-subtitle {color:#ffffffa8;font-size:13px}
+      .fd-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:24px}
+      .fd-stat {padding:19px;border:1px solid var(--border,#ffffff15);background:var(--card,rgba(255,255,255,.035));border-radius:19px;min-width:0}
+      .fd-stat-icon {font-size:21px;margin-bottom:12px}
+      .fd-stat-value {font-size:clamp(19px,3vw,27px);font-weight:850;overflow-wrap:anywhere}
+      .fd-stat-label {font-size:11px;opacity:.55;margin-top:5px}
+      .fd-section-title {font-size:21px;font-weight:850;margin:28px 0 5px}
+      .fd-section-sub {font-size:12px;opacity:.5;margin-bottom:16px}
+      .fd-track-list {border:1px solid var(--border,#ffffff15);background:var(--card,rgba(255,255,255,.025));border-radius:21px;padding:5px 20px}
+      .fd-track {display:flex;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid var(--border,#ffffff12)}
+      .fd-track:last-child {border:0}
+      .fd-number {width:38px;height:38px;flex-shrink:0;border-radius:12px;background:#8b5cf622;display:grid;place-items:center;font-weight:850;color:#c4b5fd}
+      .fd-number.first {background:#fbbf2422;color:#fbbf24}
+      .fd-track-main {flex:1;min-width:0}
+      .fd-track-name {font-weight:750;overflow-wrap:anywhere;line-height:1.4}
+      .fd-track-meta {font-size:11px;opacity:.5;margin-top:5px}
+      .fd-bar {height:5px;background:#ffffff12;border-radius:9px;margin-top:10px;overflow:hidden}
+      .fd-bar-fill {height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#38bdf8);animation:fdBar .8s ease both;transform-origin:left}
+      @keyframes fdBar {from{width:0}}
+      .fd-plays {font-weight:850;font-size:14px;white-space:nowrap}
+      .fd-empty {padding:35px 15px;text-align:center;opacity:.55}
+      .fd-footer {font-size:11px;opacity:.4;text-align:center;margin:20px 0}
+      @media(max-width:600px){.fd-page{padding:12px}.fd-hero{padding:23px 18px}.fd-avatar{width:76px;height:76px;border-radius:21px}.fd-person{gap:15px}.fd-stats{gap:8px}.fd-stat{padding:13px 10px}.fd-track-list{padding:4px 12px}.fd-track{gap:10px}.fd-number{width:32px;height:32px}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  cardsContainer.innerHTML = `
+    <div class="fd-page">
+      <button class="fd-back" onclick="renderFriendsView()">
+        ← &nbsp; Все друзья
+      </button>
+
+      <div class="fd-hero">
+        <div class="fd-person">
+          <div class="fd-avatar">
+            ${avatar
+              ? `<img src="${escapeHTML(avatar)}" alt="">`
+              : '🎧'}
+          </div>
+          <div>
+            <div class="fd-label">MUSIC PROFILE</div>
+            <div class="fd-name">${escapeHTML(name)}</div>
+            <div class="fd-subtitle">Музыка, которую слушает этот профиль</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fd-stats">
+        <div class="fd-stat">
+          <div class="fd-stat-icon">▶️</div>
+          <div class="fd-stat-value">${totalPlays}</div>
+          <div class="fd-stat-label">Прослушиваний в ТОП-5</div>
+        </div>
+        <div class="fd-stat">
+          <div class="fd-stat-icon">⏱️</div>
+          <div class="fd-stat-value">${formatTime(totalSeconds)}</div>
+          <div class="fd-stat-label">Время в ТОП-5</div>
+        </div>
+        <div class="fd-stat">
+          <div class="fd-stat-icon">🎵</div>
+          <div class="fd-stat-value">${totalSessions}</div>
+          <div class="fd-stat-label">Сессий в ТОП-5</div>
+        </div>
+      </div>
+
+      <div class="fd-section-title">🏆 Любимые треки</div>
+      <div class="fd-section-sub">Пять самых часто прослушиваемых композиций</div>
+
+      <div class="fd-track-list">
+        ${songs.length ? songs.map((song, i) => {
+          const plays = Number(song.plays) || 0;
+          const percent = Math.round(plays / maxPlays * 100);
+
+          return `
+            <div class="fd-track">
+              <div class="fd-number ${i === 0 ? 'first' : ''}">
+                ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
+              </div>
+              <div class="fd-track-main">
+                <div class="fd-track-name">${escapeHTML(cleanName(song.id))}</div>
+                <div class="fd-track-meta">
+                  ⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий
+                </div>
+                <div class="fd-bar">
+                  <div class="fd-bar-fill" style="width:${percent}%"></div>
+                </div>
+              </div>
+              <div class="fd-plays">▶ ${plays}</div>
+            </div>
+          `;
+        }).join('') : '<div class="fd-empty">🎧<br>Пока нет прослушанных треков</div>'}
+      </div>
+
+      <div class="fd-footer">
+        Статистика рассчитана по пяти самым популярным трекам
+      </div>
+    </div>
+  `;
+}
+
+async function refreshFriendsView() {
+  if (currentView !== 'friends') return;
+
+  // Не запускаем несколько одинаковых обновлений одновременно
+  if (refreshFriendsView.running) return;
+  refreshFriendsView.running = true;
+
+  try {
+    const db = window.MM_SOCIAL?.supabase();
+    if (!db) return;
+
+    const [statsResult, profilesResult] = await Promise.all([
+      db.from('music_top')
+        .select('profile_id, top_songs, updated_at')
+        .in('profile_id', ['owner', 'friend']),
+
+      db.from('music_public_profiles')
+        .select('profile_id, display_name, avatar')
+        .in('profile_id', ['owner', 'friend'])
+    ]);
+
+    if (statsResult.error || profilesResult.error) {
+      console.error(statsResult.error || profilesResult.error);
+      return;
     }
-  }, 60000);
-}).catch(() => {
-  showToast('Ошибка базы данных');
-});
+
+    const stats = statsResult.data || [];
+    const publicProfiles = profilesResult.data || [];
+
+    const defaults = [
+      { id: 'owner', name: 'Мой профиль', icon: '🎧' },
+      { id: 'friend', name: 'Профиль друга', icon: '🎵' }
+    ];
+
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;',
+      '"': '&quot;', "'": '&#39;'
+    })[c]);
+
+    const cleanName = id => String(id || 'Без названия')
+      .replace(/^\d+\.\s*/, '')
+      .replace(/\.(mp3|flac|wav|m4a|ogg)(?:_\d+)?$/i, '')
+      .replace(/_\d{5,}$/, '')
+      .trim();
+
+    const formatTime = seconds => {
+      seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      return h ? `${h} ч ${m} мин` : m ? `${m} мин ${s} сек` : `${s} сек`;
+    };
+
+    const formatDate = value => {
+      if (!value) return 'Пока нет данных';
+      const d = new Date(value);
+      return Number.isNaN(d.getTime())
+        ? 'Пока нет данных'
+        : d.toLocaleString('ru-RU', {
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+    };
+
+    defaults.forEach(profile => {
+      const card = cardsContainer.querySelector(
+        `[data-profile-id="${profile.id}"]`
+      );
+
+      if (!card) return;
+
+      const saved = publicProfiles.find(x => x.profile_id === profile.id);
+      const row = stats.find(x => x.profile_id === profile.id);
+
+      const name = saved?.display_name || profile.name;
+      const avatar = saved?.avatar || null;
+
+      const nameEl = card.querySelector('[data-role="name"]');
+      const avatarEl = card.querySelector('[data-role="avatar"]');
+      const songsEl = card.querySelector('[data-role="songs"]');
+      const updatedEl = card.querySelector('[data-role="updated"]');
+
+      if (nameEl) {
+        nameEl.textContent = name;
+        nameEl.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 250 });
+      }
+
+      if (avatarEl) {
+        avatarEl.innerHTML = avatar
+          ? `<img src="${escapeHTML(avatar)}" alt="">`
+          : profile.icon;
+      }
+
+      if (songsEl) {
+        const songs = Array.isArray(row?.top_songs)
+          ? row.top_songs.slice(0, 5)
+          : [];
+
+        songsEl.innerHTML = songs.length
+          ? songs.map((song, i) => `
+              <div class="friend-song">
+                <div class="friend-rank ${i === 0 ? 'first' : ''}">
+                  ${i === 0 ? '👑' : String(i + 1).padStart(2, '0')}
+                </div>
+                <div class="friend-song-info">
+                  <div class="friend-song-name">${escapeHTML(cleanName(song.id))}</div>
+                  <div class="friend-song-meta">
+                    ⏱ ${formatTime(song.seconds)} · ${Number(song.sessions) || 0} сессий
+                  </div>
+                </div>
+                <div class="friend-play-count">▶ ${Number(song.plays) || 0}</div>
+              </div>
+            `).join('')
+          : '<div class="friend-empty">🎧<br>Пока нет прослушанных треков</div>';
+      }
+
+      if (updatedEl) {
+        updatedEl.textContent = 'Обновлено: ' + formatDate(row?.updated_at);
+      }
+    });
+
+  } catch (e) {
+    console.error('Ошибка обновления друзей:', e);
+  } finally {
+    refreshFriendsView.running = false;
+  }
+}
+
+function startFriendsRealtime() {
+  const db = window.MM_SOCIAL?.supabase();
+  if (!db || startFriendsRealtime.channel) return;
+
+  startFriendsRealtime.channel = db
+    .channel('friends-live-updates')
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'music_top'
+    }, (payload) => {
+      console.log('ИЗМЕНЕНИЕ MUSIC_TOP:', payload);
+      if (currentView === 'friends') refreshFriendsView();
+    })
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'music_public_profiles'
+    }, (payload) => {
+      console.log('ИЗМЕНЕНИЕ ПРОФИЛЯ:', payload);
+      if (currentView === 'friends') refreshFriendsView();
+    })
+    .subscribe((status) => {
+      console.log('FRIENDS REALTIME:', status);
+    });
+}
+startFriendsRealtime();
 </script>
+
+<!-- МОЯ МУЗЫКА: МОДУЛЬ ВЫБОРА ПРОФИЛЯ -->
+<style>
+#mm-profile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(8, 10, 18, .94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: inherit;
+}
+
+#mm-profile-box {
+  width: min(440px, 100%);
+  padding: 26px;
+  border-radius: 22px;
+  background: #191c29;
+  color: white;
+  border: 1px solid #34394e;
+  box-shadow: 0 20px 80px #0008;
+}
+
+#mm-profile-box h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+#mm-profile-box p {
+  color: #aeb4c8;
+  margin-bottom: 22px;
+}
+
+.mm-profile-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mm-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #252a3b;
+  border: 1px solid #383e55;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: .2s;
+}
+
+.mm-profile-card:hover {
+  background: #303750;
+  border-color: #8998d8;
+  transform: translateY(-2px);
+}
+
+.mm-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #414967;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mm-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-profile-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.mm-profile-status {
+  color: #aeb4c8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+#mm-profile-error {
+  color: #ff9999;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+#mm-current-profile {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99990;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #252a3b;
+  color: white;
+  border: 1px solid #454d69;
+  cursor: pointer;
+  font: inherit;
+}
+</style>
+
+<div id="mm-profile-overlay">
+  <div id="mm-profile-box">
+    <h2>Кто сегодня слушает?</h2>
+    <p>Выбери свой профиль, чтобы продолжить</p>
+    <div class="mm-profile-list" id="mm-profile-list">
+      Загружаем профили...
+    </div>
+    <div id="mm-profile-error"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// ВСТАВЬ СЮДА ДАННЫЕ СВОЕГО ПРОЕКТА SUPABASE
+const SUPABASE_URL = 'https://bdwwoihibfzphkunxpyd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Mn7_iVjJZx7ZvA-8IyDMKg_Ut_SJ-CC';
+
+const storageKey = 'mm_selected_profile';
+
+const overlay = document.getElementById('mm-profile-overlay');
+const list = document.getElementById('mm-profile-list');
+const error = document.getElementById('mm-profile-error');
+
+let supabase;
+
+
+function selectProfile(profile) {
+  localStorage.setItem(storageKey, profile.id);
+
+  window.MM_CURRENT_PROFILE = profile;
+
+  const currentOverlay =
+    document.getElementById('mm-profile-overlay');
+
+  if (currentOverlay) {
+    currentOverlay.remove();
+  }
+
+  let button = document.getElementById('mm-current-profile');
+
+  if (!button) {
+    button = document.createElement('button');
+    button.id = 'mm-current-profile';
+    document.body.appendChild(button);
+  }
+
+  button.textContent = 'Профиль: ' + profile.display_name;
+  button.onclick = showProfiles;
+}
+function showProfiles() {
+  if (!document.getElementById('mm-profile-overlay')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="mm-profile-overlay">
+        <div id="mm-profile-box">
+          <h2>Выбор профиля</h2>
+          <p>Кто сегодня слушает?</p>
+          <div class="mm-profile-list" id="mm-profile-list">
+            Загружаем профили...
+          </div>
+          <div id="mm-profile-error"></div>
+        </div>
+      </div>
+    `);
+  }
+
+  loadProfiles();
+}
+
+async function loadProfiles() {
+  const profileList = document.getElementById('mm-profile-list');
+  const profileError = document.getElementById('mm-profile-error');
+
+  try {
+    const { data, error: requestError } = await supabase
+      .from('music_profiles')
+      .select('*')
+      .order('created_at');
+
+    if (requestError) throw requestError;
+
+    profileList.innerHTML = '';
+
+    if (!data || data.length === 0) {
+      profileList.textContent = 'Профили пока не созданы.';
+      return;
+    }
+
+    data.forEach(profile => {
+      const card = document.createElement('button');
+      card.className = 'mm-profile-card';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'mm-profile-avatar';
+
+      if (profile.avatar_url) {
+        const img = document.createElement('img');
+        img.src = profile.avatar_url;
+        img.alt = '';
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = '♫';
+      }
+
+      const info = document.createElement('div');
+
+      const name = document.createElement('div');
+      name.className = 'mm-profile-name';
+      name.textContent = profile.display_name;
+
+      const status = document.createElement('div');
+      status.className = 'mm-profile-status';
+      status.textContent = 'Музыкальный профиль';
+
+      info.append(name, status);
+      card.append(avatar, info);
+
+      card.onclick = () => {
+        selectProfile(profile);
+      };
+
+      profileList.appendChild(card);
+    });
+
+    const savedId = localStorage.getItem(storageKey);
+    const savedProfile = data.find(p => p.id === savedId);
+
+    if (savedProfile) {
+      // Не выбираем автоматически:
+      // пользователь может сменить профиль при входе.
+    }
+
+  } catch (e) {
+    profileError.textContent =
+      'Не удалось загрузить профили. Проверь настройки Supabase.';
+    console.error('MM Profiles:', e);
+  }
+}
+
+async function initProfiles() {
+  try {
+    if (
+      SUPABASE_URL.includes('ВСТАВЬ') ||
+      SUPABASE_ANON_KEY.includes('ВСТАВЬ')
+    ) {
+      throw new Error('Не заполнены настройки Supabase');
+    }
+
+    supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    await loadProfiles();
+
+    // Обновление списка профилей при изменениях в базе.
+    supabase
+      .channel('mm-profiles')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'music_profiles'
+        },
+        () => loadProfiles()
+      )
+      .subscribe();
+
+  } catch (e) {
+    error.textContent =
+      'Сначала необходимо подключить Supabase.';
+    console.error(e);
+  }
+}
+
+window.MM_SOCIAL = {
+  getProfile: () => window.MM_CURRENT_PROFILE || null,
+  chooseProfile: showProfiles,
+  supabase: () => supabase
+};
+
+initProfiles();
+if (typeof startFriendsRealtime === 'function') {
+  startFriendsRealtime();
+}
+</script>
+<!-- КОНЕЦ МОДУЛЯ ВЫБОРА ПРОФИЛЯ -->
+
 </body>
 </html>
