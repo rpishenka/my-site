@@ -6560,10 +6560,17 @@ function mmRenderProfileButton() {
 }
 async function chooseProfile(force = false) {
   const overlay = $('mm-profile-overlay'), list = $('mm-profile-list');
-  if (!MM_DB) { mmSetError('Не удалось подключиться к облаку. Можно продолжить в офлайн-режиме.'); overlay.style.display = 'flex'; return await mmWaitForOfflineChoice(); }
+  // Показываем окно сразу, не ждём ответа сервера: иначе при зависшем запросе
+  // приложение остаётся с невидимым оверлеем и ещё неактивными вкладками.
+  overlay.style.display = 'flex';
+  list.textContent = 'Подключаемся к базе и загружаем профили…';
+  mmSetError('');
+  if (!MM_DB) { list.textContent = 'Облачная библиотека сейчас недоступна.'; mmSetError('Не загрузилась библиотека Supabase. Можно продолжить офлайн.'); return await mmWaitForOfflineChoice(); }
   let rows;
   try {
-    const { data, error } = await MM_DB.from('music_profiles').select('*').order('created_at');
+    const query = MM_DB.from('music_profiles').select('*').order('created_at');
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Сервер не ответил за 10 секунд. Проверь интернет или доступность проекта.')), 10000));
+    const { data, error } = await Promise.race([query, timeout]);
     if (error) throw error; rows = data || [];
   } catch (e) { overlay.style.display = 'flex'; list.textContent = 'Не удалось загрузить профили.'; mmSetError((e.message || 'Проверь таблицу music_profiles и права доступа.') + ' Можно продолжить офлайн.'); return await mmWaitForOfflineChoice(); }
   if (!rows.length) { overlay.style.display = 'flex'; list.textContent = 'В music_profiles пока нет профилей. Можно продолжить офлайн.'; return await mmWaitForOfflineChoice(); }
