@@ -1837,7 +1837,7 @@ body.disco{animation:disco 2.4s linear infinite}@keyframes disco{to{filter:hue-r
     <div id="mergeList" style="max-height:44vh;overflow-y:auto"></div>
   </div>
 </div>
-<div id="mm-profile-overlay" role="dialog" aria-modal="true" aria-label="Выбор музыкального профиля"><div class="mm-profile-panel"><h2>Кто сегодня слушает?</h2><p>Выберите профиль — статистика и задания будут храниться отдельно.</p><div id="mm-profile-list">Загружаем профили…</div><div id="mm-profile-error"></div></div></div>
+<div id="mm-profile-overlay" role="dialog" aria-modal="true" aria-label="Выбор музыкального профиля"><div class="mm-profile-panel"><h2>Кто сегодня слушает?</h2><p>Выберите профиль — статистика и задания будут храниться отдельно.</p><div id="mm-profile-list">Загружаем профили…</div><div id="mm-profile-error"></div><button type="button" class="raw-stats-btn" style="width:100%;margin-top:12px" onclick="mmContinueOffline()">Продолжить офлайн</button></div></div>
 <audio id="audio"></audio>
 
 <script>
@@ -1872,6 +1872,33 @@ const dbGetAllTracks = () => new Promise((resolve) => {
 // =====================================================================
 // ХРАНИЛИЩЕ НАСТРОЕК (старые ключи сохранены, новые добавлены)
 // =====================================================================
+// Профильные данные облачной версии хранятся в отдельном пространстве localStorage.
+// Ключи офлайн-версии без Supabase остаются нетронутыми.
+const MM_NATIVE_STORAGE = {
+  getItem: Storage.prototype.getItem,
+  setItem: Storage.prototype.setItem,
+  removeItem: Storage.prototype.removeItem,
+  key: Storage.prototype.key,
+  clear: Storage.prototype.clear
+};
+let MM_STORAGE_PREFIX = '';
+const MM_STORAGE_GLOBAL_KEYS = new Set(['mm_active_profile_id']);
+const mmStorageKey = (key) => MM_STORAGE_PREFIX && !MM_STORAGE_GLOBAL_KEYS.has(String(key))
+  ? MM_STORAGE_PREFIX + String(key) : String(key);
+Storage.prototype.getItem = function(key) { return MM_NATIVE_STORAGE.getItem.call(this, mmStorageKey(key)); };
+Storage.prototype.setItem = function(key, value) { return MM_NATIVE_STORAGE.setItem.call(this, mmStorageKey(key), value); };
+Storage.prototype.removeItem = function(key) { return MM_NATIVE_STORAGE.removeItem.call(this, mmStorageKey(key)); };
+function mmActivateProfileStorage(profileId) {
+  MM_STORAGE_PREFIX = 'mm_cloud_profile_' + String(profileId) + '__';
+  try { localStorage.setItem('mm_active_profile_id', String(profileId)); } catch (e) {}
+}
+function mmContinueOffline() {
+  window.MM_OFFLINE_MODE = true;
+  const overlay = document.getElementById('mm-profile-overlay');
+  if (overlay) overlay.style.display = 'none';
+  if (window.MM_PROFILE_RESOLVE) window.MM_PROFILE_RESOLVE({ offline: true });
+}
+
 const $ = (id) => document.getElementById(id);
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -6501,6 +6528,7 @@ let cloudSaveTimer = 0, cloudSavePromise = Promise.resolve();
 const MM_DEFAULT_QS = JSON.parse(JSON.stringify(QS));
 window.MM_SUPABASE = MM_DB;
 function mmSetError(msg) { const el = $('mm-profile-error'); if (el) el.textContent = msg || ''; }
+function mmWaitForOfflineChoice() { return new Promise(resolve => { window.MM_PROFILE_RESOLVE = resolve; }); }
 function mmCollectBackup() {
   const ls = {};
   for (const k of BACKUP_KEYS) { const v = localStorage.getItem(k); if (v !== null) ls[k] = v; }
@@ -6532,21 +6560,17 @@ function mmRenderProfileButton() {
 }
 async function chooseProfile(force = false) {
   const overlay = $('mm-profile-overlay'), list = $('mm-profile-list');
-  if (!MM_DB) { mmSetError('Не загрузилась библиотека Supabase. Проверь подключение.'); overlay.style.display = 'flex'; return null; }
+  if (!MM_DB) { mmSetError('Не удалось подключиться к облаку. Можно продолжить в офлайн-режиме.'); overlay.style.display = 'flex'; return await mmWaitForOfflineChoice(); }
   let rows;
   try {
     const { data, error } = await MM_DB.from('music_profiles').select('*').order('created_at');
     if (error) throw error; rows = data || [];
-  } catch (e) { overlay.style.display = 'flex'; list.textContent = 'Не удалось загрузить профили.'; mmSetError(e.message || 'Проверь таблицу music_profiles и права доступа.'); return null; }
-  if (!rows.length) { overlay.style.display = 'flex'; list.textContent = 'В music_profiles пока нет профилей.'; return null; }
-  const rememberedId = localStorage.getItem('mm_active_profile_id');
-  const remembered = !force && rememberedId ? rows.find(p => String(p.id) === String(rememberedId)) : null;
-  if (remembered) {
-    currentProfile = remembered; currentProfileId = remembered.id; window.MM_CURRENT_PROFILE = remembered;
-    overlay.style.display = 'none'; mmRenderProfileButton(); return remembered;
-  }
+  } catch (e) { overlay.style.display = 'flex'; list.textContent = 'Не удалось загрузить профили.'; mmSetError((e.message || 'Проверь таблицу music_profiles и права доступа.') + ' Можно продолжить офлайн.'); return await mmWaitForOfflineChoice(); }
+  if (!rows.length) { overlay.style.display = 'flex'; list.textContent = 'В music_profiles пока нет профилей. Можно продолжить офлайн.'; return await mmWaitForOfflineChoice(); }
+  // Окно выбора показывается при каждом запуске — прошлый выбор не пропускает его.
   overlay.style.display = 'flex'; list.innerHTML = ''; mmSetError('');
   return await new Promise(resolve => {
+    window.MM_PROFILE_RESOLVE = resolve;
     rows.forEach(profile => {
       const card = document.createElement('button'); card.className = 'mm-profile-card';
       const avatar = document.createElement('div'); avatar.className = 'mm-profile-avatar';
@@ -6558,7 +6582,8 @@ async function chooseProfile(force = false) {
         card.disabled = true;
         if (currentProfileId) await saveCloudProfile();
         currentProfile = profile; currentProfileId = profile.id; window.MM_CURRENT_PROFILE = profile;
-        localStorage.setItem('mm_active_profile_id', String(profile.id)); overlay.style.display = 'none'; mmRenderProfileButton(); resolve(profile);
+        mmActivateProfileStorage(profile.id); mmApplyBackupMemory();
+        overlay.style.display = 'none'; window.MM_PROFILE_RESOLVE = null; mmRenderProfileButton(); resolve(profile);
         if (window.MM_APP_READY) {
           await loadCloudProfile(); applyTheme(); updateProfileUI(); refreshAll();
         }
@@ -6568,14 +6593,14 @@ async function chooseProfile(force = false) {
   });
 }
 function mmScheduleCloudSave() {
-  if (!currentProfileId || !MM_DB) return;
+  if (!currentProfileId || !MM_DB || window.MM_SUPABASE_DISABLED_FOR_SESSION) return;
   clearTimeout(cloudSaveTimer); cloudSaveTimer = setTimeout(() => saveCloudProfile(), 900);
 }
 // Любое изменение через штатное хранилище приложения автоматически попадает в очередь облачной синхронизации.
 const mmOriginalLSSet = LS.set.bind(LS);
 LS.set = (key, value) => { mmOriginalLSSet(key, value); mmScheduleCloudSave(); };
 async function saveCloudProfile() {
-  if (!currentProfileId || !MM_DB) return false;
+  if (!currentProfileId || !MM_DB || window.MM_SUPABASE_DISABLED_FOR_SESSION) return false;
   const profileId = currentProfileId;
   const fullBackup = mmCollectBackup();
   const payload = {
@@ -6636,7 +6661,8 @@ async function mmUpdateTop() {
   if (error) console.error('Top songs:', error);
 }
 async function renderFriendsView() {
-  setMode('cards'); cardsContainer.classList.remove('static'); cardsContainer.innerHTML = '<div class="friends-wrap">Загружаем статистику…</div>';
+  setMode('cards');
+  if (!MM_DB || window.MM_SUPABASE_DISABLED_FOR_SESSION) { cardsContainer.innerHTML = '<div class="friends-wrap">Раздел друзей доступен при подключении к интернету и выборе облачного профиля.</div>'; return; } cardsContainer.classList.remove('static'); cardsContainer.innerHTML = '<div class="friends-wrap">Загружаем статистику…</div>';
   const ids = ['owner', 'friend'];
   const [tops, pubs] = await Promise.all([
     MM_DB.from('music_top').select('profile_id,top_songs,updated_at').in('profile_id', ids),
@@ -6662,8 +6688,15 @@ window.MM_SOCIAL = { getProfile: () => currentProfile, chooseProfile, save: save
 initDB().then(async () => {
   const selected = await chooseProfile();
   if (!selected) return;
-  await loadCloudProfile();
-  startMMRealtime();
+  if (!selected.offline) {
+    mmActivateProfileStorage(selected.id);
+    mmApplyBackupMemory();
+    await loadCloudProfile();
+    startMMRealtime();
+  } else {
+    currentProfile = null; currentProfileId = null;
+    window.MM_SUPABASE_DISABLED_FOR_SESSION = true;
+  }
   window.MM_APP_READY = true;
   applyTheme(); updateProfileUI(); setTimeout(petsSync, 600);
   try { await loadTracks(); } catch (e) { console.error(e); showToast('Ошибка загрузки треков: ' + (e && e.message || e)); }
