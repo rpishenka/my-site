@@ -1007,6 +1007,8 @@ function formatTime(seconds) {
 // Инициализация всего (должно выполняться последним, после всех предыдущих шагов)
 async function initApp() {
   console.log('Инициализация приложения...');
+  console.log('MM object:', MM);
+  console.log('Supabase:', MM.supabase);
   
   // Шаг 2.1: Инициализация псевдослучайных функций
   initRandFuncs();
